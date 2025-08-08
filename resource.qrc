@@ -1,0 +1,9 @@
+<RCC>
+    <qresource prefix="/new/prefix1">
+        <file>image/其他文件.png</file>
+        <file>image/视频.png</file>
+        <file>image/图片.png</file>
+        <file>image/文档.png</file>
+        <file>image/文件.png</file>
+    </qresource>
+</RCC>
