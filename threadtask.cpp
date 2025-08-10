@@ -32,9 +32,9 @@ void ThreadTask::run()
 
     while (haveSend < fileChunk.chunkSize)
     {
-        char buf[4096];
-        int maxReadSize = fileChunk.chunkSize-haveSend > 4096
-                              ? 4096 :fileChunk.chunkSize-haveSend;
+        char buf[262144];
+        int maxReadSize = fileChunk.chunkSize-haveSend > 262144
+                              ? 262144 :fileChunk.chunkSize-haveSend;
         qint64 readSize = f.read(buf,maxReadSize);
 
         if (readSize < 0 )
@@ -81,30 +81,72 @@ void ThreadTask::run()
         if (reply->error() != QNetworkReply::NoError) {
             qDebug() << "发送数据块失败, chunkId:" << fileChunk.chunkId << ", error:" << reply->errorString();
         } else {
-            qDebug() << "成功发送块" << readSize << ", chunkId:" << fileChunk.chunkId;
+            //qDebug() << "成功发送块" << readSize << ", chunkId:" << fileChunk.chunkId;
         }
         
         reply->deleteLater();
         haveSend +=readSize;
     }
     
-    //发送结束标志
-    QNetworkRequest req(u);
-    req.setRawHeader("Result","EOF");
-    req.setRawHeader("Chunk-Id",QByteArray::number(fileChunk.chunkId));
-
-    QNetworkReply *eofReply = manager.post(req, QByteArray());
-    
-    // 等待结束请求完成
-    QObject::connect(eofReply, &QNetworkReply::finished, &loop, &QEventLoop::quit);
-    loop.exec();
-    
-    if (eofReply->error() != QNetworkReply::NoError) {
-        qDebug() << "发送EOF失败, chunkId:" << fileChunk.chunkId << ", error:" << eofReply->errorString();
-    } else {
-        qDebug() << "成功发送EOF, chunkId:" << fileChunk.chunkId;
-    }
-    
-    eofReply->deleteLater();
     f.close();
+    emit chunkFinish(fileChunk.url,fileChunk.chunkId);
 }
+
+
+// void ThreadTask::run()
+// {
+//     qDebug() << "run : " << fileChunk.chunkId;
+//     manager = new QNetworkAccessManager();
+//     QUrl u(fileChunk.url);
+
+//     f = new QFile(fileChunk.filePath);
+//     // QFile f(fileChunk.filePath);
+//     if (!f->open(QFile::ReadOnly))
+//     {
+//         qDebug() << "无法打开文件:" << fileChunk.filePath;
+//         return;
+//     }
+//     haveSend = 0;
+
+//     sendNextMsg(u);
+//     qDebug() << "end : " << fileChunk.chunkId;
+// }
+
+// void ThreadTask::sendNextMsg(QUrl u)
+// {
+//     qDebug() << "sendNextMsg : " << fileChunk.chunkId;
+//     if(haveSend >= fileChunk.chunkSize)
+//     {
+//         emit chunkFinish(fileChunk.url,fileChunk.chunkId);
+//         return;
+//     }
+
+//     char buf[4096];
+//     int maxReadSize = fileChunk.chunkSize-haveSend > 4096
+//                                   ? 4096 :fileChunk.chunkSize-haveSend;
+//     f->seek(fileChunk.chunkStart + haveSend);
+//     qint64 readSize = f->read(buf,maxReadSize);
+
+//     QNetworkRequest req(u);
+//     req.setRawHeader("Content-Length",QByteArray::number(readSize));
+//     req.setRawHeader("Chunk-Id",QByteArray::number(fileChunk.chunkId));
+//     req.setRawHeader("HaveRead",QByteArray::number(haveSend + readSize));
+//             //req.setRawHeader("begin")
+//     req.setHeader(QNetworkRequest::ContentTypeHeader, "application/octet-stream");
+
+//     QByteArray data(buf, readSize);  // 深拷贝数据
+//     QNetworkReply *reply = manager->post(req, data);
+
+//     connect(reply, &QNetworkReply::finished, this , [this,u,readSize](){
+//         auto reply = qobject_cast<QNetworkReply*>(sender());
+//         if(reply->readAll().toStdString() == "done")
+//         {
+//             this->haveSend += readSize;
+//             sendNextMsg(u);
+//         }
+//         else
+//         {
+//             sendNextMsg(u);
+//         }
+//     });
+// }

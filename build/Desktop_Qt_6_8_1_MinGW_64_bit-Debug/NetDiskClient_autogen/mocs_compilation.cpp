@@ -4,4 +4,5 @@
 #include "EWIEGA46WW/moc_loginwidget.cpp"
 #include "EWIEGA46WW/moc_mainwindow.cpp"
 #include "EWIEGA46WW/moc_progressbardelegate.cpp"
+#include "EWIEGA46WW/moc_threadtask.cpp"
 #include "EWIEGA46WW/moc_transferwidget.cpp"

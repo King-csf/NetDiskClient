@@ -10,6 +10,7 @@
 #define UI_MAINWINDOW_H
 
 #include <QtCore/QVariant>
+#include <QtGui/QIcon>
 #include <QtWidgets/QApplication>
 #include <QtWidgets/QHBoxLayout>
 #include <QtWidgets/QHeaderView>
@@ -45,6 +46,7 @@ public:
         if (mainwindow->objectName().isEmpty())
             mainwindow->setObjectName("mainwindow");
         mainwindow->resize(916, 580);
+        mainwindow->setStyleSheet(QString::fromUtf8("background-color: rgb(255, 255, 255);"));
         verticalLayout_2 = new QVBoxLayout(mainwindow);
         verticalLayout_2->setObjectName("verticalLayout_2");
         widget_2 = new QWidget(mainwindow);
@@ -132,6 +134,11 @@ public:
         verticalLayout_3->setObjectName("verticalLayout_3");
         toolButton = new QToolButton(widget_3);
         toolButton->setObjectName("toolButton");
+        toolButton->setStyleSheet(QString::fromUtf8("border:none;"));
+        QIcon icon5;
+        icon5.addFile(QString::fromUtf8(":/new/prefix1/image/\350\277\224\345\233\236-copy.png"), QSize(), QIcon::Mode::Normal, QIcon::State::Off);
+        toolButton->setIcon(icon5);
+        toolButton->setIconSize(QSize(25, 25));
 
         verticalLayout_3->addWidget(toolButton);
 

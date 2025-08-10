@@ -39,8 +39,9 @@ struct qt_meta_tag_ZN10ThreadTaskE_t {};
 #ifdef QT_MOC_HAS_STRINGDATA
 static constexpr auto qt_meta_stringdata_ZN10ThreadTaskE = QtMocHelpers::stringData(
     "ThreadTask",
-    "readError",
+    "chunkFinish",
     "",
+    "url",
     "chunkId"
 );
 #else  // !QT_MOC_HAS_STRINGDATA
@@ -61,16 +62,16 @@ Q_CONSTINIT static const uint qt_meta_data_ZN10ThreadTaskE[] = {
        1,       // signalCount
 
  // signals: name, argc, parameters, tag, flags, initial metatype offsets
-       1,    1,   20,    2, 0x06,    1 /* Public */,
+       1,    2,   20,    2, 0x06,    1 /* Public */,
 
  // signals: parameters
-    QMetaType::Void, QMetaType::Int,    3,
+    QMetaType::Void, QMetaType::QString, QMetaType::Int,    3,    4,
 
        0        // eod
 };
 
 Q_CONSTINIT const QMetaObject ThreadTask::staticMetaObject = { {
-    QMetaObject::SuperData::link<QRunnable::staticMetaObject>(),
+    QMetaObject::SuperData::link<QObject::staticMetaObject>(),
     qt_meta_stringdata_ZN10ThreadTaskE.offsetsAndSizes,
     qt_meta_data_ZN10ThreadTaskE,
     qt_static_metacall,
@@ -78,8 +79,9 @@ Q_CONSTINIT const QMetaObject ThreadTask::staticMetaObject = { {
     qt_incomplete_metaTypeArray<qt_meta_tag_ZN10ThreadTaskE_t,
         // Q_OBJECT / Q_GADGET
         QtPrivate::TypeAndForceComplete<ThreadTask, std::true_type>,
-        // method 'readError'
+        // method 'chunkFinish'
         QtPrivate::TypeAndForceComplete<void, std::false_type>,
+        QtPrivate::TypeAndForceComplete<QString, std::false_type>,
         QtPrivate::TypeAndForceComplete<int, std::false_type>
     >,
     nullptr
@@ -90,15 +92,15 @@ void ThreadTask::qt_static_metacall(QObject *_o, QMetaObject::Call _c, int _id, 
     auto *_t = static_cast<ThreadTask *>(_o);
     if (_c == QMetaObject::InvokeMetaMethod) {
         switch (_id) {
-        case 0: _t->readError((*reinterpret_cast< std::add_pointer_t<int>>(_a[1]))); break;
+        case 0: _t->chunkFinish((*reinterpret_cast< std::add_pointer_t<QString>>(_a[1])),(*reinterpret_cast< std::add_pointer_t<int>>(_a[2]))); break;
         default: ;
         }
     }
     if (_c == QMetaObject::IndexOfMethod) {
         int *result = reinterpret_cast<int *>(_a[0]);
         {
-            using _q_method_type = void (ThreadTask::*)(int );
-            if (_q_method_type _q_method = &ThreadTask::readError; *reinterpret_cast<_q_method_type *>(_a[1]) == _q_method) {
+            using _q_method_type = void (ThreadTask::*)(QString , int );
+            if (_q_method_type _q_method = &ThreadTask::chunkFinish; *reinterpret_cast<_q_method_type *>(_a[1]) == _q_method) {
                 *result = 0;
                 return;
             }
@@ -116,12 +118,14 @@ void *ThreadTask::qt_metacast(const char *_clname)
     if (!_clname) return nullptr;
     if (!strcmp(_clname, qt_meta_stringdata_ZN10ThreadTaskE.stringdata0))
         return static_cast<void*>(this);
-    return QRunnable::qt_metacast(_clname);
+    if (!strcmp(_clname, "QRunnable"))
+        return static_cast< QRunnable*>(this);
+    return QObject::qt_metacast(_clname);
 }
 
 int ThreadTask::qt_metacall(QMetaObject::Call _c, int _id, void **_a)
 {
-    _id = QRunnable::qt_metacall(_c, _id, _a);
+    _id = QObject::qt_metacall(_c, _id, _a);
     if (_id < 0)
         return _id;
     if (_c == QMetaObject::InvokeMetaMethod) {
@@ -138,9 +142,9 @@ int ThreadTask::qt_metacall(QMetaObject::Call _c, int _id, void **_a)
 }
 
 // SIGNAL 0
-void ThreadTask::readError(int _t1)
+void ThreadTask::chunkFinish(QString _t1, int _t2)
 {
-    void *_a[] = { nullptr, const_cast<void*>(reinterpret_cast<const void*>(std::addressof(_t1))) };
+    void *_a[] = { nullptr, const_cast<void*>(reinterpret_cast<const void*>(std::addressof(_t1))), const_cast<void*>(reinterpret_cast<const void*>(std::addressof(_t2))) };
     QMetaObject::activate(this, &staticMetaObject, 0, _a);
 }
 QT_WARNING_POP

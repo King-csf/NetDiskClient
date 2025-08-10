@@ -35,7 +35,7 @@ mainwindow::mainwindow(QString userRootFilePath,QString account,QWidget *parent 
     ui->listWidget->setBaseSize(QSize(10,10));
 
     parsePageFileName(userRootFilePath);
-    curFileList = firstFileList;
+    //curFileList = firstFileList;
     initTableView();
     auto threadPool = QThreadPool::globalInstance();
     threadPool->setMaxThreadCount(4);
@@ -53,7 +53,8 @@ void mainwindow::initTableView()
     ui->treeView->setAllColumnsShowFocus(true);
 
     // 设置列宽模式
-    ui->treeView->header()->setSectionResizeMode(QHeaderView::Interactive);
+    //ui->treeView->header()->setSectionResizeMode(QHeaderView::Interactive);
+    ui->treeView->header()->setSectionResizeMode(QHeaderView::Stretch);
     //无法编辑
     ui->treeView->setEditTriggers(QAbstractItemView::NoEditTriggers);
     // 点击后文字不会被省略/消失
@@ -67,7 +68,7 @@ void mainwindow::initTableView()
         );
 
     // 填充数据
-    for(auto it = firstFileList.begin(); it!= firstFileList.end();it++)
+    for(auto it = curFileList.begin(); it!= curFileList.end();it++)
     {
         QList<QStandardItem*> row;
         row << new QStandardItem(QIcon(":/new/prefix1/image/文件.png"),it->fileName)
@@ -79,10 +80,17 @@ void mainwindow::initTableView()
 
 }
 
-void mainwindow::parsePageFileName(QString fileName)
+void mainwindow::parsePageFileName(QString str)
 {
+    qDebug() << "JSON: "<<str;
+    if(str == "NOT DIR"){
+        curFilePath.pop_back();
+        this->filetrans->curFilePath.pop_back();
+        return ;
+    }
+    curFileList.clear();
     //解析json格式
-     json j = json::parse(fileName.toStdString());
+     json j = json::parse(str.toStdString());
 
      for (const auto &item : j)
     {
@@ -92,7 +100,7 @@ void mainwindow::parsePageFileName(QString fileName)
         f.fileSize = QString::fromStdString(item["size"].get<std::string>());
         f.lastModTime = QString::fromStdString(item["time"].get<std::string>());
 
-        firstFileList.push_back(f);
+        curFileList.push_back(f);
 
     }
 
@@ -167,6 +175,48 @@ QString mainwindow::getCurInDir(QVector<QString> curFilePath)
     return path;
 }
 
+void mainwindow::getCurFileList()
+{
+
+    QString path = getCurInDir(curFilePath);
+    //去除"/"
+    path.erase(path.end()-1);
+    curPath = path;
+
+    QUrl u("http://192.168.111.200:8888/getFileList/" + path);
+    QNetworkRequest req(u);
+    auto reply = manager->get(req);
+
+    connect(reply, &QNetworkReply::finished, this, [this](){
+        QNetworkReply *reply = qobject_cast<QNetworkReply*>(sender());
+        QString content = QString::fromStdString(reply->readAll().toStdString());
+        if(content == "NO DIR")
+            return;
+        parsePageFileName(content);
+        emit getCurFileListFinish(this->curPath);
+    });
+
+    connect(this,&mainwindow::getCurFileListFinish,this,[this](QString path){
+        reSetFileList();
+    });
+}
+
+void mainwindow::reSetFileList()
+{
+    model->clear();
+    model->setHorizontalHeaderLabels({"文件名", "大小", "修改时间"});
+    // 填充数据
+    for(auto it = curFileList.begin(); it!= curFileList.end();it++)
+    {
+        QList<QStandardItem*> row;
+        row << new QStandardItem(QIcon(":/new/prefix1/image/文件.png"),it->fileName)
+            << new QStandardItem(it->fileSize)
+            << new QStandardItem(it->lastModTime)
+            ;
+        model->appendRow(row);
+    }
+}
+
 QString mainwindow::getUserRootFilePath()
 {
     return userRootFilePath;
@@ -222,6 +272,8 @@ void mainwindow::on_pushButton_clicked()
     qDebug() << filePath;
 
     filetrans->reInit(filePath);
+    uploadList[filetrans->url] = 0;
+    qDebug() << "url: "<< filetrans->url;
     //分片完成放入线程池
     connect(filetrans,&FileTrans::splitFinish,this,[this](){
         auto threadPool = QThreadPool::globalInstance();
@@ -230,9 +282,66 @@ void mainwindow::on_pushButton_clicked()
         {
             auto task = new ThreadTask(chunk);
             threadPool->start(task);
+            connect(task,&ThreadTask::chunkFinish,this,[this](QString url,int chunkId){
+                uploadList[url]++;
+                if(uploadList[url] == 4)
+                {
+                    qDebug() << "url : " << url << "发送完成";
+                    QUrl u(url);
+                    QNetworkRequest req(u);
+                    req.setRawHeader("Result","END");
+                    this->manager->post(req,nullptr);
+                }
+            });
         }
 
     });
 
+
+}
+
+
+void mainwindow::on_treeView_doubleClicked(const QModelIndex &index)
+{
+    QModelIndex fileIndex = ui->treeView->model()->index(index.row(), 0);
+    auto fileName = fileIndex.data();
+
+    //更新当前路径
+    this->curFilePath.push_back(fileName.toString());
+    this->filetrans->curFilePath.push_back(fileName.toString());
+
+    getCurFileList();
+}
+
+//返回上一级目录
+void mainwindow::on_toolButton_clicked()
+{
+    if(curFilePath.size() == 1)
+    {
+        return;
+    }
+    this->filetrans->curFilePath.pop_back();
+    curFilePath.pop_back();
+    QString path = getCurInDir(curFilePath);
+    //去除"/"
+    path.erase(path.end()-1);
+    curPath = path;
+
+    QUrl u("http://192.168.111.200:8888/getFileList/" + path);
+    QNetworkRequest req(u);
+    auto reply = manager->get(req);
+
+    connect(reply, &QNetworkReply::finished, this, [this](){
+        QNetworkReply *reply = qobject_cast<QNetworkReply*>(sender());
+        QString content = QString::fromStdString(reply->readAll().toStdString());
+        if(content == "NO DIR")
+            return;
+        parsePageFileName(content);
+        emit getCurFileListFinish(this->curPath);
+    });
+
+    connect(this,&mainwindow::getCurFileListFinish,this,[this](QString path){
+        reSetFileList();
+    });
 }
 

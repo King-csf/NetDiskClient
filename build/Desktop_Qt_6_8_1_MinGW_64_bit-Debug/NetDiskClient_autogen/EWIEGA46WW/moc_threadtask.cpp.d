@@ -2,6 +2,7 @@ D:/ANetDiskStorage/NetDiskClient/build/Desktop_Qt_6_8_1_MinGW_64_bit-Debug/NetDi
   D:/ANetDiskStorage/NetDiskClient/build/Desktop_Qt_6_8_1_MinGW_64_bit-Debug/NetDiskClient_autogen/moc_predefs.h \
   D:/ANetDiskStorage/NetDiskClient/filetrans.h \
   D:/ANetDiskStorage/NetDiskClient/json.hpp \
+  D:/Qt/6.8.1/mingw_64/include/QtCore/QEventLoop \
   D:/Qt/6.8.1/mingw_64/include/QtCore/QFile \
   D:/Qt/6.8.1/mingw_64/include/QtCore/QFileInfo \
   D:/Qt/6.8.1/mingw_64/include/QtCore/QFlags \
@@ -50,8 +51,11 @@ D:/ANetDiskStorage/NetDiskClient/build/Desktop_Qt_6_8_1_MinGW_64_bit-Debug/NetDi
   D:/Qt/6.8.1/mingw_64/include/QtCore/qdarwinhelpers.h \
   D:/Qt/6.8.1/mingw_64/include/QtCore/qdatastream.h \
   D:/Qt/6.8.1/mingw_64/include/QtCore/qdatetime.h \
+  D:/Qt/6.8.1/mingw_64/include/QtCore/qdeadlinetimer.h \
   D:/Qt/6.8.1/mingw_64/include/QtCore/qdebug.h \
+  D:/Qt/6.8.1/mingw_64/include/QtCore/qelapsedtimer.h \
   D:/Qt/6.8.1/mingw_64/include/QtCore/qendian.h \
+  D:/Qt/6.8.1/mingw_64/include/QtCore/qeventloop.h \
   D:/Qt/6.8.1/mingw_64/include/QtCore/qexceptionhandling.h \
   D:/Qt/6.8.1/mingw_64/include/QtCore/qfile.h \
   D:/Qt/6.8.1/mingw_64/include/QtCore/qfiledevice.h \

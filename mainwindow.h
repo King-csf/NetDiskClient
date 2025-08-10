@@ -19,6 +19,7 @@
 #include <QFileDialog>
 #include <QThreadPool>
 #include "threadtask.h"
+#include <QMap>
 
 
 class FileTrans;
@@ -47,6 +48,8 @@ public:
     void flushListView(QString fileName,QString lastTime);
     //获取当前所在文件夹的字符串
     QString getCurInDir(QVector<QString> curFilePath);
+    void getCurFileList(); //获取文件列表
+    void reSetFileList(); //重新显示文件列表
 
 
     static QString getUserRootFilePath();
@@ -58,21 +61,31 @@ private slots:
 
     void on_pushButton_clicked();
 
+    void on_treeView_doubleClicked(const QModelIndex &index);
+
+    void on_toolButton_clicked();
+
+signals:
+    void getCurFileListFinish(QString path);
+
 private:
     Ui::mainwindow *ui;
     QStandardItemModel* model;
 
     QNetworkAccessManager *manager;
 
-    QVector<FileInfo> firstFileList;
+    //QVector<FileInfo> firstFileList;
     QVector<FileInfo> curFileList;
     QVector<FileInfo> lastFileList;
 
     static QString userRootFilePath;//用户根目录
     static QVector<QString> curFilePath;  //当前所在目录
+    QString curPath;
     static QString account; // 账号
 
     FileTrans * filetrans;
+
+    QMap<QString,int> uploadList;
 };
 
 
