@@ -12,6 +12,8 @@ NetDiskClient_autogen/timestamp: \
 	D:/ANetDiskStorage/NetDiskClient/filetrans.cpp \
 	D:/ANetDiskStorage/NetDiskClient/filetrans.h \
 	D:/ANetDiskStorage/NetDiskClient/json.hpp \
+	D:/ANetDiskStorage/NetDiskClient/listwidget.cpp \
+	D:/ANetDiskStorage/NetDiskClient/listwidget.h \
 	D:/ANetDiskStorage/NetDiskClient/loginwidget.cpp \
 	D:/ANetDiskStorage/NetDiskClient/loginwidget.h \
 	D:/ANetDiskStorage/NetDiskClient/main.cpp \
@@ -211,6 +213,7 @@ NetDiskClient_autogen/timestamp: \
 	D:/Qt/6.8.1/mingw_64/include/QtCore/qyieldcpu.h \
 	D:/Qt/6.8.1/mingw_64/include/QtGui/QMouseEvent \
 	D:/Qt/6.8.1/mingw_64/include/QtGui/QPainter \
+	D:/Qt/6.8.1/mingw_64/include/QtGui/QStandardItem \
 	D:/Qt/6.8.1/mingw_64/include/QtGui/QStandardItemModel \
 	D:/Qt/6.8.1/mingw_64/include/QtGui/QTransform \
 	D:/Qt/6.8.1/mingw_64/include/QtGui/qaction.h \
@@ -818,6 +821,7 @@ NetDiskClient_autogen/timestamp: \
 	D:/Qt/Tools/mingw1310_64/x86_64-w64-mingw32/include/wchar.h \
 	D:/Qt/Tools/mingw1310_64/x86_64-w64-mingw32/include/wctype.h \
 	D:/ANetDiskStorage/NetDiskClient/createdirdialog.ui \
+	D:/ANetDiskStorage/NetDiskClient/listwidget.ui \
 	D:/ANetDiskStorage/NetDiskClient/loginwidget.ui \
 	D:/ANetDiskStorage/NetDiskClient/mainwindow.ui \
 	D:/ANetDiskStorage/NetDiskClient/transferwidget.ui \

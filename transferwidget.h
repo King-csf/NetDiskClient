@@ -2,6 +2,9 @@
 #define TRANSFERWIDGET_H
 
 #include <QWidget>
+#include <QStandardItemModel>
+#include "filetrans.h"
+#include <QVector>
 
 namespace Ui {
 class TransferWidget;
@@ -15,8 +18,13 @@ public:
     explicit TransferWidget(QWidget *parent = nullptr);
     ~TransferWidget();
 
+    void initTransList();
+    void addTranserFile(FileTrans* fileTrans);
+
 private:
     Ui::TransferWidget *ui;
+    QStandardItemModel* model;
+    QVector<TransferInfo> transferList;
 };
 
 #endif // TRANSFERWIDGET_H

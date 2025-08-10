@@ -4,8 +4,10 @@ D:/ANetDiskStorage/NetDiskClient/build/Desktop_Qt_6_8_1_MinGW_64_bit-Debug/NetDi
   D:/ANetDiskStorage/NetDiskClient/fileinfo.h \
   D:/ANetDiskStorage/NetDiskClient/filetrans.h \
   D:/ANetDiskStorage/NetDiskClient/json.hpp \
+  D:/ANetDiskStorage/NetDiskClient/listwidget.h \
   D:/ANetDiskStorage/NetDiskClient/mainwindow.h \
   D:/ANetDiskStorage/NetDiskClient/threadtask.h \
+  D:/ANetDiskStorage/NetDiskClient/transferwidget.h \
   D:/Qt/6.8.1/mingw_64/include/QtCore/QEventLoop \
   D:/Qt/6.8.1/mingw_64/include/QtCore/QFile \
   D:/Qt/6.8.1/mingw_64/include/QtCore/QFileInfo \
@@ -183,6 +185,7 @@ D:/ANetDiskStorage/NetDiskClient/build/Desktop_Qt_6_8_1_MinGW_64_bit-Debug/NetDi
   D:/Qt/6.8.1/mingw_64/include/QtCore/qversiontagging.h \
   D:/Qt/6.8.1/mingw_64/include/QtCore/qxptype_traits.h \
   D:/Qt/6.8.1/mingw_64/include/QtCore/qyieldcpu.h \
+  D:/Qt/6.8.1/mingw_64/include/QtGui/QStandardItem \
   D:/Qt/6.8.1/mingw_64/include/QtGui/QStandardItemModel \
   D:/Qt/6.8.1/mingw_64/include/QtGui/qaction.h \
   D:/Qt/6.8.1/mingw_64/include/QtGui/qbitmap.h \

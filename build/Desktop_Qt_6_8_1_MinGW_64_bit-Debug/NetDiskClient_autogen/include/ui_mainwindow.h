@@ -10,14 +10,11 @@
 #define UI_MAINWINDOW_H
 
 #include <QtCore/QVariant>
-#include <QtGui/QIcon>
 #include <QtWidgets/QApplication>
 #include <QtWidgets/QHBoxLayout>
-#include <QtWidgets/QHeaderView>
 #include <QtWidgets/QListWidget>
 #include <QtWidgets/QPushButton>
-#include <QtWidgets/QToolButton>
-#include <QtWidgets/QTreeView>
+#include <QtWidgets/QTabWidget>
 #include <QtWidgets/QVBoxLayout>
 #include <QtWidgets/QWidget>
 
@@ -38,8 +35,7 @@ public:
     QListWidget *listWidget;
     QWidget *widget_3;
     QVBoxLayout *verticalLayout_3;
-    QToolButton *toolButton;
-    QTreeView *treeView;
+    QTabWidget *tabWidget;
 
     void setupUi(QWidget *mainwindow)
     {
@@ -132,21 +128,10 @@ public:
         widget_3->setObjectName("widget_3");
         verticalLayout_3 = new QVBoxLayout(widget_3);
         verticalLayout_3->setObjectName("verticalLayout_3");
-        toolButton = new QToolButton(widget_3);
-        toolButton->setObjectName("toolButton");
-        toolButton->setStyleSheet(QString::fromUtf8("border:none;"));
-        QIcon icon5;
-        icon5.addFile(QString::fromUtf8(":/new/prefix1/image/\350\277\224\345\233\236-copy.png"), QSize(), QIcon::Mode::Normal, QIcon::State::Off);
-        toolButton->setIcon(icon5);
-        toolButton->setIconSize(QSize(25, 25));
+        tabWidget = new QTabWidget(widget_3);
+        tabWidget->setObjectName("tabWidget");
 
-        verticalLayout_3->addWidget(toolButton);
-
-        treeView = new QTreeView(widget_3);
-        treeView->setObjectName("treeView");
-        treeView->setFont(font);
-
-        verticalLayout_3->addWidget(treeView);
+        verticalLayout_3->addWidget(tabWidget);
 
 
         horizontalLayout_2->addWidget(widget_3);
@@ -156,6 +141,9 @@ public:
 
 
         retranslateUi(mainwindow);
+
+        tabWidget->setCurrentIndex(-1);
+
 
         QMetaObject::connectSlotsByName(mainwindow);
     } // setupUi
@@ -185,7 +173,6 @@ public:
         ___qlistwidgetitem6->setText(QCoreApplication::translate("mainwindow", "\344\270\213\350\275\275", nullptr));
         listWidget->setSortingEnabled(__sortingEnabled);
 
-        toolButton->setText(QCoreApplication::translate("mainwindow", "...", nullptr));
     } // retranslateUi
 
 };

@@ -10,6 +10,15 @@
 
 using json = nlohmann::json;
 
+typedef struct TransferInfo{
+    QString filename;
+    QString filePath;
+    QString url;
+    int threadNum;
+    QVector<qint64> chunkSize;
+    qint64 size;
+}TransferInfo;
+
 typedef struct FileChunk{
     int chunkId;
     QString filename;
@@ -26,7 +35,7 @@ class FileTrans : public QObject
 public:
     FileTrans();
     FileTrans(int threadNum);
-
+    FileTrans(FileTrans& fileTrans);
 
     QVector<QString> curFilePath;
     QString filename;

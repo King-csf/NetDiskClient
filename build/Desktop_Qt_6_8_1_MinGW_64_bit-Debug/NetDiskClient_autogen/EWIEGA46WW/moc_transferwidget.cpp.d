@@ -1,10 +1,25 @@
 D:/ANetDiskStorage/NetDiskClient/build/Desktop_Qt_6_8_1_MinGW_64_bit-Debug/NetDiskClient_autogen/EWIEGA46WW/moc_transferwidget.cpp: D:/ANetDiskStorage/NetDiskClient/transferwidget.h \
   D:/ANetDiskStorage/NetDiskClient/build/Desktop_Qt_6_8_1_MinGW_64_bit-Debug/NetDiskClient_autogen/moc_predefs.h \
+  D:/ANetDiskStorage/NetDiskClient/filetrans.h \
+  D:/ANetDiskStorage/NetDiskClient/json.hpp \
+  D:/Qt/6.8.1/mingw_64/include/QtCore/QFileInfo \
+  D:/Qt/6.8.1/mingw_64/include/QtCore/QFlags \
+  D:/Qt/6.8.1/mingw_64/include/QtCore/QIODevice \
+  D:/Qt/6.8.1/mingw_64/include/QtCore/QList \
+  D:/Qt/6.8.1/mingw_64/include/QtCore/QMetaType \
+  D:/Qt/6.8.1/mingw_64/include/QtCore/QObject \
+  D:/Qt/6.8.1/mingw_64/include/QtCore/QSharedDataPointer \
+  D:/Qt/6.8.1/mingw_64/include/QtCore/QString \
+  D:/Qt/6.8.1/mingw_64/include/QtCore/QUrl \
+  D:/Qt/6.8.1/mingw_64/include/QtCore/QVariant \
+  D:/Qt/6.8.1/mingw_64/include/QtCore/QVector \
   D:/Qt/6.8.1/mingw_64/include/QtCore/q20functional.h \
   D:/Qt/6.8.1/mingw_64/include/QtCore/q20iterator.h \
   D:/Qt/6.8.1/mingw_64/include/QtCore/q20memory.h \
   D:/Qt/6.8.1/mingw_64/include/QtCore/q20type_traits.h \
   D:/Qt/6.8.1/mingw_64/include/QtCore/q23utility.h \
+  D:/Qt/6.8.1/mingw_64/include/QtCore/q26numeric.h \
+  D:/Qt/6.8.1/mingw_64/include/QtCore/qabstractitemmodel.h \
   D:/Qt/6.8.1/mingw_64/include/QtCore/qalgorithms.h \
   D:/Qt/6.8.1/mingw_64/include/QtCore/qanystringview.h \
   D:/Qt/6.8.1/mingw_64/include/QtCore/qarraydata.h \
@@ -19,6 +34,7 @@ D:/ANetDiskStorage/NetDiskClient/build/Desktop_Qt_6_8_1_MinGW_64_bit-Debug/NetDi
   D:/Qt/6.8.1/mingw_64/include/QtCore/qbytearrayalgorithms.h \
   D:/Qt/6.8.1/mingw_64/include/QtCore/qbytearraylist.h \
   D:/Qt/6.8.1/mingw_64/include/QtCore/qbytearrayview.h \
+  D:/Qt/6.8.1/mingw_64/include/QtCore/qcalendar.h \
   D:/Qt/6.8.1/mingw_64/include/QtCore/qchar.h \
   D:/Qt/6.8.1/mingw_64/include/QtCore/qcompare.h \
   D:/Qt/6.8.1/mingw_64/include/QtCore/qcompare_impl.h \
@@ -30,11 +46,16 @@ D:/ANetDiskStorage/NetDiskClient/build/Desktop_Qt_6_8_1_MinGW_64_bit-Debug/NetDi
   D:/Qt/6.8.1/mingw_64/include/QtCore/qcontainerinfo.h \
   D:/Qt/6.8.1/mingw_64/include/QtCore/qcontainertools_impl.h \
   D:/Qt/6.8.1/mingw_64/include/QtCore/qcontiguouscache.h \
+  D:/Qt/6.8.1/mingw_64/include/QtCore/qcryptographichash.h \
   D:/Qt/6.8.1/mingw_64/include/QtCore/qdarwinhelpers.h \
   D:/Qt/6.8.1/mingw_64/include/QtCore/qdatastream.h \
+  D:/Qt/6.8.1/mingw_64/include/QtCore/qdatetime.h \
   D:/Qt/6.8.1/mingw_64/include/QtCore/qdebug.h \
   D:/Qt/6.8.1/mingw_64/include/QtCore/qendian.h \
   D:/Qt/6.8.1/mingw_64/include/QtCore/qexceptionhandling.h \
+  D:/Qt/6.8.1/mingw_64/include/QtCore/qfile.h \
+  D:/Qt/6.8.1/mingw_64/include/QtCore/qfiledevice.h \
+  D:/Qt/6.8.1/mingw_64/include/QtCore/qfileinfo.h \
   D:/Qt/6.8.1/mingw_64/include/QtCore/qflags.h \
   D:/Qt/6.8.1/mingw_64/include/QtCore/qfloat16.h \
   D:/Qt/6.8.1/mingw_64/include/QtCore/qforeach.h \
@@ -45,12 +66,14 @@ D:/ANetDiskStorage/NetDiskClient/build/Desktop_Qt_6_8_1_MinGW_64_bit-Debug/NetDi
   D:/Qt/6.8.1/mingw_64/include/QtCore/qglobalstatic.h \
   D:/Qt/6.8.1/mingw_64/include/QtCore/qhash.h \
   D:/Qt/6.8.1/mingw_64/include/QtCore/qhashfunctions.h \
+  D:/Qt/6.8.1/mingw_64/include/QtCore/qiodevice.h \
   D:/Qt/6.8.1/mingw_64/include/QtCore/qiodevicebase.h \
   D:/Qt/6.8.1/mingw_64/include/QtCore/qiterable.h \
   D:/Qt/6.8.1/mingw_64/include/QtCore/qiterator.h \
   D:/Qt/6.8.1/mingw_64/include/QtCore/qlatin1stringview.h \
   D:/Qt/6.8.1/mingw_64/include/QtCore/qline.h \
   D:/Qt/6.8.1/mingw_64/include/QtCore/qlist.h \
+  D:/Qt/6.8.1/mingw_64/include/QtCore/qlocale.h \
   D:/Qt/6.8.1/mingw_64/include/QtCore/qlogging.h \
   D:/Qt/6.8.1/mingw_64/include/QtCore/qmalloc.h \
   D:/Qt/6.8.1/mingw_64/include/QtCore/qmap.h \
@@ -104,6 +127,7 @@ D:/ANetDiskStorage/NetDiskClient/build/Desktop_Qt_6_8_1_MinGW_64_bit-Debug/NetDi
   D:/Qt/6.8.1/mingw_64/include/QtCore/qtdeprecationmarkers.h \
   D:/Qt/6.8.1/mingw_64/include/QtCore/qtenvironmentvariables.h \
   D:/Qt/6.8.1/mingw_64/include/QtCore/qtextstream.h \
+  D:/Qt/6.8.1/mingw_64/include/QtCore/qtimezone.h \
   D:/Qt/6.8.1/mingw_64/include/QtCore/qtmetamacros.h \
   D:/Qt/6.8.1/mingw_64/include/QtCore/qtnoop.h \
   D:/Qt/6.8.1/mingw_64/include/QtCore/qtpreprocessorsupport.h \
@@ -114,12 +138,15 @@ D:/ANetDiskStorage/NetDiskClient/build/Desktop_Qt_6_8_1_MinGW_64_bit-Debug/NetDi
   D:/Qt/6.8.1/mingw_64/include/QtCore/qtversionchecks.h \
   D:/Qt/6.8.1/mingw_64/include/QtCore/qtypeinfo.h \
   D:/Qt/6.8.1/mingw_64/include/QtCore/qtypes.h \
+  D:/Qt/6.8.1/mingw_64/include/QtCore/qurl.h \
   D:/Qt/6.8.1/mingw_64/include/QtCore/qutf8stringview.h \
   D:/Qt/6.8.1/mingw_64/include/QtCore/qvariant.h \
   D:/Qt/6.8.1/mingw_64/include/QtCore/qvarlengtharray.h \
+  D:/Qt/6.8.1/mingw_64/include/QtCore/qvector.h \
   D:/Qt/6.8.1/mingw_64/include/QtCore/qversiontagging.h \
   D:/Qt/6.8.1/mingw_64/include/QtCore/qxptype_traits.h \
   D:/Qt/6.8.1/mingw_64/include/QtCore/qyieldcpu.h \
+  D:/Qt/6.8.1/mingw_64/include/QtGui/QStandardItemModel \
   D:/Qt/6.8.1/mingw_64/include/QtGui/qaction.h \
   D:/Qt/6.8.1/mingw_64/include/QtGui/qbitmap.h \
   D:/Qt/6.8.1/mingw_64/include/QtGui/qbrush.h \
@@ -139,12 +166,35 @@ D:/ANetDiskStorage/NetDiskClient/build/Desktop_Qt_6_8_1_MinGW_64_bit-Debug/NetDi
   D:/Qt/6.8.1/mingw_64/include/QtGui/qregion.h \
   D:/Qt/6.8.1/mingw_64/include/QtGui/qrgb.h \
   D:/Qt/6.8.1/mingw_64/include/QtGui/qrgba64.h \
+  D:/Qt/6.8.1/mingw_64/include/QtGui/qstandarditemmodel.h \
   D:/Qt/6.8.1/mingw_64/include/QtGui/qtgui-config.h \
   D:/Qt/6.8.1/mingw_64/include/QtGui/qtguiexports.h \
   D:/Qt/6.8.1/mingw_64/include/QtGui/qtguiglobal.h \
   D:/Qt/6.8.1/mingw_64/include/QtGui/qtransform.h \
   D:/Qt/6.8.1/mingw_64/include/QtGui/qwindowdefs.h \
   D:/Qt/6.8.1/mingw_64/include/QtGui/qwindowdefs_win.h \
+  D:/Qt/6.8.1/mingw_64/include/QtNetwork/QNetworkAccessManager \
+  D:/Qt/6.8.1/mingw_64/include/QtNetwork/QNetworkReply \
+  D:/Qt/6.8.1/mingw_64/include/QtNetwork/QNetworkRequest \
+  D:/Qt/6.8.1/mingw_64/include/QtNetwork/QSslConfiguration \
+  D:/Qt/6.8.1/mingw_64/include/QtNetwork/QSslPreSharedKeyAuthenticator \
+  D:/Qt/6.8.1/mingw_64/include/QtNetwork/QTcpSocket \
+  D:/Qt/6.8.1/mingw_64/include/QtNetwork/qabstractsocket.h \
+  D:/Qt/6.8.1/mingw_64/include/QtNetwork/qhostaddress.h \
+  D:/Qt/6.8.1/mingw_64/include/QtNetwork/qhttpheaders.h \
+  D:/Qt/6.8.1/mingw_64/include/QtNetwork/qnetworkaccessmanager.h \
+  D:/Qt/6.8.1/mingw_64/include/QtNetwork/qnetworkreply.h \
+  D:/Qt/6.8.1/mingw_64/include/QtNetwork/qnetworkrequest.h \
+  D:/Qt/6.8.1/mingw_64/include/QtNetwork/qssl.h \
+  D:/Qt/6.8.1/mingw_64/include/QtNetwork/qsslcertificate.h \
+  D:/Qt/6.8.1/mingw_64/include/QtNetwork/qsslconfiguration.h \
+  D:/Qt/6.8.1/mingw_64/include/QtNetwork/qsslerror.h \
+  D:/Qt/6.8.1/mingw_64/include/QtNetwork/qsslpresharedkeyauthenticator.h \
+  D:/Qt/6.8.1/mingw_64/include/QtNetwork/qsslsocket.h \
+  D:/Qt/6.8.1/mingw_64/include/QtNetwork/qtcpsocket.h \
+  D:/Qt/6.8.1/mingw_64/include/QtNetwork/qtnetwork-config.h \
+  D:/Qt/6.8.1/mingw_64/include/QtNetwork/qtnetworkexports.h \
+  D:/Qt/6.8.1/mingw_64/include/QtNetwork/qtnetworkglobal.h \
   D:/Qt/6.8.1/mingw_64/include/QtWidgets/QWidget \
   D:/Qt/6.8.1/mingw_64/include/QtWidgets/qsizepolicy.h \
   D:/Qt/6.8.1/mingw_64/include/QtWidgets/qtwidgets-config.h \
@@ -152,6 +202,7 @@ D:/ANetDiskStorage/NetDiskClient/build/Desktop_Qt_6_8_1_MinGW_64_bit-Debug/NetDi
   D:/Qt/6.8.1/mingw_64/include/QtWidgets/qtwidgetsglobal.h \
   D:/Qt/6.8.1/mingw_64/include/QtWidgets/qwidget.h \
   D:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/algorithm \
+  D:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/any \
   D:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/array \
   D:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/atomic \
   D:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/backward/auto_ptr.h \
@@ -183,11 +234,20 @@ D:/ANetDiskStorage/NetDiskClient/build/Desktop_Qt_6_8_1_MinGW_64_bit-Debug/NetDi
   D:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/exception.h \
   D:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/exception_defines.h \
   D:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/exception_ptr.h \
+  D:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/forward_list.h \
+  D:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/forward_list.tcc \
+  D:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/fs_dir.h \
+  D:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/fs_fwd.h \
+  D:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/fs_ops.h \
+  D:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/fs_path.h \
   D:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/functexcept.h \
   D:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/functional_hash.h \
+  D:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/gslice.h \
+  D:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/gslice_array.h \
   D:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/hash_bytes.h \
   D:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/hashtable.h \
   D:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/hashtable_policy.h \
+  D:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/indirect_array.h \
   D:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/invoke.h \
   D:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/ios_base.h \
   D:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/istream.tcc \
@@ -201,6 +261,7 @@ D:/ANetDiskStorage/NetDiskClient/build/Desktop_Qt_6_8_1_MinGW_64_bit-Debug/NetDi
   D:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/locale_facets_nonio.h \
   D:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/locale_facets_nonio.tcc \
   D:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/localefwd.h \
+  D:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/mask_array.h \
   D:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/max_size_type.h \
   D:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/memory_resource.h \
   D:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/memoryfwd.h \
@@ -227,6 +288,7 @@ D:/ANetDiskStorage/NetDiskClient/build/Desktop_Qt_6_8_1_MinGW_64_bit-Debug/NetDi
   D:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/shared_ptr.h \
   D:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/shared_ptr_atomic.h \
   D:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/shared_ptr_base.h \
+  D:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/slice_array.h \
   D:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/specfun.h \
   D:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/sstream.tcc \
   D:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/std_abs.h \
@@ -263,6 +325,10 @@ D:/ANetDiskStorage/NetDiskClient/build/Desktop_Qt_6_8_1_MinGW_64_bit-Debug/NetDi
   D:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/uses_allocator.h \
   D:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/uses_allocator_args.h \
   D:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/utility.h \
+  D:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/valarray_after.h \
+  D:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/valarray_array.h \
+  D:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/valarray_array.tcc \
+  D:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/valarray_before.h \
   D:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/vector.tcc \
   D:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/cassert \
   D:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/cctype \
@@ -272,6 +338,7 @@ D:/ANetDiskStorage/NetDiskClient/build/Desktop_Qt_6_8_1_MinGW_64_bit-Debug/NetDi
   D:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/climits \
   D:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/clocale \
   D:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/cmath \
+  D:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/codecvt \
   D:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/compare \
   D:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/concepts \
   D:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/cstddef \
@@ -292,7 +359,9 @@ D:/ANetDiskStorage/NetDiskClient/build/Desktop_Qt_6_8_1_MinGW_64_bit-Debug/NetDi
   D:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/ext/numeric_traits.h \
   D:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/ext/string_conversions.h \
   D:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/ext/type_traits.h \
+  D:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/filesystem \
   D:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/format \
+  D:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/forward_list \
   D:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/functional \
   D:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/initializer_list \
   D:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/iomanip \
@@ -314,6 +383,7 @@ D:/ANetDiskStorage/NetDiskClient/build/Desktop_Qt_6_8_1_MinGW_64_bit-Debug/NetDi
   D:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/pstl/glue_algorithm_defs.h \
   D:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/pstl/glue_memory_defs.h \
   D:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/pstl/glue_numeric_defs.h \
+  D:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/ranges \
   D:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/ratio \
   D:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/span \
   D:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/sstream \
@@ -340,6 +410,7 @@ D:/ANetDiskStorage/NetDiskClient/build/Desktop_Qt_6_8_1_MinGW_64_bit-Debug/NetDi
   D:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/typeinfo \
   D:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/unordered_map \
   D:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/utility \
+  D:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/valarray \
   D:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/variant \
   D:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/vector \
   D:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/x86_64-w64-mingw32/bits/atomic_word.h \

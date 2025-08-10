@@ -13,6 +13,16 @@ FileTrans::FileTrans(int threadNum)
     manager = new QNetworkAccessManager(this);
 }
 
+FileTrans::FileTrans(FileTrans &fileTrans)
+{
+    this->curFilePath = fileTrans.curFilePath;
+    this->fileChunkList = fileTrans.fileChunkList;
+    this->filePath = fileTrans.filePath;
+    this->filename = fileTrans.filename;
+    this->size = fileTrans.size;
+    this->threadNum = fileTrans.threadNum;
+}
+
 
 
 void FileTrans::splitFile()
