@@ -29,9 +29,12 @@ mainwindow::mainwindow(QString userRootFilePath,QString account,QWidget *parent 
     transferWidget = new TransferWidget(this);
     listWidget = new ListWidget(this);
 
-    ui->tabWidget->addTab(listWidget,"我的文件");
-    ui->tabWidget->addTab(transferWidget,"上传");
-    ui->tabWidget->setCurrentIndex(0);
+    ui->stackedWidget->removeWidget(ui->page);
+    ui->stackedWidget->removeWidget(ui->page_2);
+    ui->stackedWidget->addWidget(listWidget);
+    ui->stackedWidget->addWidget(transferWidget);
+    ui->stackedWidget->setCurrentIndex(2);
+    ui->listWidget->setCurrentRow(0);
 
     this->userRootFilePath = account;
     filetrans->curFilePath.push_back(account);
@@ -121,6 +124,11 @@ void mainwindow::on_pushButton_clicked()
                     this->manager->post(req,nullptr);
                 }
             });
+
+            connect(task,&ThreadTask::chunkSend,this,[this]
+                    (QString file,int chunkId, qint64 haveSend){
+
+            });
         }
 
     });
@@ -129,4 +137,17 @@ void mainwindow::on_pushButton_clicked()
 }
 
 
+
+
+void mainwindow::on_listWidget_currentTextChanged(const QString &currentText)
+{
+    if(currentText == "我的文件")
+    {
+        ui->stackedWidget->setCurrentIndex(0);
+    }
+    else if(currentText == "上传")
+    {
+        ui->stackedWidget->setCurrentIndex(1);
+    }
+}
 

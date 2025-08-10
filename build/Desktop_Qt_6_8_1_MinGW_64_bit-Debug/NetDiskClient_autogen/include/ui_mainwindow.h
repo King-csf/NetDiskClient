@@ -14,7 +14,7 @@
 #include <QtWidgets/QHBoxLayout>
 #include <QtWidgets/QListWidget>
 #include <QtWidgets/QPushButton>
-#include <QtWidgets/QTabWidget>
+#include <QtWidgets/QStackedWidget>
 #include <QtWidgets/QVBoxLayout>
 #include <QtWidgets/QWidget>
 
@@ -35,7 +35,9 @@ public:
     QListWidget *listWidget;
     QWidget *widget_3;
     QVBoxLayout *verticalLayout_3;
-    QTabWidget *tabWidget;
+    QStackedWidget *stackedWidget;
+    QWidget *page;
+    QWidget *page_2;
 
     void setupUi(QWidget *mainwindow)
     {
@@ -128,10 +130,16 @@ public:
         widget_3->setObjectName("widget_3");
         verticalLayout_3 = new QVBoxLayout(widget_3);
         verticalLayout_3->setObjectName("verticalLayout_3");
-        tabWidget = new QTabWidget(widget_3);
-        tabWidget->setObjectName("tabWidget");
+        stackedWidget = new QStackedWidget(widget_3);
+        stackedWidget->setObjectName("stackedWidget");
+        page = new QWidget();
+        page->setObjectName("page");
+        stackedWidget->addWidget(page);
+        page_2 = new QWidget();
+        page_2->setObjectName("page_2");
+        stackedWidget->addWidget(page_2);
 
-        verticalLayout_3->addWidget(tabWidget);
+        verticalLayout_3->addWidget(stackedWidget);
 
 
         horizontalLayout_2->addWidget(widget_3);
@@ -141,9 +149,6 @@ public:
 
 
         retranslateUi(mainwindow);
-
-        tabWidget->setCurrentIndex(-1);
-
 
         QMetaObject::connectSlotsByName(mainwindow);
     } // setupUi

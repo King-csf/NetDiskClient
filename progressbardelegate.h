@@ -21,16 +21,13 @@ class ProgressBarDelegate : public QStyledItemDelegate
       Q_OBJECT
 public:
     ProgressBarDelegate();
+    explicit ProgressBarDelegate(QObject *parent = nullptr)
+        : QStyledItemDelegate(parent) {}
+
     void paint(QPainter* painter,
                const QStyleOptionViewItem& option,
                const QModelIndex& index) const override;
 
-    QSize sizeHint(const QStyleOptionViewItem& option,
-                   const QModelIndex& index) const override;
-
-    bool editorEvent(QEvent* event, QAbstractItemModel* model,
-                     const QStyleOptionViewItem& option,
-                     const QModelIndex& index) override;
 signals:
     void pauseToggled(int row, bool paused);
 };

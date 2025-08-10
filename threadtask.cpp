@@ -82,10 +82,12 @@ void ThreadTask::run()
             qDebug() << "发送数据块失败, chunkId:" << fileChunk.chunkId << ", error:" << reply->errorString();
         } else {
             //qDebug() << "成功发送块" << readSize << ", chunkId:" << fileChunk.chunkId;
+            haveSend +=readSize;
+            emit chunkSend(fileChunk.filename,fileChunk.chunkId,haveSend);
         }
         
         reply->deleteLater();
-        haveSend +=readSize;
+
     }
     
     f.close();

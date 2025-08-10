@@ -24,6 +24,7 @@ public:
     // QFile * f;
 signals:
     void chunkFinish(QString url,int chunkId);
+    void chunkSend(QString filename,int chunkId, qint64 haveSend);
 };
 
 #endif // THREADTASK_H

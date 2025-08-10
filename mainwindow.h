@@ -57,6 +57,8 @@ private slots:
 
     void on_pushButton_clicked();
 
+    void on_listWidget_currentTextChanged(const QString &currentText);
+
 private :
 
 

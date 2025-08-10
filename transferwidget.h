@@ -4,7 +4,8 @@
 #include <QWidget>
 #include <QStandardItemModel>
 #include "filetrans.h"
-#include <QVector>
+#include <QMap>
+#include "progressbardelegate.h"
 
 namespace Ui {
 class TransferWidget;
@@ -24,7 +25,7 @@ public:
 private:
     Ui::TransferWidget *ui;
     QStandardItemModel* model;
-    QVector<TransferInfo> transferList;
+    QMap<QString,TransferInfo> transferList;
 };
 
 #endif // TRANSFERWIDGET_H

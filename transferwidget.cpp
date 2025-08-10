@@ -27,6 +27,8 @@ TransferWidget::TransferWidget(QWidget *parent)
         "QTreeView::branch { border: none; }"
         );
 
+    ui->treeView->setItemDelegateForColumn(3, new ProgressBarDelegate(ui->treeView));
+
 }
 
 TransferWidget::~TransferWidget()
@@ -39,7 +41,7 @@ void TransferWidget::initTransList()
     for(auto it = transferList.begin(); it != transferList.end(); it++)
     {
         QList<QStandardItem*> row;
-        row << new QStandardItem(QIcon(":/new/prefix1/image/文件.png"),it->filename)
+        row << new QStandardItem(it->filename)
             << new QStandardItem(0)
             << new QStandardItem(it->size)
             << new QStandardItem("0%");
@@ -58,5 +60,13 @@ void TransferWidget::addTranserFile(FileTrans *fileTrans)
         .size = fileTrans->size
     };
 
-    transferList.push_back(transInfo);
+    transferList[transInfo.filename] = transInfo;
+
+    QList<QStandardItem*> row;
+    row << new QStandardItem(transInfo.filename)
+        << new QStandardItem(0)
+        << new QStandardItem(transInfo.size)
+        << new QStandardItem("0%");
+    ;
+    model->appendRow(row);
 }

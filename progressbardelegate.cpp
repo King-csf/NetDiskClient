@@ -4,41 +4,32 @@ ProgressBarDelegate::ProgressBarDelegate() {}
 
 void ProgressBarDelegate::paint(QPainter *painter, const QStyleOptionViewItem &option, const QModelIndex &index) const
 {
-    if (index.column() != 1) {   // 第 1 列（大小列）画进度
+    // 取出进度列表
+    QVariant v = index.data();
+    QVector<int> progresses = v.value<QVector<int>>();
+
+    if (progresses.size() == 0)
+    {
         QStyledItemDelegate::paint(painter, option, index);
         return;
     }
 
-    int progress = index.data(Qt::UserRole + 1).toInt(); // 0~100
-    QString text = index.data(Qt::DisplayRole).toString(); // 原内容
+    int barHeight = option.rect.height() / progresses.size();
 
-    QStyleOptionProgressBar bar;
-    bar.rect = option.rect.adjusted(2, 2, -2, -2);
-    bar.minimum = 0;
-    bar.maximum = 100;
-    bar.progress = progress;
-    bar.text = QString("%1 (%2%)").arg(text).arg(progress);
-    bar.textVisible = true;
+    for (int i = 0; i < progresses.size(); i++)
+    {
+        QRect barRect = option.rect.adjusted(2, i * barHeight + 2, -2, -(progresses.size() - i - 1) * barHeight - 2);
 
-    QApplication::style()->drawControl(QStyle::CE_ProgressBar, &bar, painter);
-}
+        // 背景
+        painter->fillRect(barRect, QColor("#e0e0e0"));
 
-QSize ProgressBarDelegate::sizeHint(const QStyleOptionViewItem &option, const QModelIndex &index) const
-{
-    return QSize(200, 30);   // 行高
-}
+        // 前景（蓝色填充）
+        int fillWidth = static_cast<int>(barRect.width() * (progresses[i] / 100.0));
+        QRect fillRect(barRect.left(), barRect.top(), fillWidth, barRect.height());
+        painter->fillRect(fillRect, QColor("#3498db"));
 
-bool ProgressBarDelegate::editorEvent(QEvent *event, QAbstractItemModel *model, const QStyleOptionViewItem &option, const QModelIndex &index)
-{
-    if (event->type() == QEvent::MouseButtonRelease && index.column() == 2) {
-        QRect btnRect = option.rect.adjusted(option.rect.width() - 65, 2, -2, -2);
-        auto* me = static_cast<QMouseEvent*>(event);
-        if (btnRect.contains(me->pos())) {
-            bool paused = index.data(Qt::UserRole + 2).toBool();
-            model->setData(index, !paused, Qt::UserRole + 2);
-            emit pauseToggled(index.row(), !paused);
-            return true;
-        }
+        // 百分比文字
+        painter->drawText(barRect, Qt::AlignCenter, QString("%1%").arg(progresses[i]));
     }
-    return false;
 }
+

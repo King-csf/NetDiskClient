@@ -13,16 +13,6 @@ FileTrans::FileTrans(int threadNum)
     manager = new QNetworkAccessManager(this);
 }
 
-FileTrans::FileTrans(FileTrans &fileTrans)
-{
-    this->curFilePath = fileTrans.curFilePath;
-    this->fileChunkList = fileTrans.fileChunkList;
-    this->filePath = fileTrans.filePath;
-    this->filename = fileTrans.filename;
-    this->size = fileTrans.size;
-    this->threadNum = fileTrans.threadNum;
-}
-
 
 
 void FileTrans::splitFile()
@@ -39,7 +29,15 @@ void FileTrans::splitFile()
 
     connect(reply, &QNetworkReply::finished, this, [this](){
         QNetworkReply *reply = qobject_cast<QNetworkReply*>(sender());
+        
+        if (reply->error() != QNetworkReply::NoError) {
+            qDebug() << "获取上传进度失败:" << reply->errorString();
+            qDebug() << "URL:" << reply->url().toString();
+            // 即使网络请求失败，也继续进行文件分片
+        }
+        
         auto respones =  reply->readAll();
+        qDebug() << "服务器响应:" << respones;
         //未传输过
         if(respones.toStdString() == "NO Record")
         {
