@@ -2,10 +2,12 @@ D:/ANetDiskStorage/NetDiskClient/build/Desktop_Qt_6_8_1_MinGW_64_bit-Debug/NetDi
   D:/ANetDiskStorage/NetDiskClient/build/Desktop_Qt_6_8_1_MinGW_64_bit-Debug/NetDiskClient_autogen/moc_predefs.h \
   D:/Qt/6.8.1/mingw_64/include/QtCore/QEvent \
   D:/Qt/6.8.1/mingw_64/include/QtCore/QList \
+  D:/Qt/6.8.1/mingw_64/include/QtCore/QMetaType \
   D:/Qt/6.8.1/mingw_64/include/QtCore/QObject \
   D:/Qt/6.8.1/mingw_64/include/QtCore/QRect \
   D:/Qt/6.8.1/mingw_64/include/QtCore/QSize \
   D:/Qt/6.8.1/mingw_64/include/QtCore/QSizeF \
+  D:/Qt/6.8.1/mingw_64/include/QtCore/QVector \
   D:/Qt/6.8.1/mingw_64/include/QtCore/q20functional.h \
   D:/Qt/6.8.1/mingw_64/include/QtCore/q20iterator.h \
   D:/Qt/6.8.1/mingw_64/include/QtCore/q20memory.h \
@@ -135,6 +137,7 @@ D:/ANetDiskStorage/NetDiskClient/build/Desktop_Qt_6_8_1_MinGW_64_bit-Debug/NetDi
   D:/Qt/6.8.1/mingw_64/include/QtCore/qutf8stringview.h \
   D:/Qt/6.8.1/mingw_64/include/QtCore/qvariant.h \
   D:/Qt/6.8.1/mingw_64/include/QtCore/qvarlengtharray.h \
+  D:/Qt/6.8.1/mingw_64/include/QtCore/qvector.h \
   D:/Qt/6.8.1/mingw_64/include/QtCore/qversiontagging.h \
   D:/Qt/6.8.1/mingw_64/include/QtCore/qxptype_traits.h \
   D:/Qt/6.8.1/mingw_64/include/QtCore/qyieldcpu.h \

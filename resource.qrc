@@ -6,5 +6,7 @@
         <file>image/文档.png</file>
         <file>image/文件.png</file>
         <file>image/返回-copy.png</file>
+        <file>image/下载.png</file>
+        <file>image/删除.png</file>
     </qresource>
 </RCC>

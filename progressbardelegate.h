@@ -6,7 +6,10 @@
 #include <QEvent>
 #include <QMouseEvent>
 #include <QApplication>
+#include <QVector>
+#include <QMetaType>
 
+Q_DECLARE_METATYPE(QVector<int>)
 
 struct DownloadTask {
     QString fileName;

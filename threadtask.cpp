@@ -83,7 +83,7 @@ void ThreadTask::run()
         } else {
             //qDebug() << "成功发送块" << readSize << ", chunkId:" << fileChunk.chunkId;
             haveSend +=readSize;
-            emit chunkSend(fileChunk.filename,fileChunk.chunkId,haveSend);
+            emit chunkSend(fileChunk.filename,fileChunk.chunkId,fileChunk.chunkSize,haveSend);
         }
         
         reply->deleteLater();
@@ -91,7 +91,7 @@ void ThreadTask::run()
     }
     
     f.close();
-    emit chunkFinish(fileChunk.url,fileChunk.chunkId);
+    emit chunkFinish(fileChunk.filename,fileChunk.url,fileChunk.chunkId);
 }
 
 

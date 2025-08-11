@@ -101,6 +101,7 @@ D:/ANetDiskStorage/NetDiskClient/build/Desktop_Qt_6_8_1_MinGW_64_bit-Debug/NetDi
   D:/Qt/6.8.1/mingw_64/include/QtCore/qhashfunctions.h \
   D:/Qt/6.8.1/mingw_64/include/QtCore/qiodevice.h \
   D:/Qt/6.8.1/mingw_64/include/QtCore/qiodevicebase.h \
+  D:/Qt/6.8.1/mingw_64/include/QtCore/qitemselectionmodel.h \
   D:/Qt/6.8.1/mingw_64/include/QtCore/qiterable.h \
   D:/Qt/6.8.1/mingw_64/include/QtCore/qiterator.h \
   D:/Qt/6.8.1/mingw_64/include/QtCore/qjsonarray.h \
@@ -280,10 +281,14 @@ D:/ANetDiskStorage/NetDiskClient/build/Desktop_Qt_6_8_1_MinGW_64_bit-Debug/NetDi
   D:/Qt/6.8.1/mingw_64/include/QtWidgets/QDialog \
   D:/Qt/6.8.1/mingw_64/include/QtWidgets/QFileDialog \
   D:/Qt/6.8.1/mingw_64/include/QtWidgets/QMainWindow \
+  D:/Qt/6.8.1/mingw_64/include/QtWidgets/QMenu \
   D:/Qt/6.8.1/mingw_64/include/QtWidgets/QMessageBox \
   D:/Qt/6.8.1/mingw_64/include/QtWidgets/QStyledItemDelegate \
+  D:/Qt/6.8.1/mingw_64/include/QtWidgets/QTreeView \
   D:/Qt/6.8.1/mingw_64/include/QtWidgets/QWidget \
   D:/Qt/6.8.1/mingw_64/include/QtWidgets/qabstractitemdelegate.h \
+  D:/Qt/6.8.1/mingw_64/include/QtWidgets/qabstractitemview.h \
+  D:/Qt/6.8.1/mingw_64/include/QtWidgets/qabstractscrollarea.h \
   D:/Qt/6.8.1/mingw_64/include/QtWidgets/qabstractslider.h \
   D:/Qt/6.8.1/mingw_64/include/QtWidgets/qabstractspinbox.h \
   D:/Qt/6.8.1/mingw_64/include/QtWidgets/qapplication.h \
@@ -292,6 +297,7 @@ D:/ANetDiskStorage/NetDiskClient/build/Desktop_Qt_6_8_1_MinGW_64_bit-Debug/NetDi
   D:/Qt/6.8.1/mingw_64/include/QtWidgets/qfiledialog.h \
   D:/Qt/6.8.1/mingw_64/include/QtWidgets/qframe.h \
   D:/Qt/6.8.1/mingw_64/include/QtWidgets/qmainwindow.h \
+  D:/Qt/6.8.1/mingw_64/include/QtWidgets/qmenu.h \
   D:/Qt/6.8.1/mingw_64/include/QtWidgets/qmessagebox.h \
   D:/Qt/6.8.1/mingw_64/include/QtWidgets/qrubberband.h \
   D:/Qt/6.8.1/mingw_64/include/QtWidgets/qsizepolicy.h \
@@ -301,6 +307,7 @@ D:/ANetDiskStorage/NetDiskClient/build/Desktop_Qt_6_8_1_MinGW_64_bit-Debug/NetDi
   D:/Qt/6.8.1/mingw_64/include/QtWidgets/qstyleoption.h \
   D:/Qt/6.8.1/mingw_64/include/QtWidgets/qtabbar.h \
   D:/Qt/6.8.1/mingw_64/include/QtWidgets/qtabwidget.h \
+  D:/Qt/6.8.1/mingw_64/include/QtWidgets/qtreeview.h \
   D:/Qt/6.8.1/mingw_64/include/QtWidgets/qtwidgets-config.h \
   D:/Qt/6.8.1/mingw_64/include/QtWidgets/qtwidgetsexports.h \
   D:/Qt/6.8.1/mingw_64/include/QtWidgets/qtwidgetsglobal.h \

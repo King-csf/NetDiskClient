@@ -11,6 +11,8 @@
 #include "json.hpp"
 #include <QJsonObject>
 #include <QJsonDocument>
+#include <QMenu>
+#include <QTreeView>
 #include "createdirdialog.h"
 
 using json = nlohmann::json;
@@ -54,6 +56,7 @@ public:
 
     void CreateDir();
 
+
 signals:
     void getCurFileListFinish(QString path);
 
@@ -61,6 +64,8 @@ private slots:
     void on_treeView_doubleClicked(const QModelIndex &index);
 
     void on_toolButton_clicked();
+
+    // void on_treeView_clicked(const QModelIndex &index);
 
 private:
     Ui::ListWidget *ui;

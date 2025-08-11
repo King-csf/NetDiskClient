@@ -7,7 +7,7 @@
 				{
 					"build" : ".",
 					"hasInstallRule" : true,
-					"jsonFile" : "directory-.-Debug-f16014bf77694a26edd5.json",
+					"jsonFile" : "directory-.-Debug-8549cbe2e239808a03f1.json",
 					"minimumCMakeVersion" : 
 					{
 						"string" : "3.16"
@@ -44,7 +44,7 @@
 				{
 					"directoryIndex" : 0,
 					"id" : "NetDiskClient::@6890427a1f51a3e7e1df",
-					"jsonFile" : "target-NetDiskClient-Debug-e3eb942c022455095fbd.json",
+					"jsonFile" : "target-NetDiskClient-Debug-97218d44770d8434ed0d.json",
 					"name" : "NetDiskClient",
 					"projectIndex" : 0
 				},

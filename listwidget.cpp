@@ -222,6 +222,7 @@ void ListWidget::CreateDir()
     }
 }
 
+
 void ListWidget::on_treeView_doubleClicked(const QModelIndex &index)
 {
     QModelIndex fileIndex = ui->treeView->model()->index(index.row(), 0);
@@ -265,4 +266,19 @@ void ListWidget::on_toolButton_clicked()
         reSetFileList();
     });
 }
+
+
+// void ListWidget::on_treeView_clicked(const QModelIndex &index)
+// {
+
+//     //单击弹出菜单
+//     QMenu menu(this);
+//     menu.addAction(QString("打开"), [=]() {
+
+//     });
+//     menu.addAction(QString("删除"), [=]() {
+
+//     });
+//     menu.exec();
+// }
 

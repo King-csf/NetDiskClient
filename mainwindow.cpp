@@ -14,6 +14,14 @@ mainwindow::mainwindow(QWidget *parent)
 
 mainwindow::~mainwindow()
 {
+    // 清理所有活跃的传输对象
+    for(FileTrans* trans : activeTransfers) {
+        if(trans) {
+            trans->deleteLater();
+        }
+    }
+    activeTransfers.clear();
+    
     delete ui;
 }
 
@@ -84,15 +92,9 @@ void mainwindow::on_pushButton_2_clicked()
 //上传文件
 void mainwindow::on_pushButton_clicked()
 {
-    //打开文件对话框
-    // QFileDialog fdialog;
-    // fdialog.setFileMode(QFileDialog::ExistingFiles);
-    // fdialog.setNameFilter("*.cpp *.c *.h");
-    // fdialog.exec();
-    // QStringList slist = fdialog.selectedFiles();
     qDebug() << "上传文件";
 
-    QString filePath = QFileDialog::getOpenFileName(this,"选择文件","/home","全部(*.*))");
+    QString filePath = QFileDialog::getOpenFileName(this,"选择文件","/home","全部(*.*)))");
     if( filePath.isEmpty() || filePath == "" )
     {
         return;
@@ -100,20 +102,32 @@ void mainwindow::on_pushButton_clicked()
 
     qDebug() << filePath;
 
-    filetrans->reInit(filePath);
-    uploadList[filetrans->url] = 0;
-    qDebug() << "url: "<< filetrans->url;
-    transferWidget->addTranserFile(filetrans);
+    // 为每个文件创建独立的FileTrans对象
+    FileTrans* currentFileTrans = new FileTrans(4);
+    currentFileTrans->curFilePath = filetrans->curFilePath; // 复制当前路径
+    currentFileTrans->reInit(filePath);
+    uploadList[currentFileTrans->url] = 0;
+    qDebug() << "url: "<< currentFileTrans->url;
+    
+    // 添加到活跃传输列表
+    activeTransfers.append(currentFileTrans);
+    
+    transferWidget->addTranserFile(currentFileTrans);
 
     //分片完成放入线程池
-    connect(filetrans,&FileTrans::splitFinish,this,[this](){
+    connect(currentFileTrans,&FileTrans::splitFinish,this,[this, currentFileTrans](){
         auto threadPool = QThreadPool::globalInstance();
         
-        for(auto & chunk:this->filetrans->fileChunkList)
+        // 捕获当前FileTrans对象，确保每个文件使用独立的对象
+        QString currentUrl = currentFileTrans->url;
+        QString currentFilename = currentFileTrans->filename;
+        
+        for(auto & chunk : currentFileTrans->fileChunkList)
         {
             auto task = new ThreadTask(chunk);
             threadPool->start(task);
-            connect(task,&ThreadTask::chunkFinish,this,[this](QString url,int chunkId){
+            connect(task,&ThreadTask::chunkFinish,this,[this, currentUrl, currentFileTrans]
+                    (QString filename,QString url,int chunkId){
                 uploadList[url]++;
                 if(uploadList[url] == 4)
                 {
@@ -122,21 +136,23 @@ void mainwindow::on_pushButton_clicked()
                     QNetworkRequest req(u);
                     req.setRawHeader("Result","END");
                     this->manager->post(req,nullptr);
+                    
+                    // 传输完成，清理FileTrans对象
+                    activeTransfers.removeOne(currentFileTrans);
+                    currentFileTrans->deleteLater();
+                    qDebug() << "FileTrans对象已标记删除: " << filename;
                 }
             });
 
             connect(task,&ThreadTask::chunkSend,this,[this]
-                    (QString file,int chunkId, qint64 haveSend){
-
+                    (QString filename,int chunkId, qint64 chunkSize,qint64 haveSend){
+                // 使用独立的文件名和块ID更新进度
+                transferWidget->updateProgress(filename, chunkId, chunkSize, haveSend);
             });
         }
-
     });
 
-
 }
-
-
 
 
 void mainwindow::on_listWidget_currentTextChanged(const QString &currentText)

@@ -14,6 +14,29 @@ void ProgressBarDelegate::paint(QPainter *painter, const QStyleOptionViewItem &o
         return;
     }
 
+    // 检查是否所有进度都是100%（完成状态）
+    bool allCompleted = true;
+    for (int progress : progresses) {
+        if (progress < 100) {
+            allCompleted = false;
+            break;
+        }
+    }
+
+    // 如果全部完成，显示单一的完成状态
+    if (allCompleted) {
+        QRect completeRect = option.rect.adjusted(2, 2, -2, -2);
+        
+        // 完成状态背景（绿色）
+        painter->fillRect(completeRect, QColor("#27ae60"));
+        
+        // 完成状态文字
+        painter->setPen(QColor("white"));
+        painter->drawText(completeRect, Qt::AlignCenter, "已完成");
+        return;
+    }
+
+    // 正常的多线程进度显示
     int barHeight = option.rect.height() / progresses.size();
 
     for (int i = 0; i < progresses.size(); i++)
@@ -28,8 +51,7 @@ void ProgressBarDelegate::paint(QPainter *painter, const QStyleOptionViewItem &o
         QRect fillRect(barRect.left(), barRect.top(), fillWidth, barRect.height());
         painter->fillRect(fillRect, QColor("#3498db"));
 
-        // 百分比文字
-        painter->drawText(barRect, Qt::AlignCenter, QString("%1%").arg(progresses[i]));
+        // 不显示百分比文字，只显示进度条
     }
 }
 

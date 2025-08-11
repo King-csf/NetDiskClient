@@ -23,8 +23,8 @@ public:
     // qint64 haveSend;
     // QFile * f;
 signals:
-    void chunkFinish(QString url,int chunkId);
-    void chunkSend(QString filename,int chunkId, qint64 haveSend);
+    void chunkFinish(QString filename,QString url,int chunkId);
+    void chunkSend(QString filename,int chunkId,qint64 chunkSzie, qint64 haveSend);
 };
 
 #endif // THREADTASK_H

@@ -71,6 +71,7 @@ private :
     static QString account; // 账号
 
     FileTrans * filetrans;
+    QList<FileTrans*> activeTransfers; // 管理活跃的传输对象
 
     QMap<QString,int> uploadList;
 

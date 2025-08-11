@@ -74,6 +74,7 @@ D:/ANetDiskStorage/NetDiskClient/build/Desktop_Qt_6_8_1_MinGW_64_bit-Debug/NetDi
   D:/Qt/6.8.1/mingw_64/include/QtCore/qhashfunctions.h \
   D:/Qt/6.8.1/mingw_64/include/QtCore/qiodevice.h \
   D:/Qt/6.8.1/mingw_64/include/QtCore/qiodevicebase.h \
+  D:/Qt/6.8.1/mingw_64/include/QtCore/qitemselectionmodel.h \
   D:/Qt/6.8.1/mingw_64/include/QtCore/qiterable.h \
   D:/Qt/6.8.1/mingw_64/include/QtCore/qiterator.h \
   D:/Qt/6.8.1/mingw_64/include/QtCore/qjsondocument.h \
@@ -183,6 +184,7 @@ D:/ANetDiskStorage/NetDiskClient/build/Desktop_Qt_6_8_1_MinGW_64_bit-Debug/NetDi
   D:/Qt/6.8.1/mingw_64/include/QtGui/qtguiexports.h \
   D:/Qt/6.8.1/mingw_64/include/QtGui/qtguiglobal.h \
   D:/Qt/6.8.1/mingw_64/include/QtGui/qtransform.h \
+  D:/Qt/6.8.1/mingw_64/include/QtGui/qvalidator.h \
   D:/Qt/6.8.1/mingw_64/include/QtGui/qwindowdefs.h \
   D:/Qt/6.8.1/mingw_64/include/QtGui/qwindowdefs_win.h \
   D:/Qt/6.8.1/mingw_64/include/QtNetwork/QNetworkAccessManager \
@@ -208,12 +210,28 @@ D:/ANetDiskStorage/NetDiskClient/build/Desktop_Qt_6_8_1_MinGW_64_bit-Debug/NetDi
   D:/Qt/6.8.1/mingw_64/include/QtNetwork/qtnetworkexports.h \
   D:/Qt/6.8.1/mingw_64/include/QtNetwork/qtnetworkglobal.h \
   D:/Qt/6.8.1/mingw_64/include/QtWidgets/QDialog \
+  D:/Qt/6.8.1/mingw_64/include/QtWidgets/QMenu \
   D:/Qt/6.8.1/mingw_64/include/QtWidgets/QMessageBox \
+  D:/Qt/6.8.1/mingw_64/include/QtWidgets/QTreeView \
   D:/Qt/6.8.1/mingw_64/include/QtWidgets/QWidget \
+  D:/Qt/6.8.1/mingw_64/include/QtWidgets/qabstractitemdelegate.h \
+  D:/Qt/6.8.1/mingw_64/include/QtWidgets/qabstractitemview.h \
+  D:/Qt/6.8.1/mingw_64/include/QtWidgets/qabstractscrollarea.h \
+  D:/Qt/6.8.1/mingw_64/include/QtWidgets/qabstractslider.h \
+  D:/Qt/6.8.1/mingw_64/include/QtWidgets/qabstractspinbox.h \
   D:/Qt/6.8.1/mingw_64/include/QtWidgets/qdialog.h \
   D:/Qt/6.8.1/mingw_64/include/QtWidgets/qdialogbuttonbox.h \
+  D:/Qt/6.8.1/mingw_64/include/QtWidgets/qframe.h \
+  D:/Qt/6.8.1/mingw_64/include/QtWidgets/qmenu.h \
   D:/Qt/6.8.1/mingw_64/include/QtWidgets/qmessagebox.h \
+  D:/Qt/6.8.1/mingw_64/include/QtWidgets/qrubberband.h \
   D:/Qt/6.8.1/mingw_64/include/QtWidgets/qsizepolicy.h \
+  D:/Qt/6.8.1/mingw_64/include/QtWidgets/qslider.h \
+  D:/Qt/6.8.1/mingw_64/include/QtWidgets/qstyle.h \
+  D:/Qt/6.8.1/mingw_64/include/QtWidgets/qstyleoption.h \
+  D:/Qt/6.8.1/mingw_64/include/QtWidgets/qtabbar.h \
+  D:/Qt/6.8.1/mingw_64/include/QtWidgets/qtabwidget.h \
+  D:/Qt/6.8.1/mingw_64/include/QtWidgets/qtreeview.h \
   D:/Qt/6.8.1/mingw_64/include/QtWidgets/qtwidgets-config.h \
   D:/Qt/6.8.1/mingw_64/include/QtWidgets/qtwidgetsexports.h \
   D:/Qt/6.8.1/mingw_64/include/QtWidgets/qtwidgetsglobal.h \

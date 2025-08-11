@@ -14,9 +14,9 @@
 #include <QtWidgets/QApplication>
 #include <QtWidgets/QHeaderView>
 #include <QtWidgets/QToolButton>
-#include <QtWidgets/QTreeView>
 #include <QtWidgets/QVBoxLayout>
 #include <QtWidgets/QWidget>
+#include <mytreeview.h>
 
 QT_BEGIN_NAMESPACE
 
@@ -25,7 +25,7 @@ class Ui_ListWidget
 public:
     QVBoxLayout *verticalLayout;
     QToolButton *toolButton;
-    QTreeView *treeView;
+    MyTreeView *treeView;
 
     void setupUi(QWidget *ListWidget)
     {
@@ -46,7 +46,7 @@ public:
 
         verticalLayout->addWidget(toolButton);
 
-        treeView = new QTreeView(ListWidget);
+        treeView = new MyTreeView(ListWidget);
         treeView->setObjectName("treeView");
 
         verticalLayout->addWidget(treeView);
