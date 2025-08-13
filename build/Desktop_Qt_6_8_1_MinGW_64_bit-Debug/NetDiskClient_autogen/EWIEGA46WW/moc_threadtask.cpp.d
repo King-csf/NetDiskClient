@@ -1,5 +1,6 @@
 D:/ANetDiskStorage/NetDiskClient/build/Desktop_Qt_6_8_1_MinGW_64_bit-Debug/NetDiskClient_autogen/EWIEGA46WW/moc_threadtask.cpp: D:/ANetDiskStorage/NetDiskClient/threadtask.h \
   D:/ANetDiskStorage/NetDiskClient/build/Desktop_Qt_6_8_1_MinGW_64_bit-Debug/NetDiskClient_autogen/moc_predefs.h \
+  D:/ANetDiskStorage/NetDiskClient/config.h \
   D:/ANetDiskStorage/NetDiskClient/filetrans.h \
   D:/ANetDiskStorage/NetDiskClient/json.hpp \
   D:/Qt/6.8.1/mingw_64/include/QtCore/QEventLoop \

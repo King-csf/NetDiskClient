@@ -145,6 +145,14 @@ build CMakeFiles/NetDiskClient.dir/mytreeview.cpp.obj: CXX_COMPILER__NetDiskClie
   OBJECT_DIR = CMakeFiles\NetDiskClient.dir
   OBJECT_FILE_DIR = CMakeFiles\NetDiskClient.dir
 
+build CMakeFiles/NetDiskClient.dir/downloadtask.cpp.obj: CXX_COMPILER__NetDiskClient_unscanned_Debug D$:/ANetDiskStorage/NetDiskClient/downloadtask.cpp || cmake_object_order_depends_target_NetDiskClient
+  DEFINES = -DMINGW_HAS_SECURE_API=1 -DQT_CORE_LIB -DQT_GUI_LIB -DQT_NEEDS_QMAIN -DQT_NETWORK_LIB -DQT_WIDGETS_LIB -DUNICODE -DWIN32 -DWIN64 -D_ENABLE_EXTENDED_ALIGNED_STORAGE -D_UNICODE -D_WIN64
+  DEP_FILE = CMakeFiles\NetDiskClient.dir\downloadtask.cpp.obj.d
+  FLAGS = -DQT_QML_DEBUG -g -std=gnu++20 -fdiagnostics-color=always
+  INCLUDES = -ID:/ANetDiskStorage/NetDiskClient/build/Desktop_Qt_6_8_1_MinGW_64_bit-Debug/NetDiskClient_autogen/include -ID:/ANetDiskStorage/NetDiskClient -isystem D:/Qt/6.8.1/mingw_64/include/QtCore -isystem D:/Qt/6.8.1/mingw_64/include -isystem D:/Qt/6.8.1/mingw_64/mkspecs/win32-g++ -isystem D:/Qt/6.8.1/mingw_64/include/QtWidgets -isystem D:/Qt/6.8.1/mingw_64/include/QtGui -isystem D:/Qt/6.8.1/mingw_64/include/QtNetwork
+  OBJECT_DIR = CMakeFiles\NetDiskClient.dir
+  OBJECT_FILE_DIR = CMakeFiles\NetDiskClient.dir
+
 build CMakeFiles/NetDiskClient.dir/NetDiskClient_autogen/EWIEGA46WW/qrc_resource.cpp.obj: CXX_COMPILER__NetDiskClient_unscanned_Debug D$:/ANetDiskStorage/NetDiskClient/build/Desktop_Qt_6_8_1_MinGW_64_bit-Debug/NetDiskClient_autogen/EWIEGA46WW/qrc_resource.cpp || cmake_object_order_depends_target_NetDiskClient
   DEFINES = -DMINGW_HAS_SECURE_API=1 -DQT_CORE_LIB -DQT_GUI_LIB -DQT_NEEDS_QMAIN -DQT_NETWORK_LIB -DQT_WIDGETS_LIB -DUNICODE -DWIN32 -DWIN64 -D_ENABLE_EXTENDED_ALIGNED_STORAGE -D_UNICODE -D_WIN64
   DEP_FILE = CMakeFiles\NetDiskClient.dir\NetDiskClient_autogen\EWIEGA46WW\qrc_resource.cpp.obj.d
@@ -161,7 +169,7 @@ build CMakeFiles/NetDiskClient.dir/NetDiskClient_autogen/EWIEGA46WW/qrc_resource
 #############################################
 # Link the executable NetDiskClient.exe
 
-build NetDiskClient.exe: CXX_EXECUTABLE_LINKER__NetDiskClient_Debug CMakeFiles/NetDiskClient.dir/NetDiskClient_autogen/mocs_compilation.cpp.obj CMakeFiles/NetDiskClient.dir/main.cpp.obj CMakeFiles/NetDiskClient.dir/loginwidget.cpp.obj CMakeFiles/NetDiskClient.dir/mainwindow.cpp.obj CMakeFiles/NetDiskClient.dir/fileinfo.cpp.obj CMakeFiles/NetDiskClient.dir/createdirdialog.cpp.obj CMakeFiles/NetDiskClient.dir/transferwidget.cpp.obj CMakeFiles/NetDiskClient.dir/progressbardelegate.cpp.obj CMakeFiles/NetDiskClient.dir/filetrans.cpp.obj CMakeFiles/NetDiskClient.dir/threadtask.cpp.obj CMakeFiles/NetDiskClient.dir/listwidget.cpp.obj CMakeFiles/NetDiskClient.dir/mytreeview.cpp.obj CMakeFiles/NetDiskClient.dir/NetDiskClient_autogen/EWIEGA46WW/qrc_resource.cpp.obj | D$:/Qt/6.8.1/mingw_64/lib/libQt6Widgets.a D$:/Qt/6.8.1/mingw_64/lib/libQt6Network.a D$:/Qt/6.8.1/mingw_64/lib/libQt6Gui.a D$:/Qt/6.8.1/mingw_64/lib/libQt6Core.a D$:/Qt/6.8.1/mingw_64/lib/libQt6EntryPoint.a || NetDiskClient_autogen NetDiskClient_autogen_timestamp_deps
+build NetDiskClient.exe: CXX_EXECUTABLE_LINKER__NetDiskClient_Debug CMakeFiles/NetDiskClient.dir/NetDiskClient_autogen/mocs_compilation.cpp.obj CMakeFiles/NetDiskClient.dir/main.cpp.obj CMakeFiles/NetDiskClient.dir/loginwidget.cpp.obj CMakeFiles/NetDiskClient.dir/mainwindow.cpp.obj CMakeFiles/NetDiskClient.dir/fileinfo.cpp.obj CMakeFiles/NetDiskClient.dir/createdirdialog.cpp.obj CMakeFiles/NetDiskClient.dir/transferwidget.cpp.obj CMakeFiles/NetDiskClient.dir/progressbardelegate.cpp.obj CMakeFiles/NetDiskClient.dir/filetrans.cpp.obj CMakeFiles/NetDiskClient.dir/threadtask.cpp.obj CMakeFiles/NetDiskClient.dir/listwidget.cpp.obj CMakeFiles/NetDiskClient.dir/mytreeview.cpp.obj CMakeFiles/NetDiskClient.dir/downloadtask.cpp.obj CMakeFiles/NetDiskClient.dir/NetDiskClient_autogen/EWIEGA46WW/qrc_resource.cpp.obj | D$:/Qt/6.8.1/mingw_64/lib/libQt6Widgets.a D$:/Qt/6.8.1/mingw_64/lib/libQt6Network.a D$:/Qt/6.8.1/mingw_64/lib/libQt6Gui.a D$:/Qt/6.8.1/mingw_64/lib/libQt6Core.a D$:/Qt/6.8.1/mingw_64/lib/libQt6EntryPoint.a || NetDiskClient_autogen NetDiskClient_autogen_timestamp_deps
   FLAGS = -DQT_QML_DEBUG -g
   LINK_FLAGS = -mwindows
   LINK_LIBRARIES = D:/Qt/6.8.1/mingw_64/lib/libQt6Widgets.a  D:/Qt/6.8.1/mingw_64/lib/libQt6Network.a  D:/Qt/6.8.1/mingw_64/lib/libQt6Gui.a  -ld3d11  -ldxgi  -ldxguid  -ld3d12  D:/Qt/6.8.1/mingw_64/lib/libQt6Core.a  -lmpr  -luserenv  -lmingw32  D:/Qt/6.8.1/mingw_64/lib/libQt6EntryPoint.a  -lshell32  -lws2_32  -lkernel32 -luser32 -lgdi32 -lwinspool -lshell32 -lole32 -loleaut32 -luuid -lcomdlg32 -ladvapi32

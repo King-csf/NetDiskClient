@@ -11,13 +11,13 @@
 
 Q_DECLARE_METATYPE(QVector<int>)
 
-struct DownloadTask {
-    QString fileName;
-    qint64 total = 0;
-    qint64 received = 0;
-    int progress = 0;
-    bool paused = false;
-};
+// struct DownloadTask {
+//     QString fileName;
+//     qint64 total = 0;
+//     qint64 received = 0;
+//     int progress = 0;
+//     bool paused = false;
+// };
 
 class ProgressBarDelegate : public QStyledItemDelegate
 {

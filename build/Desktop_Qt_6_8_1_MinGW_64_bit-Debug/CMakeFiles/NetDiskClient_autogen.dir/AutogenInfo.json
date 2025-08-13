@@ -414,9 +414,21 @@
 	"HEADERS" : 
 	[
 		[
+			"D:/ANetDiskStorage/NetDiskClient/config.h",
+			"MU",
+			"EWIEGA46WW/moc_config.cpp",
+			null
+		],
+		[
 			"D:/ANetDiskStorage/NetDiskClient/createdirdialog.h",
 			"MU",
 			"EWIEGA46WW/moc_createdirdialog.cpp",
+			null
+		],
+		[
+			"D:/ANetDiskStorage/NetDiskClient/downloadtask.h",
+			"MU",
+			"EWIEGA46WW/moc_downloadtask.cpp",
 			null
 		],
 		[
@@ -555,6 +567,7 @@
 	"SOURCES" : 
 	[
 		[ "D:/ANetDiskStorage/NetDiskClient/createdirdialog.cpp", "MU", null ],
+		[ "D:/ANetDiskStorage/NetDiskClient/downloadtask.cpp", "MU", null ],
 		[ "D:/ANetDiskStorage/NetDiskClient/fileinfo.cpp", "MU", null ],
 		[ "D:/ANetDiskStorage/NetDiskClient/filetrans.cpp", "MU", null ],
 		[ "D:/ANetDiskStorage/NetDiskClient/listwidget.cpp", "MU", null ],

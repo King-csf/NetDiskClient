@@ -37,6 +37,8 @@ if(${QT_VERSION_MAJOR} GREATER_EQUAL 6)
         threadtask.h threadtask.cpp
         listwidget.h listwidget.cpp listwidget.ui
         mytreeview.h mytreeview.cpp
+        downloadtask.h downloadtask.cpp
+        config.h
 
     )
 # Define target properties for Android with Qt 6 as:

@@ -22,7 +22,7 @@
 #include <QMap>
 #include "transferwidget.h"
 #include "listwidget.h"
-
+#include "config.h"
 
 class FileTrans;
 

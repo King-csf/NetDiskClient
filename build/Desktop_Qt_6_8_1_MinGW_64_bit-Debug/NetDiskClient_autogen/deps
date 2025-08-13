@@ -5,8 +5,11 @@ NetDiskClient_autogen/timestamp: \
 	D:/ANetDiskStorage/NetDiskClient/build/Desktop_Qt_6_8_1_MinGW_64_bit-Debug/CMakeFiles/3.30.5/CMakeRCCompiler.cmake \
 	D:/ANetDiskStorage/NetDiskClient/build/Desktop_Qt_6_8_1_MinGW_64_bit-Debug/CMakeFiles/3.30.5/CMakeSystem.cmake \
 	D:/ANetDiskStorage/NetDiskClient/build/Desktop_Qt_6_8_1_MinGW_64_bit-Debug/NetDiskClient_autogen/moc_predefs.h \
+	D:/ANetDiskStorage/NetDiskClient/config.h \
 	D:/ANetDiskStorage/NetDiskClient/createdirdialog.cpp \
 	D:/ANetDiskStorage/NetDiskClient/createdirdialog.h \
+	D:/ANetDiskStorage/NetDiskClient/downloadtask.cpp \
+	D:/ANetDiskStorage/NetDiskClient/downloadtask.h \
 	D:/ANetDiskStorage/NetDiskClient/fileinfo.cpp \
 	D:/ANetDiskStorage/NetDiskClient/fileinfo.h \
 	D:/ANetDiskStorage/NetDiskClient/filetrans.cpp \

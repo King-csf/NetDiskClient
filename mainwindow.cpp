@@ -31,7 +31,7 @@ mainwindow::mainwindow(QString userRootFilePath,QString account,QWidget *parent 
 {
     ui->setupUi(this);
 
-    filetrans = new FileTrans(4);
+    filetrans = new FileTrans(THREAD_NUM);
     manager = new QNetworkAccessManager(this);
 
     transferWidget = new TransferWidget(this);
@@ -58,7 +58,7 @@ mainwindow::mainwindow(QString userRootFilePath,QString account,QWidget *parent 
     // //curFileList = firstFileList;
     // initTableView();
     auto threadPool = QThreadPool::globalInstance();
-    threadPool->setMaxThreadCount(4);
+    threadPool->setMaxThreadCount(THREAD_NUM);
 
 
 }
@@ -103,7 +103,7 @@ void mainwindow::on_pushButton_clicked()
     qDebug() << filePath;
 
     // 为每个文件创建独立的FileTrans对象
-    FileTrans* currentFileTrans = new FileTrans(4);
+    FileTrans* currentFileTrans = new FileTrans(THREAD_NUM);
     currentFileTrans->curFilePath = filetrans->curFilePath; // 复制当前路径
     currentFileTrans->reInit(filePath);
     uploadList[currentFileTrans->url] = 0;
@@ -129,7 +129,7 @@ void mainwindow::on_pushButton_clicked()
             connect(task,&ThreadTask::chunkFinish,this,[this, currentUrl, currentFileTrans]
                     (QString filename,QString url,int chunkId){
                 uploadList[url]++;
-                if(uploadList[url] == 4)
+                if(uploadList[url] == THREAD_NUM)
                 {
                     qDebug() << "url : " << url << "发送完成";
                     QUrl u(url);

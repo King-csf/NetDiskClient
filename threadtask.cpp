@@ -32,9 +32,9 @@ void ThreadTask::run()
 
     while (haveSend < fileChunk.chunkSize)
     {
-        char buf[262144];
-        int maxReadSize = fileChunk.chunkSize-haveSend > 262144
-                              ? 262144 :fileChunk.chunkSize-haveSend;
+        char buf[BUFFER_SIZE];
+        int maxReadSize = fileChunk.chunkSize-haveSend > BUFFER_SIZE
+                              ? BUFFER_SIZE :fileChunk.chunkSize-haveSend;
         qint64 readSize = f.read(buf,maxReadSize);
 
         if (readSize < 0 )

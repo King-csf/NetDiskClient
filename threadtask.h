@@ -6,6 +6,7 @@
 #include  <QFile>
 #include <QMessageBox>
 #include <QEventLoop>
+#include "config.h"
 
 
 class ThreadTask : public QObject,public QRunnable

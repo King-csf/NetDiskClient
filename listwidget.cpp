@@ -16,6 +16,9 @@ ListWidget::~ListWidget()
 
 void ListWidget::initTableView()
 {
+    //更新treeView的当前路径，用于下载
+    ui->treeView->curDirPath = this->curFilePath;
+
     // 创建模型
     model = new QStandardItemModel(this);
     model->setHorizontalHeaderLabels({"文件名", "大小", "修改时间"});
@@ -231,6 +234,7 @@ void ListWidget::on_treeView_doubleClicked(const QModelIndex &index)
     //更新当前路径
     this->curFilePath.push_back(fileName.toString());
     this->filetrans->curFilePath.push_back(fileName.toString());
+    ui->treeView->curDirPath.push_back(fileName.toString());
 
     getCurFileList();
 }
@@ -244,6 +248,8 @@ void ListWidget::on_toolButton_clicked()
     }
     this->filetrans->curFilePath.pop_back();
     curFilePath.pop_back();
+    ui->treeView->curDirPath.pop_back();
+
     QString path = getCurInDir(curFilePath);
     //去除"/"
     path.erase(path.end()-1);
