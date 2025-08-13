@@ -51,7 +51,9 @@ void ProgressBarDelegate::paint(QPainter *painter, const QStyleOptionViewItem &o
         QRect fillRect(barRect.left(), barRect.top(), fillWidth, barRect.height());
         painter->fillRect(fillRect, QColor("#3498db"));
 
-        // 不显示百分比文字，只显示进度条
+        // 百分比文字
+        painter->setPen(QColor("black"));
+        painter->drawText(barRect, Qt::AlignCenter, QString("%1%").arg(progresses[i]));
     }
 }
 

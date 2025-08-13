@@ -55,7 +55,7 @@ public:
     void reSetFileList(); //重新显示文件列表
 
     void CreateDir();
-
+    void addCurFilePath(QString dir);
 
 signals:
     void getCurFileListFinish(QString path);

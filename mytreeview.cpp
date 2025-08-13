@@ -28,8 +28,7 @@ void MyTreeView::mousePressEvent(QMouseEvent *event)
                     tr("文本文件 (*.txt);;所有文件 (*)"));  // 过滤器
 
                 QString downFilePath = getRightBtnFilePath(fileName.toString());
-                qDebug() << downFilePath;
-                getDownloadFileInfo(fileName.toString(),savePath);
+                getDownloadFileInfo(downFilePath,savePath);
             });
             menu.addAction(QIcon(":/new/prefix1/image/删除.png"),"删除",[=](){
 
@@ -45,6 +44,7 @@ QString MyTreeView::getRightBtnFilePath(const QString& fileName)
     QString res;
     for(auto & dir : this->curDirPath)
     {
+        qDebug() << "[DEBUG]dir:" << dir;
         res += dir + "/";
     }
     res += fileName;
@@ -54,23 +54,24 @@ QString MyTreeView::getRightBtnFilePath(const QString& fileName)
 QString MyTreeView::getDownloadFileInfo(const QString &fileName,const QString & savePath )
 {
     //获取要下载的文件大小信息，分块
-    QNetworkAccessManager  manager;
+
 
     QUrl u("http://192.168.111.200:8888/getDownloadInfo/" + fileName);
     QNetworkRequest req(u);
-
+    qDebug() << "[DEBUG]fileName: " << fileName;
     auto reply = manager.get(req);
-    qDebug() << "[DEBUG]:获取下载信息";
+    qDebug() << "[DEBUG]:获取下载信息:" << fileName;
     connect(reply, &QNetworkReply::finished,this,[this,fileName,savePath](){
         //解析回复
         auto reply = qobject_cast<QNetworkReply * >(sender());
         QString content = QString::fromStdString(reply->readAll().toStdString());
-
+        qDebug() << "[DEBUG] json内容：" << content.toStdString();
         json j = json::parse(content.toStdString());
 
         //不为文件夹
-        if(QString::fromStdString(j["filename"].get<std::string>()) != "false")
+        if(QString::fromStdString(j["isDirectory"].get<std::string>()) == "false")
         {
+            qDebug() << "[DEBUG] json内容：" << content.toStdString();
             qint64 size = j["size"].get<uintmax_t>();
             splitFile(fileName,savePath,size);
         }

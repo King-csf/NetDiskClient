@@ -48,7 +48,7 @@ mainwindow::mainwindow(QString userRootFilePath,QString account,QWidget *parent 
     filetrans->curFilePath.push_back(account);
 
     listWidget->userRootFilePath = account;
-    listWidget->curFilePath.push_back(account);
+    listWidget->addCurFilePath(account);
     listWidget->filetrans = this->filetrans;
 
     listWidget->parsePageFileName(userRootFilePath);
@@ -59,7 +59,6 @@ mainwindow::mainwindow(QString userRootFilePath,QString account,QWidget *parent 
     // initTableView();
     auto threadPool = QThreadPool::globalInstance();
     threadPool->setMaxThreadCount(THREAD_NUM);
-
 
 }
 

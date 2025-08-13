@@ -225,6 +225,12 @@ void ListWidget::CreateDir()
     }
 }
 
+void ListWidget::addCurFilePath(QString dir)
+{
+    this->curFilePath.push_back(dir);
+    ui->treeView->curDirPath.push_back(dir);
+}
+
 
 void ListWidget::on_treeView_doubleClicked(const QModelIndex &index)
 {
