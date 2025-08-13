@@ -64,7 +64,15 @@ QString MyTreeView::getDownloadFileInfo(const QString &fileName,const QString & 
     connect(reply, &QNetworkReply::finished,this,[this,fileName,savePath](){
         //解析回复
         auto reply = qobject_cast<QNetworkReply * >(sender());
+        
+        if (reply->error() != QNetworkReply::NoError) {
+            qDebug() << "获取下载信息失败:" << reply->errorString();
+            reply->deleteLater();
+            return;
+        }
+        
         QString content = QString::fromStdString(reply->readAll().toStdString());
+        reply->deleteLater();
         qDebug() << "[DEBUG] json内容：" << content.toStdString();
         json j = json::parse(content.toStdString());
 
@@ -83,6 +91,17 @@ QString MyTreeView::getDownloadFileInfo(const QString &fileName,const QString & 
 
 void MyTreeView::splitFile(QString fileName, QString savePath,qint64 size)
 {
+    // 预先创建指定大小的文件，避免多线程冲突
+    QFile preFile(savePath);
+    if(preFile.open(QFile::WriteOnly)) {
+        preFile.resize(size);  // 预分配文件大小
+        preFile.close();
+        qDebug() << "文件预分配成功，大小:" << size;
+    } else {
+        qDebug() << "文件预分配失败:" << savePath;
+        return;
+    }
+    
     qint64 chunkSize = size / THREAD_NUM;
     for(int i = 0; i < THREAD_NUM;i++)
     {

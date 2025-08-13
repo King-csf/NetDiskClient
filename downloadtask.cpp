@@ -16,7 +16,7 @@ void DownloadTask::run()
     QNetworkAccessManager  manager;
 
     QFile f(savePath);
-    if(!f.open(QFile::WriteOnly))
+    if(!f.open(QFile::ReadWrite))  // 使用ReadWrite模式，避免文件被截断
     {
         qDebug() << "无法打开文件：" << savePath;
         return;
@@ -31,11 +31,15 @@ void DownloadTask::run()
         QUrl u(fileChunk.url);
         QNetworkRequest req(u);
 
-        req.setRawHeader("Range",QByteArray::fromStdString(QString("bytes=%1-%2")
-                                                                .arg(haveWrite+fileChunk.chunkStart)
-                                                                .arg(haveWrite+fileChunk.chunkStart+BUFFER_SIZE)
-                                                                .toStdString()));
-          // 深拷贝数据
+        // 计算正确的Range请求范围
+        qint64 rangeStart = haveWrite + fileChunk.chunkStart;
+        qint64 rangeEnd = qMin(rangeStart + BUFFER_SIZE - 1, 
+                              fileChunk.chunkStart + fileChunk.chunkSize - 1);
+        
+        req.setRawHeader("Range", QString("bytes=%1-%2")
+                                    .arg(rangeStart)
+                                    .arg(rangeEnd).toUtf8());
+        
         QNetworkReply *reply = manager.get(req);
 
         // 等待请求完成
@@ -46,13 +50,21 @@ void DownloadTask::run()
         if (reply->error() != QNetworkReply::NoError) {
             qDebug() << "发送数据块失败, chunkId:" << fileChunk.chunkId << ", error:" << reply->errorString();
         } else {
-            f.seek(haveWrite+fileChunk.chunkSize);
+            // 修复文件写入位置：应该是chunkStart+haveWrite，而不是chunkSize+haveWrite
+            f.seek(fileChunk.chunkStart + haveWrite);
             auto data = reply->readAll();
-            f.write(data);
+            qint64 written = f.write(data);
+            if (written != data.size()) {
+                qDebug() << "文件写入不完整, chunkId:" << fileChunk.chunkId;
+            }
             haveWrite += data.size();
+            qDebug() << "chunkId:" << fileChunk.chunkId << "已写入:" << haveWrite << "/" << fileChunk.chunkSize;
         }
 
         reply->deleteLater();
 
     }
+    
+    f.close();
+    qDebug() << "下载任务完成, chunkId:" << fileChunk.chunkId;
 }

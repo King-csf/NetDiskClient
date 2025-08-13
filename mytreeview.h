@@ -26,6 +26,7 @@ public:
 
     QVector<QString> curDirPath;
 
+
     QString getRightBtnFilePath(const QString& fileName);
     QString getDownloadFileInfo(const QString& fileName,const QString & savePath );
     void splitFile(QString fileName,QString savePath ,qint64 size);
