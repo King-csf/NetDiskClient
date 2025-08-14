@@ -20,6 +20,7 @@ public:
     FileChunk fileChunk;
     QString savePath;
 
+
 };
 
 #endif // DOWNLOADTASK_H
