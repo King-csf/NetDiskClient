@@ -45,6 +45,8 @@ public:
     void addDownloadList(QString fileName,QString filePath,qint64 size);
 
     void deleteFile(QString deleFilePath);
+    void downloadFolder(const QString &folderName, const QString &folderPath, const QString &savePath);
+    void downloadFolderRecursive(const QString &folderPath, const QString &savePath);
 
 private slots:
     void onDownloadCompleted(int chunkId, bool success, qint64 downloadedSize);

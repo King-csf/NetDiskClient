@@ -22,17 +22,58 @@ void MyTreeView::mousePressEvent(QMouseEvent *event)
 
                 QModelIndex fileIndex = this->model()->index(index.row(), 0);
                 auto fileName = fileIndex.data();
-                //qDebug() << fileName;
-                //获取文件保存位置
-                QString defaultFile = QDir::homePath() + "/" + fileName.toString();
-                QString savePath = QFileDialog::getSaveFileName(
-                    this,                          // 父窗口
-                    tr("保存文件"),                // 标题
-                    defaultFile,                   // 默认路径+文件名
-                    tr("文本文件 (*.txt);;所有文件 (*)"));  // 过滤器
-
                 QString downFilePath = getRightBtnFilePath(fileName.toString());
-                getDownloadFileInfo(fileName.toString(),downFilePath,savePath);
+                
+                // 先检查是文件还是文件夹
+                QUrl u("http://192.168.111.200:8888/getDownloadInfo/" + downFilePath);
+                QNetworkRequest req(u);
+                auto reply = manager.get(req);
+                
+                connect(reply, &QNetworkReply::finished, this, [this, fileName, downFilePath]() {
+                    auto reply = qobject_cast<QNetworkReply*>(sender());
+                    
+                    if (reply->error() != QNetworkReply::NoError) {
+                        qDebug() << "获取文件信息失败:" << reply->errorString();
+                        reply->deleteLater();
+                        return;
+                    }
+                    
+                    QString content = QString::fromStdString(reply->readAll().toStdString());
+                    reply->deleteLater();
+                    
+                    try {
+                        json j = json::parse(content.toStdString());
+                        QString savePath;
+                        
+                        if (QString::fromStdString(j["isDirectory"].get<std::string>()) == "false") {
+                            // 文件下载 - 使用文件保存对话框
+                            QString defaultFile = QDir::homePath() + "/" + fileName.toString();
+                            savePath = QFileDialog::getSaveFileName(
+                                this,
+                                tr("保存文件"),
+                                defaultFile,
+                                tr("所有文件 (*)"));
+                        } else {
+                            // 文件夹下载 - 使用目录选择对话框
+                            savePath = QFileDialog::getExistingDirectory(
+                                this,
+                                tr("选择保存目录"),
+                                QDir::homePath());
+                            
+                            if (!savePath.isEmpty()) {
+                                // 在选择的目录下创建同名文件夹
+                                savePath = savePath + "/" + fileName.toString();
+                            }
+                        }
+                        
+                        if (!savePath.isEmpty()) {
+                            getDownloadFileInfo(fileName.toString(), downFilePath, savePath);
+                        }
+                        
+                    } catch (const std::exception& e) {
+                        qDebug() << "解析文件信息JSON失败：" << e.what();
+                    }
+                });
             });
             menu.addAction(QIcon(":/new/prefix1/image/删除.png"),"删除",[=,this](){
                 //删除文件
@@ -89,12 +130,19 @@ QString MyTreeView::getDownloadFileInfo(QString fileName,const QString &filePath
         qDebug() << "[DEBUG] json内容：" << content.toStdString();
         json j = json::parse(content.toStdString());
 
-        //不为文件夹
+        //判断是否为文件夹
         if(QString::fromStdString(j["isDirectory"].get<std::string>()) == "false")
         {
-            qDebug() << "[DEBUG] json内容：" << content.toStdString();
+            // 处理单个文件下载
+            qDebug() << "[DEBUG] 下载文件：" << content.toStdString();
             qint64 size = j["size"].get<uintmax_t>();
             splitFile(fileName,filePath,savePath,size);
+        }
+        else
+        {
+            // 处理文件夹下载
+            qDebug() << "[DEBUG] 下载文件夹：" << fileName;
+            downloadFolder(fileName, filePath, savePath);
         }
     });
 
@@ -198,5 +246,75 @@ void MyTreeView::onDownloadProgress(int chunkId, qint64 downloaded, qint64 total
 {
     // Handle download progress for a specific chunk
     qDebug() << "Chunk" << chunkId << "progress:" << downloaded << "/" << total;
-    // TODO: Update overall download progress
+    // TODO: Update UI progress bar
+}
+
+void MyTreeView::downloadFolder(const QString &folderName, const QString &folderPath, const QString &savePath)
+{
+    // 创建文件夹保存目录
+    QDir saveDir(savePath);
+    if (!saveDir.exists()) {
+        if (!saveDir.mkpath(savePath)) {
+            qDebug() << "创建保存目录失败：" << savePath;
+            return;
+        }
+    }
+    
+    // 开始递归下载文件夹
+    downloadFolderRecursive(folderPath, savePath);
+}
+
+void MyTreeView::downloadFolderRecursive(const QString &folderPath, const QString &savePath)
+{
+    // 获取文件夹内容
+    QUrl u("http://192.168.111.200:8888/getDownloadInfo/" + folderPath);
+    QNetworkRequest req(u);
+    qDebug() << "[DEBUG] 获取文件夹内容：" << folderPath;
+    
+    auto reply = manager.get(req);
+    connect(reply, &QNetworkReply::finished, this, [this, folderPath, savePath]() {
+        auto reply = qobject_cast<QNetworkReply*>(sender());
+        
+        if (reply->error() != QNetworkReply::NoError) {
+            qDebug() << "获取文件夹信息失败:" << reply->errorString();
+            reply->deleteLater();
+            return;
+        }
+        
+        QString content = QString::fromStdString(reply->readAll().toStdString());
+        reply->deleteLater();
+        
+        try {
+            json j = json::parse(content.toStdString());
+            
+            // 确认是文件夹
+            if (QString::fromStdString(j["isDirectory"].get<std::string>()) == "true") {
+                json files = j["files"];
+                
+                // 遍历文件夹中的每个文件/子文件夹
+                for (const auto& file : files) {
+                    QString fileName = QString::fromStdString(file["filename"].get<std::string>());
+                    QString currentFilePath = folderPath + "/" + fileName;
+                    QString currentSavePath = savePath + "/" + fileName;
+                    
+                    // 检查是否有size字段来判断是文件还是文件夹
+                    if (file.contains("size") && file["size"].get<std::string>() != "-") {
+                        // 这是一个文件，直接下载
+                        qDebug() << "[DEBUG] 下载文件：" << fileName << "路径：" << currentFilePath;
+                        getDownloadFileInfo(fileName, currentFilePath, currentSavePath);
+                    } else {
+                        // 这是一个子文件夹，递归下载
+                        qDebug() << "[DEBUG] 进入子文件夹：" << fileName;
+                        QDir subDir(QFileInfo(currentSavePath).absolutePath());
+                        if (!subDir.exists()) {
+                            subDir.mkpath(QFileInfo(currentSavePath).absolutePath());
+                        }
+                        downloadFolderRecursive(currentFilePath, currentSavePath);
+                    }
+                }
+            }
+        } catch (const std::exception& e) {
+            qDebug() << "解析文件夹内容JSON失败：" << e.what();
+        }
+    });
 }
