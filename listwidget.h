@@ -34,7 +34,7 @@ public:
     QStandardItemModel* model;
     QNetworkAccessManager *manager;
 
-    QVector<FileInfo> curFileList;
+    QList<FileInfo> curFileList;
     QVector<FileInfo> lastFileList;
 
      QString userRootFilePath;//用户根目录
@@ -61,6 +61,8 @@ signals:
     void getCurFileListFinish(QString path);
     void haveAddDownloadFile(QString fileName);
     void haveWriteSig(const QString &filename, int chunkId, qint64 chunkSize, qint64 haveWrite);
+    void haveDelFile(QString fileName);
+
 private slots:
     void on_treeView_doubleClicked(const QModelIndex &index);
 

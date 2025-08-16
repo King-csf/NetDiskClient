@@ -64,6 +64,18 @@ void ListWidget::initTableView()
             (const QString &filename, int chunkId, qint64 chunkSize, qint64 haveWrite){
                 emit haveWriteSig(filename, chunkId, chunkSize, haveWrite);
             });
+    //删除文件
+    connect(ui->treeView,&MyTreeView::haveDelFile,this,[this]
+            ( QString filename){
+        for(auto it = curFileList.begin();it != curFileList.end();it++)
+        {
+            if(it->fileName == filename)
+            {
+                curFileList.erase(it);
+            }
+        }
+        reSetFileList();
+            });
 }
 
 void ListWidget::parsePageFileName(QString str)

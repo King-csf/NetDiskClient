@@ -230,6 +230,7 @@ D:/ANetDiskStorage/NetDiskClient/build/Desktop_Qt_6_8_1_MinGW_64_bit-Debug/NetDi
   D:/Qt/6.8.1/mingw_64/include/QtNetwork/qtnetworkglobal.h \
   D:/Qt/6.8.1/mingw_64/include/QtWidgets/QFileDialog \
   D:/Qt/6.8.1/mingw_64/include/QtWidgets/QMenu \
+  D:/Qt/6.8.1/mingw_64/include/QtWidgets/QMessageBox \
   D:/Qt/6.8.1/mingw_64/include/QtWidgets/QTreeView \
   D:/Qt/6.8.1/mingw_64/include/QtWidgets/qabstractitemdelegate.h \
   D:/Qt/6.8.1/mingw_64/include/QtWidgets/qabstractitemview.h \
@@ -237,9 +238,11 @@ D:/ANetDiskStorage/NetDiskClient/build/Desktop_Qt_6_8_1_MinGW_64_bit-Debug/NetDi
   D:/Qt/6.8.1/mingw_64/include/QtWidgets/qabstractslider.h \
   D:/Qt/6.8.1/mingw_64/include/QtWidgets/qabstractspinbox.h \
   D:/Qt/6.8.1/mingw_64/include/QtWidgets/qdialog.h \
+  D:/Qt/6.8.1/mingw_64/include/QtWidgets/qdialogbuttonbox.h \
   D:/Qt/6.8.1/mingw_64/include/QtWidgets/qfiledialog.h \
   D:/Qt/6.8.1/mingw_64/include/QtWidgets/qframe.h \
   D:/Qt/6.8.1/mingw_64/include/QtWidgets/qmenu.h \
+  D:/Qt/6.8.1/mingw_64/include/QtWidgets/qmessagebox.h \
   D:/Qt/6.8.1/mingw_64/include/QtWidgets/qrubberband.h \
   D:/Qt/6.8.1/mingw_64/include/QtWidgets/qsizepolicy.h \
   D:/Qt/6.8.1/mingw_64/include/QtWidgets/qslider.h \

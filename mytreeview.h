@@ -13,6 +13,7 @@
 #include "filetrans.h"
 #include "downloadtask.h"
 #include <QThreadPool>
+#include <QMessageBox>
 
 using json = nlohmann::json;
 
@@ -25,8 +26,8 @@ public:
     void mousePressEvent(QMouseEvent *event) override;
 
     QVector<QString> curDirPath;
-    QNetworkAccessManager *manager;
-    
+    //QNetworkAccessManager *manager;
+
     // 下载任务管理
     struct DownloadInfo {
         QString fileName;
@@ -39,13 +40,21 @@ public:
     QMap<QString, DownloadInfo> activeDownloads;
 
     QString getRightBtnFilePath(const QString& fileName);
-    QString getDownloadFileInfo(const QString& fileName,const QString & savePath );
-    void splitFile(QString fileName,QString savePath ,qint64 size);
-    
+    QString getDownloadFileInfo(QString fileName,const QString &filePath,const QString & savePath );
+    void splitFile(QString fileName,QString filePath, QString savePath,qint64 size);
+    void addDownloadList(QString fileName,QString filePath,qint64 size);
+
+    void deleteFile(QString deleFilePath);
+
 private slots:
     void onDownloadCompleted(int chunkId, bool success, qint64 downloadedSize);
     void onDownloadProgress(int chunkId, qint64 downloaded, qint64 total);
-    
+
+signals:
+    void haveAddDownloadFile(QString fileName);
+    void haveWriteSig(const QString &filename, int chunkId, qint64 chunkSize, qint64 haveWrite);
+    void haveDelFile(QString fileName);
+
 private:
     void verifyFileIntegrity(const QString& fileName);
 

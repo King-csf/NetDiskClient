@@ -49,12 +49,18 @@ mainwindow::mainwindow(QString userRootFilePath,QString account,QWidget *parent 
     //有文件下载时，添加进度
     connect(this->listWidget,&ListWidget::haveAddDownloadFile,this,[this](QString fileName){
         this->downloadWidget->addDowloadFile(fileName);
+
     });
     //提交进度
     connect(this->listWidget,&ListWidget::haveWriteSig,this,[this]
             (const QString &filename, int chunkId, qint64 chunkSize, qint64 haveWrite){
-                this->downloadWidget->updateDownloadProgress(filename, chunkId, chunkSize, haveWrite);
+                this->downloadWidget->updateProgress(filename, chunkId, chunkSize, haveWrite);
             });
+    // //删除文件
+    // connect(this->listWidget,&ListWidget::haveDelFile,this,[this]
+    //         (QString filename){
+
+    //         });
 
     this->userRootFilePath = account;
     filetrans->curFilePath.push_back(account);

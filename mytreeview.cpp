@@ -34,8 +34,19 @@ void MyTreeView::mousePressEvent(QMouseEvent *event)
                 QString downFilePath = getRightBtnFilePath(fileName.toString());
                 getDownloadFileInfo(fileName.toString(),downFilePath,savePath);
             });
-            menu.addAction(QIcon(":/new/prefix1/image/删除.png"),"删除",[=](){
+            menu.addAction(QIcon(":/new/prefix1/image/删除.png"),"删除",[=,this](){
+                //删除文件
+                QModelIndex fileIndex = this->model()->index(index.row(), 0);
+                auto fileName = fileIndex.data();
+                QString deleFilePath = getRightBtnFilePath(fileName.toString());
 
+                QMessageBox::StandardButton reply;
+                reply = QMessageBox::question(nullptr, "确认", "是否确认删除？",
+                                              QMessageBox::Yes | QMessageBox::No);
+                if (reply == QMessageBox::Yes)
+                {
+                    deleteFile(deleFilePath);
+                }
             });
             menu.exec(viewport()->mapToGlobal(event->pos()));
         }
@@ -60,7 +71,7 @@ QString MyTreeView::getDownloadFileInfo(QString fileName,const QString &filePath
     //获取要下载的文件大小信息，分块
     QUrl u("http://192.168.111.200:8888/getDownloadInfo/" + filePath);
     QNetworkRequest req(u);
-    qDebug() << "[DEBUG]fileName: " << filePath;
+    qDebug() << "[DEBUG]fileName: " << fileName;
     auto reply = manager.get(req);
     qDebug() << "[DEBUG]:获取下载信息:" << filePath;
     connect(reply, &QNetworkReply::finished,this,[this,filePath,savePath,fileName](){
@@ -109,7 +120,7 @@ void MyTreeView::splitFile(QString fileName,QString filePath, QString savePath,q
     {
         FileChunk fileChunk{
                 i,
-                filePath,
+                fileName,
                 "http://192.168.111.200:8888/download/" + filePath,
                 savePath,
                 i*chunkSize,
@@ -149,4 +160,43 @@ void MyTreeView::addDownloadList(QString fileName,QString filePath,qint64 size)
     }
     downloadList[fileName] = transferInfo;
     emit haveAddDownloadFile(fileName);
+}
+
+void MyTreeView::deleteFile(QString deleFilePath)
+{
+    QUrl u("http://192.168.111.200:8888/delete/" + deleFilePath);
+    QNetworkRequest req(u);
+    auto reply = manager.get(req);
+
+    connect(reply, &QNetworkReply::finished,this,[this,deleFilePath](){
+        //解析回复
+        auto reply = qobject_cast<QNetworkReply * >(sender());
+
+        if (reply->error() == QNetworkReply::NoError)
+        {
+            int statusCode = reply->attribute(QNetworkRequest::HttpStatusCodeAttribute).toInt();
+            //文件不存在
+            if(statusCode == 406)
+            {
+                return;
+            }
+            auto pos = deleFilePath.toStdString().find_last_of("/");
+            auto fileName = QString::fromStdString(deleFilePath.toStdString().substr(pos+1));
+            emit haveDelFile(fileName);
+        }
+    });
+}
+
+void MyTreeView::onDownloadCompleted(int chunkId, bool success, qint64 downloadedSize)
+{
+    // Handle download completion for a specific chunk
+    qDebug() << "Chunk" << chunkId << "completed. Success:" << success << "Size:" << downloadedSize;
+    // TODO: Update download progress and check if all chunks are completed
+}
+
+void MyTreeView::onDownloadProgress(int chunkId, qint64 downloaded, qint64 total)
+{
+    // Handle download progress for a specific chunk
+    qDebug() << "Chunk" << chunkId << "progress:" << downloaded << "/" << total;
+    // TODO: Update overall download progress
 }
