@@ -36,13 +36,25 @@ mainwindow::mainwindow(QString userRootFilePath,QString account,QWidget *parent 
 
     transferWidget = new TransferWidget(this);
     listWidget = new ListWidget(this);
+    downloadWidget =  new TransferWidget(this);
 
     ui->stackedWidget->removeWidget(ui->page);
     ui->stackedWidget->removeWidget(ui->page_2);
     ui->stackedWidget->addWidget(listWidget);
     ui->stackedWidget->addWidget(transferWidget);
+    ui->stackedWidget->addWidget(downloadWidget);
     ui->stackedWidget->setCurrentIndex(2);
     ui->listWidget->setCurrentRow(0);
+
+    //有文件下载时，添加进度
+    connect(this->listWidget,&ListWidget::haveAddDownloadFile,this,[this](QString fileName){
+        this->downloadWidget->addDowloadFile(fileName);
+    });
+    //提交进度
+    connect(this->listWidget,&ListWidget::haveWriteSig,this,[this]
+            (const QString &filename, int chunkId, qint64 chunkSize, qint64 haveWrite){
+                this->downloadWidget->updateDownloadProgress(filename, chunkId, chunkSize, haveWrite);
+            });
 
     this->userRootFilePath = account;
     filetrans->curFilePath.push_back(account);
@@ -163,6 +175,10 @@ void mainwindow::on_listWidget_currentTextChanged(const QString &currentText)
     else if(currentText == "上传")
     {
         ui->stackedWidget->setCurrentIndex(1);
+    }
+    else if(currentText == "下载")
+    {
+        ui->stackedWidget->setCurrentIndex(2);
     }
 }
 

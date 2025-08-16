@@ -23,6 +23,7 @@
 #include "transferwidget.h"
 #include "listwidget.h"
 #include "config.h"
+#include "mytreeview.h"
 
 class FileTrans;
 
@@ -75,7 +76,8 @@ private :
 
     QMap<QString,int> uploadList;
 
-    TransferWidget * transferWidget;
+    TransferWidget * transferWidget;//上传
+    TransferWidget * downloadWidget;//下载
     ListWidget * listWidget;
 
 private:

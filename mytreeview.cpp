@@ -1,5 +1,9 @@
 #include "mytreeview.h"
 
+
+QMap<QString,TransferInfo> downloadList;
+QMap<QString, QVector<int>> downloadMap;
+
 MyTreeView::MyTreeView() {}
 
 MyTreeView::MyTreeView(QWidget *parent)
@@ -28,7 +32,7 @@ void MyTreeView::mousePressEvent(QMouseEvent *event)
                     tr("文本文件 (*.txt);;所有文件 (*)"));  // 过滤器
 
                 QString downFilePath = getRightBtnFilePath(fileName.toString());
-                getDownloadFileInfo(downFilePath,savePath);
+                getDownloadFileInfo(fileName.toString(),downFilePath,savePath);
             });
             menu.addAction(QIcon(":/new/prefix1/image/删除.png"),"删除",[=](){
 
@@ -51,17 +55,15 @@ QString MyTreeView::getRightBtnFilePath(const QString& fileName)
     return res;
 }
 
-QString MyTreeView::getDownloadFileInfo(const QString &fileName,const QString & savePath )
+QString MyTreeView::getDownloadFileInfo(QString fileName,const QString &filePath,const QString & savePath )
 {
     //获取要下载的文件大小信息，分块
-
-
-    QUrl u("http://192.168.111.200:8888/getDownloadInfo/" + fileName);
+    QUrl u("http://192.168.111.200:8888/getDownloadInfo/" + filePath);
     QNetworkRequest req(u);
-    qDebug() << "[DEBUG]fileName: " << fileName;
+    qDebug() << "[DEBUG]fileName: " << filePath;
     auto reply = manager.get(req);
-    qDebug() << "[DEBUG]:获取下载信息:" << fileName;
-    connect(reply, &QNetworkReply::finished,this,[this,fileName,savePath](){
+    qDebug() << "[DEBUG]:获取下载信息:" << filePath;
+    connect(reply, &QNetworkReply::finished,this,[this,filePath,savePath,fileName](){
         //解析回复
         auto reply = qobject_cast<QNetworkReply * >(sender());
         
@@ -81,7 +83,7 @@ QString MyTreeView::getDownloadFileInfo(const QString &fileName,const QString & 
         {
             qDebug() << "[DEBUG] json内容：" << content.toStdString();
             qint64 size = j["size"].get<uintmax_t>();
-            splitFile(fileName,savePath,size);
+            splitFile(fileName,filePath,savePath,size);
         }
     });
 
@@ -89,7 +91,7 @@ QString MyTreeView::getDownloadFileInfo(const QString &fileName,const QString & 
 
 }
 
-void MyTreeView::splitFile(QString fileName, QString savePath,qint64 size)
+void MyTreeView::splitFile(QString fileName,QString filePath, QString savePath,qint64 size)
 {
     // 预先创建指定大小的文件，避免多线程冲突
     QFile preFile(savePath);
@@ -107,8 +109,8 @@ void MyTreeView::splitFile(QString fileName, QString savePath,qint64 size)
     {
         FileChunk fileChunk{
                 i,
-                fileName,
-                "http://192.168.111.200:8888/download/" + fileName,
+                filePath,
+                "http://192.168.111.200:8888/download/" + filePath,
                 savePath,
                 i*chunkSize,
                 chunkSize,
@@ -118,5 +120,33 @@ void MyTreeView::splitFile(QString fileName, QString savePath,qint64 size)
             fileChunk.chunkSize = size - fileChunk.chunkStart;
         auto task = new DownloadTask(fileChunk,savePath);
         QThreadPool::globalInstance()->start(task);
+
+        //提交进度
+        connect(task,&DownloadTask::haveWriteSig,this,[this]
+                (const QString &filename, int chunkId, qint64 chunkSize, qint64 haveWrite){
+            emit haveWriteSig(filename, chunkId, chunkSize, haveWrite);
+        });
     }
+    addDownloadList(fileName,filePath,size);
+}
+
+void MyTreeView::addDownloadList(QString fileName,QString filePath,qint64 size)
+{
+    //添加到下载列表
+    TransferInfo transferInfo;
+    transferInfo.filename = fileName;
+    transferInfo.filePath  = filePath;
+    transferInfo.url = "http://192.168.111.200:8888/download/" + filePath;
+    transferInfo.threadNum = THREAD_NUM;
+    transferInfo.size = size;
+    for(int i = 0;i < THREAD_NUM;i++)
+    {
+        transferInfo.chunkSize.push_back(size/THREAD_NUM);
+        if(i == THREAD_NUM-1)
+        {
+            transferInfo.chunkSize[i] = size - i*(size/THREAD_NUM);
+        }
+    }
+    downloadList[fileName] = transferInfo;
+    emit haveAddDownloadFile(fileName);
 }

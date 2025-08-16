@@ -2,11 +2,13 @@ D:/ANetDiskStorage/NetDiskClient/build/Desktop_Qt_6_8_1_MinGW_64_bit-Debug/NetDi
   D:/ANetDiskStorage/NetDiskClient/build/Desktop_Qt_6_8_1_MinGW_64_bit-Debug/NetDiskClient_autogen/moc_predefs.h \
   D:/ANetDiskStorage/NetDiskClient/config.h \
   D:/ANetDiskStorage/NetDiskClient/createdirdialog.h \
+  D:/ANetDiskStorage/NetDiskClient/downloadtask.h \
   D:/ANetDiskStorage/NetDiskClient/fileinfo.h \
   D:/ANetDiskStorage/NetDiskClient/filetrans.h \
   D:/ANetDiskStorage/NetDiskClient/json.hpp \
   D:/ANetDiskStorage/NetDiskClient/listwidget.h \
   D:/ANetDiskStorage/NetDiskClient/mainwindow.h \
+  D:/ANetDiskStorage/NetDiskClient/mytreeview.h \
   D:/ANetDiskStorage/NetDiskClient/progressbardelegate.h \
   D:/ANetDiskStorage/NetDiskClient/threadtask.h \
   D:/ANetDiskStorage/NetDiskClient/transferwidget.h \

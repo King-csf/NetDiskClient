@@ -25,11 +25,29 @@ public:
     void mousePressEvent(QMouseEvent *event) override;
 
     QVector<QString> curDirPath;
-
+    QNetworkAccessManager *manager;
+    
+    // 下载任务管理
+    struct DownloadInfo {
+        QString fileName;
+        QString savePath;
+        qint64 totalSize;
+        int completedTasks;
+        int totalTasks;
+        QVector<bool> taskStatus;
+    };
+    QMap<QString, DownloadInfo> activeDownloads;
 
     QString getRightBtnFilePath(const QString& fileName);
     QString getDownloadFileInfo(const QString& fileName,const QString & savePath );
     void splitFile(QString fileName,QString savePath ,qint64 size);
+    
+private slots:
+    void onDownloadCompleted(int chunkId, bool success, qint64 downloadedSize);
+    void onDownloadProgress(int chunkId, qint64 downloaded, qint64 total);
+    
+private:
+    void verifyFileIntegrity(const QString& fileName);
 
     QNetworkAccessManager  manager;
 };

@@ -19,7 +19,8 @@ public:
 
     FileChunk fileChunk;
     QString savePath;
-
+signals:
+    void haveWriteSig(const QString &filename, int chunkId, qint64 chunkSize, qint64 haveWrite);
 
 };
 

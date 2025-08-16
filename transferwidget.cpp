@@ -191,3 +191,78 @@ void TransferWidget::addTranserFile(FileTrans *fileTrans)
         }
     }
 }
+
+void TransferWidget::addDowloadFile(QString fileName)
+{
+
+
+    auto transInfo = downloadList[fileName];
+
+    QList<QStandardItem*> row;
+    row << new QStandardItem(transInfo.filename)
+        << new QStandardItem(0)
+        << new QStandardItem(QString::number(transInfo.size))
+        << new QStandardItem("0%");
+    ;
+    model->appendRow(row);
+
+    // 初始化四线程进度为0
+    QVector<int> progresses(transInfo.threadNum, 0);
+    downloadMap[transInfo.filename] = progresses;
+
+    // 将进度写入第3列的模型数据，以便委托绘制
+    int lastRow = model->rowCount() - 1;
+    QModelIndex progressIndex = model->index(lastRow, 3);
+    model->setData(progressIndex, QVariant::fromValue(progresses));
+}
+
+void TransferWidget::updateDownloadProgress(const QString &filename, int chunkId, qint64 chunkSize, qint64 haveWrite)
+{
+    if(!downloadList.contains(filename)) return;
+    // 计算百分比
+    int percent = 0;
+    if (chunkSize > 0)
+    {
+        percent = static_cast<int>(haveWrite * 100 / chunkSize);
+        if (percent > 100) percent = 100;
+        if (percent < 0) percent = 0;
+    }
+
+    // 更新本文件的四段进度
+    int threadCount = downloadList[filename].threadNum > 0 ? downloadList[filename].threadNum : 4;
+    auto progresses = downloadMap.value(filename, QVector<int>(threadCount, 0));
+    if (chunkId >= 0 && chunkId < progresses.size())
+    {
+        progresses[chunkId] = percent;
+        downloadMap[filename] = progresses;
+    }
+
+    // 计算总的传输百分比
+    int totalProgress = 0;
+    for (int progress : progresses) {
+        totalProgress += progress;
+    }
+    int averageProgress = progresses.size() > 0 ? totalProgress / progresses.size() : 0;
+
+    // 找到该文件所在行
+    int rows = model->rowCount();
+    for (int r = 0; r < rows; ++r) {
+        QModelIndex nameIdx = model->index(r, 0);
+        if (nameIdx.data().toString() == filename) {
+            // 更新已传输列为百分比（第2列）
+            QModelIndex sentIndex = model->index(r, 1);
+            model->setData(sentIndex, QString("%1%").arg(averageProgress));
+
+            // 更新进度列数据（第4列）
+            QModelIndex progressIndex = model->index(r, 3);
+            model->setData(progressIndex, QVariant::fromValue(progresses));
+            break;
+        }
+    }
+
+    // 如果该 chunk 已完成，做一次完整性检查
+    // if (chunkSize > 0 && haveWrite >= chunkSize) {
+    //     markChunkComplete(filename, chunkId);
+    //     checkFileComplete(filename);
+    // }
+}

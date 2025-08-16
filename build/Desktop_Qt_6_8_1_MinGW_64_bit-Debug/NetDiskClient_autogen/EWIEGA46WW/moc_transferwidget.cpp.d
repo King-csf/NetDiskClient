@@ -1,5 +1,6 @@
 D:/ANetDiskStorage/NetDiskClient/build/Desktop_Qt_6_8_1_MinGW_64_bit-Debug/NetDiskClient_autogen/EWIEGA46WW/moc_transferwidget.cpp: D:/ANetDiskStorage/NetDiskClient/transferwidget.h \
   D:/ANetDiskStorage/NetDiskClient/build/Desktop_Qt_6_8_1_MinGW_64_bit-Debug/NetDiskClient_autogen/moc_predefs.h \
+  D:/ANetDiskStorage/NetDiskClient/config.h \
   D:/ANetDiskStorage/NetDiskClient/filetrans.h \
   D:/ANetDiskStorage/NetDiskClient/json.hpp \
   D:/ANetDiskStorage/NetDiskClient/progressbardelegate.h \

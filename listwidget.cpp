@@ -55,6 +55,15 @@ void ListWidget::initTableView()
             ;
         model->appendRow(row);
     }
+
+    connect(ui->treeView,&MyTreeView::haveAddDownloadFile,this,[this](QString fileName){
+        emit haveAddDownloadFile(fileName);
+    });
+    //提交进度
+    connect(ui->treeView,&MyTreeView::haveWriteSig,this,[this]
+            (const QString &filename, int chunkId, qint64 chunkSize, qint64 haveWrite){
+                emit haveWriteSig(filename, chunkId, chunkSize, haveWrite);
+            });
 }
 
 void ListWidget::parsePageFileName(QString str)
