@@ -72,6 +72,7 @@ void ListWidget::initTableView()
             if(it->fileName == filename)
             {
                 curFileList.erase(it);
+                break;
             }
         }
         reSetFileList();

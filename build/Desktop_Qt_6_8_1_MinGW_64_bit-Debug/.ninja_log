@@ -44,3 +44,14 @@
 2192	8097	7770377161954893	CMakeFiles/NetDiskClient.dir/mytreeview.cpp.obj	e25cb25444565bd
 1899	8160	7770377159026518	CMakeFiles/NetDiskClient.dir/listwidget.cpp.obj	e58f1342639ef6b5
 8160	11560	7770377221629759	NetDiskClient.exe	1bc096e172c8155f
+19	1118	7770387186268859	NetDiskClient_autogen/timestamp	a92fb989435d2de
+19	1118	7770387186268859	NetDiskClient_autogen/mocs_compilation.cpp	a92fb989435d2de
+19	1118	7770387186268859	D:/ANetDiskStorage/NetDiskClient/build/Desktop_Qt_6_8_1_MinGW_64_bit-Debug/NetDiskClient_autogen/timestamp	a92fb989435d2de
+19	1118	7770387186268859	D:/ANetDiskStorage/NetDiskClient/build/Desktop_Qt_6_8_1_MinGW_64_bit-Debug/NetDiskClient_autogen/mocs_compilation.cpp	a92fb989435d2de
+1510	4825	7770387201184990	CMakeFiles/NetDiskClient.dir/createdirdialog.cpp.obj	e21b02fe7ccb31a8
+1120	6415	7770387197280866	CMakeFiles/NetDiskClient.dir/loginwidget.cpp.obj	49520a2e3c7e356e
+1273	6851	7770387198820911	CMakeFiles/NetDiskClient.dir/mainwindow.cpp.obj	37c524c4fa44cded
+1800	6979	7770387204090222	CMakeFiles/NetDiskClient.dir/transferwidget.cpp.obj	302b04314d53db3d
+2093	8053	7770387207009701	CMakeFiles/NetDiskClient.dir/listwidget.cpp.obj	e58f1342639ef6b5
+2381	8197	7770387209892632	CMakeFiles/NetDiskClient.dir/mytreeview.cpp.obj	e25cb25444565bd
+8198	11475	7770387268060970	NetDiskClient.exe	1bc096e172c8155f
