@@ -27,6 +27,7 @@ public:
     QWidget *widget_2;
     QHBoxLayout *horizontalLayout;
     QPushButton *pushButton;
+    QPushButton *pushButton_uploadFolder;
     QPushButton *pushButton_2;
     QPushButton *pushButton_3;
     QHBoxLayout *horizontalLayout_2;
@@ -55,6 +56,11 @@ public:
         pushButton->setObjectName("pushButton");
 
         horizontalLayout->addWidget(pushButton);
+
+        pushButton_uploadFolder = new QPushButton(widget_2);
+        pushButton_uploadFolder->setObjectName("pushButton_uploadFolder");
+
+        horizontalLayout->addWidget(pushButton_uploadFolder);
 
         pushButton_2 = new QPushButton(widget_2);
         pushButton_2->setObjectName("pushButton_2");
@@ -156,7 +162,8 @@ public:
     void retranslateUi(QWidget *mainwindow)
     {
         mainwindow->setWindowTitle(QCoreApplication::translate("mainwindow", "Form", nullptr));
-        pushButton->setText(QCoreApplication::translate("mainwindow", "\344\270\212\344\274\240", nullptr));
+        pushButton->setText(QCoreApplication::translate("mainwindow", "\344\270\212\344\274\240\346\226\207\344\273\266", nullptr));
+        pushButton_uploadFolder->setText(QCoreApplication::translate("mainwindow", "\344\270\212\344\274\240\346\226\207\344\273\266\345\244\271", nullptr));
         pushButton_2->setText(QCoreApplication::translate("mainwindow", "\346\226\260\345\273\272\346\226\207\344\273\266\345\244\271", nullptr));
         pushButton_3->setText(QCoreApplication::translate("mainwindow", "\344\272\221\346\267\273\345\212\240", nullptr));
 

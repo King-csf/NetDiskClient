@@ -45,8 +45,9 @@ void MyTreeView::mousePressEvent(QMouseEvent *event)
                         json j = json::parse(content.toStdString());
                         QString savePath;
                         
-                        if (QString::fromStdString(j["isDirectory"].get<std::string>()) == "false") {
-                            // 文件下载 - 使用文件保存对话框
+                        if (QString::fromStdString(j["isDirectory"].get<std::string>()) == "false")
+                        {
+                            // 文件下载
                             QString defaultFile = QDir::homePath() + "/" + fileName.toString();
                             savePath = QFileDialog::getSaveFileName(
                                 this,
@@ -54,19 +55,21 @@ void MyTreeView::mousePressEvent(QMouseEvent *event)
                                 defaultFile,
                                 tr("所有文件 (*)"));
                         } else {
-                            // 文件夹下载 - 使用目录选择对话框
+                            // 文件夹下载
                             savePath = QFileDialog::getExistingDirectory(
                                 this,
                                 tr("选择保存目录"),
                                 QDir::homePath());
                             
-                            if (!savePath.isEmpty()) {
+                            if (!savePath.isEmpty())
+                            {
                                 // 在选择的目录下创建同名文件夹
                                 savePath = savePath + "/" + fileName.toString();
                             }
                         }
                         
-                        if (!savePath.isEmpty()) {
+                        if (!savePath.isEmpty())
+                        {
                             getDownloadFileInfo(fileName.toString(), downFilePath, savePath);
                         }
                         
@@ -112,14 +115,15 @@ QString MyTreeView::getDownloadFileInfo(QString fileName,const QString &filePath
     //获取要下载的文件大小信息，分块
     QUrl u("http://192.168.111.200:8888/getDownloadInfo/" + filePath);
     QNetworkRequest req(u);
-    qDebug() << "[DEBUG]fileName: " << fileName;
+    //qDebug() << "[DEBUG]fileName: " << fileName;
     auto reply = manager.get(req);
-    qDebug() << "[DEBUG]:获取下载信息:" << filePath;
+
     connect(reply, &QNetworkReply::finished,this,[this,filePath,savePath,fileName](){
         //解析回复
         auto reply = qobject_cast<QNetworkReply * >(sender());
         
-        if (reply->error() != QNetworkReply::NoError) {
+        if (reply->error() != QNetworkReply::NoError)
+        {
             qDebug() << "获取下载信息失败:" << reply->errorString();
             reply->deleteLater();
             return;
@@ -127,7 +131,7 @@ QString MyTreeView::getDownloadFileInfo(QString fileName,const QString &filePath
         
         QString content = QString::fromStdString(reply->readAll().toStdString());
         reply->deleteLater();
-        qDebug() << "[DEBUG] json内容：" << content.toStdString();
+        //qDebug() << "[DEBUG] json内容：" << content.toStdString();
         json j = json::parse(content.toStdString());
 
         //判断是否为文件夹
@@ -235,26 +239,28 @@ void MyTreeView::deleteFile(QString deleFilePath)
     });
 }
 
-void MyTreeView::onDownloadCompleted(int chunkId, bool success, qint64 downloadedSize)
-{
-    // Handle download completion for a specific chunk
-    qDebug() << "Chunk" << chunkId << "completed. Success:" << success << "Size:" << downloadedSize;
-    // TODO: Update download progress and check if all chunks are completed
-}
+// void MyTreeView::onDownloadCompleted(int chunkId, bool success, qint64 downloadedSize)
+// {
+//     // Handle download completion for a specific chunk
+//     qDebug() << "Chunk" << chunkId << "completed. Success:" << success << "Size:" << downloadedSize;
+//     // TODO: Update download progress and check if all chunks are completed
+// }
 
-void MyTreeView::onDownloadProgress(int chunkId, qint64 downloaded, qint64 total)
-{
-    // Handle download progress for a specific chunk
-    qDebug() << "Chunk" << chunkId << "progress:" << downloaded << "/" << total;
-    // TODO: Update UI progress bar
-}
+// void MyTreeView::onDownloadProgress(int chunkId, qint64 downloaded, qint64 total)
+// {
+//     // Handle download progress for a specific chunk
+//     qDebug() << "Chunk" << chunkId << "progress:" << downloaded << "/" << total;
+//     // TODO: Update UI progress bar
+// }
 
 void MyTreeView::downloadFolder(const QString &folderName, const QString &folderPath, const QString &savePath)
 {
     // 创建文件夹保存目录
     QDir saveDir(savePath);
-    if (!saveDir.exists()) {
-        if (!saveDir.mkpath(savePath)) {
+    if (!saveDir.exists())
+    {
+        if (!saveDir.mkpath(savePath))
+        {
             qDebug() << "创建保存目录失败：" << savePath;
             return;
         }
@@ -275,7 +281,8 @@ void MyTreeView::downloadFolderRecursive(const QString &folderPath, const QStrin
     connect(reply, &QNetworkReply::finished, this, [this, folderPath, savePath]() {
         auto reply = qobject_cast<QNetworkReply*>(sender());
         
-        if (reply->error() != QNetworkReply::NoError) {
+        if (reply->error() != QNetworkReply::NoError)
+        {
             qDebug() << "获取文件夹信息失败:" << reply->errorString();
             reply->deleteLater();
             return;
@@ -288,25 +295,32 @@ void MyTreeView::downloadFolderRecursive(const QString &folderPath, const QStrin
             json j = json::parse(content.toStdString());
             
             // 确认是文件夹
-            if (QString::fromStdString(j["isDirectory"].get<std::string>()) == "true") {
+            if (QString::fromStdString(j["isDirectory"].get<std::string>()) == "true")
+            {
                 json files = j["files"];
                 
                 // 遍历文件夹中的每个文件/子文件夹
-                for (const auto& file : files) {
+                for (const auto& file : files)
+                {
                     QString fileName = QString::fromStdString(file["filename"].get<std::string>());
                     QString currentFilePath = folderPath + "/" + fileName;
                     QString currentSavePath = savePath + "/" + fileName;
                     
                     // 检查是否有size字段来判断是文件还是文件夹
-                    if (file.contains("size") && file["size"].get<std::string>() != "-") {
-                        // 这是一个文件，直接下载
-                        qDebug() << "[DEBUG] 下载文件：" << fileName << "路径：" << currentFilePath;
-                        getDownloadFileInfo(fileName, currentFilePath, currentSavePath);
-                    } else {
-                        // 这是一个子文件夹，递归下载
-                        qDebug() << "[DEBUG] 进入子文件夹：" << fileName;
+                    if (file.contains("size") && file["size"].get<std::string>() != "-")
+                    {
+                        // 文件，直接下载
+                        splitFile(fileName,currentFilePath,currentSavePath,file["size"].get<qint64>());
+                        //qDebug() << "[DEBUG] 下载文件：" << fileName << "路径：" << currentFilePath;
+                        //getDownloadFileInfo(fileName, currentFilePath, currentSavePath);
+                    } else
+                    {
+                        // 文件夹，递归下载
+                        //qDebug() << "[DEBUG] 进入子文件夹：" << fileName;
+                        //路径不存在，递归创建
                         QDir subDir(QFileInfo(currentSavePath).absolutePath());
-                        if (!subDir.exists()) {
+                        if (!subDir.exists())
+                        {
                             subDir.mkpath(QFileInfo(currentSavePath).absolutePath());
                         }
                         downloadFolderRecursive(currentFilePath, currentSavePath);
@@ -317,4 +331,18 @@ void MyTreeView::downloadFolderRecursive(const QString &folderPath, const QStrin
             qDebug() << "解析文件夹内容JSON失败：" << e.what();
         }
     });
+}
+
+// 下载完成回调
+void MyTreeView::onDownloadCompleted(int chunkId, bool success, qint64 downloadedSize)
+{
+    // 处理下载完成逻辑
+    qDebug() << "Download chunk" << chunkId << "completed. Success:" << success << "Size:" << downloadedSize;
+}
+
+// 下载进度回调
+void MyTreeView::onDownloadProgress(int chunkId, qint64 downloaded, qint64 total)
+{
+    // 处理下载进度逻辑
+    qDebug() << "Download chunk" << chunkId << "progress:" << downloaded << "/" << total;
 }

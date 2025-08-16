@@ -47,6 +47,15 @@ public:
 
     //获取当前所在文件夹的字符串
     QString getCurInDir(QVector<QString> curFilePath);
+    
+    // 文件夹上传相关方法
+    void uploadFolder(const QString& folderPath);
+    void uploadFilesInFolder(const QString& folderPath, const QString& relativePath = "");
+    void createRemoteDirectory(const QString& dirPath);
+    
+    // 文件夹上传状态管理
+    QMap<QString, int> folderUploadStatus; // 跟踪每个文件夹的上传进度
+    void checkFolderUploadComplete(const QString& folderName);
 
 
 
@@ -57,6 +66,8 @@ private slots:
     void on_pushButton_2_clicked();
 
     void on_pushButton_clicked();
+    
+    void on_pushButton_uploadFolder_clicked(); // 文件夹上传按钮点击事件
 
     void on_listWidget_currentTextChanged(const QString &currentText);
 
