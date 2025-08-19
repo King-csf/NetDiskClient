@@ -14,6 +14,7 @@ find_package(Qt${QT_VERSION_MAJOR} REQUIRED COMPONENTS Widgets)
 find_package(Qt6 REQUIRED COMPONENTS Network)
 find_package(Qt6 REQUIRED COMPONENTS Core)
 find_package(Qt6 REQUIRED COMPONENTS Core)
+find_package(Qt6 REQUIRED COMPONENTS Core)
 
 set(PROJECT_SOURCES
         main.cpp
@@ -39,6 +40,9 @@ if(${QT_VERSION_MAJOR} GREATER_EQUAL 6)
         mytreeview.h mytreeview.cpp
         downloadtask.h downloadtask.cpp
         config.h
+        cloudadddialog.h cloudadddialog.cpp cloudadddialog.ui
+        generatesharelinkdlg.h generatesharelinkdlg.cpp generatesharelinkdlg.ui
+
 
     )
 # Define target properties for Android with Qt 6 as:
@@ -61,6 +65,7 @@ endif()
 
 target_link_libraries(NetDiskClient PRIVATE Qt${QT_VERSION_MAJOR}::Widgets)
 target_link_libraries(NetDiskClient PRIVATE Qt6::Network)
+target_link_libraries(NetDiskClient PRIVATE Qt6::Core)
 target_link_libraries(NetDiskClient PRIVATE Qt6::Core)
 target_link_libraries(NetDiskClient PRIVATE Qt6::Core)
 

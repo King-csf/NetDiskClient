@@ -24,6 +24,7 @@
 #include "listwidget.h"
 #include "config.h"
 #include "mytreeview.h"
+#include "cloudadddialog.h"
 
 class FileTrans;
 
@@ -70,6 +71,8 @@ private slots:
     void on_pushButton_uploadFolder_clicked(); // 文件夹上传按钮点击事件
 
     void on_listWidget_currentTextChanged(const QString &currentText);
+
+    void on_pushButton_3_clicked();
 
 private :
 

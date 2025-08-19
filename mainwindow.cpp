@@ -236,21 +236,26 @@ void mainwindow::uploadFolder(const QString& folderPath)
 // 递归遍历文件夹并上传所有文件
 void mainwindow::uploadFilesInFolder(const QString& folderPath, const QString& relativePath)
 {
-    QDirIterator iterator(folderPath, QDir::Files | QDir::Dirs | QDir::NoDotAndDotDot, QDirIterator::NoIteratorFlags);
+    QDirIterator iterator(folderPath,
+                          QDir::Files | QDir::Dirs | QDir::NoDotAndDotDot, QDirIterator::NoIteratorFlags);
     
     // 获取根文件夹名称用于状态跟踪
     QString rootFolderName = relativePath.split("/").first();
     
-    while (iterator.hasNext()) {
+    while (iterator.hasNext())
+    {
         QString itemPath = iterator.next();
         QFileInfo fileInfo(itemPath);
         
-        if (fileInfo.isDir()) {
+        if (fileInfo.isDir())
+        {
             // 如果是目录，先创建远程目录，然后递归处理
             QString newRelativePath = relativePath + "/" + fileInfo.fileName();
             createRemoteDirectory(newRelativePath);
             uploadFilesInFolder(itemPath, newRelativePath);
-        } else if (fileInfo.isFile()) {
+        }
+        else if (fileInfo.isFile())
+        {
             // 增加该文件夹的文件计数
             folderUploadStatus[rootFolderName]++;
             // 如果是文件，创建上传任务
@@ -259,7 +264,8 @@ void mainwindow::uploadFilesInFolder(const QString& folderPath, const QString& r
             
             // 添加相对路径到当前路径
             QStringList pathParts = relativePath.split("/", Qt::SkipEmptyParts);
-            for (const QString& part : pathParts) {
+            for (const QString& part : pathParts)
+            {
                 currentFileTrans->curFilePath.append(part);
             }
             
@@ -331,8 +337,10 @@ void mainwindow::createRemoteDirectory(const QString& dirPath)
     
     QNetworkReply* reply = manager->post(request, data);
     
-    connect(reply, &QNetworkReply::finished, this, [this, reply, dirPath]() {
-        if (reply->error() == QNetworkReply::NoError) {
+    connect(reply, &QNetworkReply::finished, this, [this, reply, dirPath]()
+            {
+        if (reply->error() == QNetworkReply::NoError)
+        {
             qDebug() << "成功创建远程目录:" << dirPath;
         } else {
             qDebug() << "创建远程目录失败:" << dirPath << ", 错误:" << reply->errorString();
@@ -344,7 +352,8 @@ void mainwindow::createRemoteDirectory(const QString& dirPath)
 // 检查文件夹上传是否完成
 void mainwindow::checkFolderUploadComplete(const QString& folderName)
 {
-    if (folderUploadStatus.contains(folderName) && folderUploadStatus[folderName] <= 0) {
+    if (folderUploadStatus.contains(folderName) && folderUploadStatus[folderName] <= 0)
+    {
         // 文件夹上传完成
         folderUploadStatus.remove(folderName);
         
@@ -352,9 +361,55 @@ void mainwindow::checkFolderUploadComplete(const QString& folderName)
         qDebug() << "文件夹上传完成:" << folderName;
         
         // 刷新文件列表显示
-        if (listWidget) {
+        if (listWidget)
+        {
             listWidget->getCurFileList();
         }
+    }
+}
+
+
+//云添加
+void mainwindow::on_pushButton_3_clicked()
+{
+    CloudAddDialog cloudAddDlg;
+
+    if(cloudAddDlg.exec() == QDialog::Accepted)
+    {
+        QString shareLink = cloudAddDlg.getAddr();
+        QString extractCode = cloudAddDlg.getExtractCode();
+        //发送服务器复制
+        QString curInDir = listWidget->getCurInDir(listWidget->curFilePath);
+        QString url = "http://192.168.111.200:8888/shared/"  +curInDir;
+
+        json j;
+        j["shareLink"] = shareLink.toStdString();
+        j["extractCode"] = extractCode.toStdString();
+
+        QUrl u(url);
+        QNetworkRequest req(u);
+        auto reply = manager->post(req,j.dump().c_str());
+
+        //结束后提示
+        connect(reply,&QNetworkReply::finished,this,[this](){
+            auto reply = qobject_cast<QNetworkReply * >(sender());
+
+            if (reply->error() == QNetworkReply::NoError)
+            {
+                int statusCode = reply->attribute(QNetworkRequest::HttpStatusCodeAttribute).toInt();
+                //文件不存在
+                if(statusCode == 500)
+                {
+                    return;
+                }
+
+                QMessageBox::information(
+                    nullptr,          // 父窗口
+                    "信息",           // 标题
+                    "添加成功！"      // 内容
+                    );
+            }
+        });
     }
 }
 

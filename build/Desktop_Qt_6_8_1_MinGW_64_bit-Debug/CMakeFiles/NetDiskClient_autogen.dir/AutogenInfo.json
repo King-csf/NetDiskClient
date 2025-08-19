@@ -404,6 +404,35 @@
 		"D:/Qt/6.8.1/mingw_64/lib/cmake/Qt6/QtPublicWalkLibsHelpers.cmake",
 		"D:/Qt/Tools/CMake_64/share/cmake-3.30/Modules/CMakeFindDependencyMacro.cmake",
 		"D:/Qt/6.8.1/mingw_64/lib/cmake/Qt6/Qt6Dependencies.cmake",
+		"D:/Qt/6.8.1/mingw_64/lib/cmake/Qt6/Qt6ConfigVersion.cmake",
+		"D:/Qt/6.8.1/mingw_64/lib/cmake/Qt6/Qt6ConfigVersionImpl.cmake",
+		"D:/Qt/6.8.1/mingw_64/lib/cmake/Qt6/Qt6Config.cmake",
+		"D:/Qt/6.8.1/mingw_64/lib/cmake/Qt6/Qt6ConfigExtras.cmake",
+		"D:/Qt/6.8.1/mingw_64/lib/cmake/Qt6/QtPublicCMakeVersionHelpers.cmake",
+		"D:/Qt/6.8.1/mingw_64/lib/cmake/Qt6/QtPublicCMakeHelpers.cmake",
+		"D:/Qt/6.8.1/mingw_64/lib/cmake/Qt6/QtInstallPaths.cmake",
+		"D:/Qt/6.8.1/mingw_64/lib/cmake/Qt6/Qt6Targets.cmake",
+		"D:/Qt/6.8.1/mingw_64/lib/cmake/Qt6/Qt6VersionlessAliasTargets.cmake",
+		"D:/Qt/6.8.1/mingw_64/lib/cmake/Qt6/QtFeature.cmake",
+		"D:/Qt/Tools/CMake_64/share/cmake-3.30/Modules/CheckCXXCompilerFlag.cmake",
+		"D:/Qt/6.8.1/mingw_64/lib/cmake/Qt6/QtFeatureCommon.cmake",
+		"D:/Qt/6.8.1/mingw_64/lib/cmake/Qt6/QtPublicAppleHelpers.cmake",
+		"D:/Qt/6.8.1/mingw_64/lib/cmake/Qt6/QtPublicCMakeHelpers.cmake",
+		"D:/Qt/6.8.1/mingw_64/lib/cmake/Qt6/QtPublicCMakeVersionHelpers.cmake",
+		"D:/Qt/6.8.1/mingw_64/lib/cmake/Qt6/QtPublicDependencyHelpers.cmake",
+		"D:/Qt/6.8.1/mingw_64/lib/cmake/Qt6/QtPublicExternalProjectHelpers.cmake",
+		"D:/Qt/6.8.1/mingw_64/lib/cmake/Qt6/QtPublicFinalizerHelpers.cmake",
+		"D:/Qt/6.8.1/mingw_64/lib/cmake/Qt6/QtPublicFindPackageHelpers.cmake",
+		"D:/Qt/6.8.1/mingw_64/lib/cmake/Qt6/QtPublicGitHelpers.cmake",
+		"D:/Qt/6.8.1/mingw_64/lib/cmake/Qt6/QtPublicPluginHelpers.cmake",
+		"D:/Qt/6.8.1/mingw_64/lib/cmake/Qt6/QtPublicSbomGenerationHelpers.cmake",
+		"D:/Qt/6.8.1/mingw_64/lib/cmake/Qt6/QtPublicSbomHelpers.cmake",
+		"D:/Qt/6.8.1/mingw_64/lib/cmake/Qt6/QtPublicTargetHelpers.cmake",
+		"D:/Qt/6.8.1/mingw_64/lib/cmake/Qt6/QtPublicTestHelpers.cmake",
+		"D:/Qt/6.8.1/mingw_64/lib/cmake/Qt6/QtPublicToolHelpers.cmake",
+		"D:/Qt/6.8.1/mingw_64/lib/cmake/Qt6/QtPublicWalkLibsHelpers.cmake",
+		"D:/Qt/Tools/CMake_64/share/cmake-3.30/Modules/CMakeFindDependencyMacro.cmake",
+		"D:/Qt/6.8.1/mingw_64/lib/cmake/Qt6/Qt6Dependencies.cmake",
 		"D:/Qt/Tools/CMake_64/share/cmake-3.30/Modules/GNUInstallDirs.cmake",
 		"D:/ANetDiskStorage/NetDiskClient/resource.qrc"
 	],
@@ -413,6 +442,12 @@
 	"DEP_FILE_RULE_NAME" : "NetDiskClient_autogen/timestamp",
 	"HEADERS" : 
 	[
+		[
+			"D:/ANetDiskStorage/NetDiskClient/cloudadddialog.h",
+			"MU",
+			"EWIEGA46WW/moc_cloudadddialog.cpp",
+			null
+		],
 		[
 			"D:/ANetDiskStorage/NetDiskClient/config.h",
 			"MU",
@@ -441,6 +476,12 @@
 			"D:/ANetDiskStorage/NetDiskClient/filetrans.h",
 			"MU",
 			"EWIEGA46WW/moc_filetrans.cpp",
+			null
+		],
+		[
+			"D:/ANetDiskStorage/NetDiskClient/generatesharelinkdlg.h",
+			"MU",
+			"EWIEGA46WW/moc_generatesharelinkdlg.cpp",
 			null
 		],
 		[
@@ -566,10 +607,16 @@
 	"SETTINGS_FILE" : "D:/ANetDiskStorage/NetDiskClient/build/Desktop_Qt_6_8_1_MinGW_64_bit-Debug/CMakeFiles/NetDiskClient_autogen.dir/AutogenUsed.txt",
 	"SOURCES" : 
 	[
+		[ "D:/ANetDiskStorage/NetDiskClient/cloudadddialog.cpp", "MU", null ],
 		[ "D:/ANetDiskStorage/NetDiskClient/createdirdialog.cpp", "MU", null ],
 		[ "D:/ANetDiskStorage/NetDiskClient/downloadtask.cpp", "MU", null ],
 		[ "D:/ANetDiskStorage/NetDiskClient/fileinfo.cpp", "MU", null ],
 		[ "D:/ANetDiskStorage/NetDiskClient/filetrans.cpp", "MU", null ],
+		[
+			"D:/ANetDiskStorage/NetDiskClient/generatesharelinkdlg.cpp",
+			"MU",
+			null
+		],
 		[ "D:/ANetDiskStorage/NetDiskClient/listwidget.cpp", "MU", null ],
 		[ "D:/ANetDiskStorage/NetDiskClient/loginwidget.cpp", "MU", null ],
 		[ "D:/ANetDiskStorage/NetDiskClient/main.cpp", "MU", null ],

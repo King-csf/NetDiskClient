@@ -18,6 +18,7 @@ void MyTreeView::mousePressEvent(QMouseEvent *event)
         QModelIndex index = indexAt(event->pos());
         if (index.isValid()) {
             QMenu menu;
+            //下载文件
             menu.addAction(QIcon(":/new/prefix1/image/下载.png"),"下载",[=,this](){
 
                 QModelIndex fileIndex = this->model()->index(index.row(), 0);
@@ -78,8 +79,10 @@ void MyTreeView::mousePressEvent(QMouseEvent *event)
                     }
                 });
             });
+
+             //删除文件
             menu.addAction(QIcon(":/new/prefix1/image/删除.png"),"删除",[=,this](){
-                //删除文件
+
                 QModelIndex fileIndex = this->model()->index(index.row(), 0);
                 auto fileName = fileIndex.data();
                 QString deleFilePath = getRightBtnFilePath(fileName.toString());
@@ -91,6 +94,15 @@ void MyTreeView::mousePressEvent(QMouseEvent *event)
                 {
                     deleteFile(deleFilePath);
                 }
+            });
+
+            //分享文件
+            menu.addAction(QIcon(":/new/prefix1/image/分享.png"),"分享",[=,this](){
+                QModelIndex fileIndex = this->model()->index(index.row(), 0);
+                auto fileName = fileIndex.data();
+                QString shareFilePath = getRightBtnFilePath(fileName.toString());
+
+                generateShareLink(shareFilePath);
             });
             menu.exec(viewport()->mapToGlobal(event->pos()));
         }
@@ -329,6 +341,33 @@ void MyTreeView::downloadFolderRecursive(const QString &folderPath, const QStrin
             }
         } catch (const std::exception& e) {
             qDebug() << "解析文件夹内容JSON失败：" << e.what();
+        }
+    });
+}
+
+void MyTreeView::generateShareLink(QString filePath)
+{
+    QString url = "http://192.168.111.200:8888/shared/" + filePath;
+    QUrl u(url);
+    QNetworkRequest req(u);
+    auto reply = manager.get(req);
+
+    connect(reply,&QNetworkReply::finished,this,[this,url](){
+        auto reply = qobject_cast<QNetworkReply * >(sender());
+
+        if (reply->error() == QNetworkReply::NoError)
+        {
+            int statusCode = reply->attribute(QNetworkRequest::HttpStatusCodeAttribute).toInt();
+            //文件不存在
+            if(statusCode == 406)
+            {
+                return;
+            }
+            auto getCode = QString::fromStdString(reply->readAll().toStdString());
+            GenerateShareLinkDlg dlg;
+            dlg.setGetCode(getCode);
+            dlg.setLink(url);
+            dlg.exec();
         }
     });
 }

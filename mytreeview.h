@@ -14,6 +14,7 @@
 #include "downloadtask.h"
 #include <QThreadPool>
 #include <QMessageBox>
+#include "generatesharelinkdlg.h"
 
 using json = nlohmann::json;
 
@@ -47,6 +48,8 @@ public:
     void deleteFile(QString deleFilePath);
     void downloadFolder(const QString &folderName, const QString &folderPath, const QString &savePath);
     void downloadFolderRecursive(const QString &folderPath, const QString &savePath);
+
+    void generateShareLink(QString filePath);
 
 private slots:
     void onDownloadCompleted(int chunkId, bool success, qint64 downloadedSize);

@@ -3,6 +3,7 @@ D:/ANetDiskStorage/NetDiskClient/build/Desktop_Qt_6_8_1_MinGW_64_bit-Debug/NetDi
   D:/ANetDiskStorage/NetDiskClient/config.h \
   D:/ANetDiskStorage/NetDiskClient/downloadtask.h \
   D:/ANetDiskStorage/NetDiskClient/filetrans.h \
+  D:/ANetDiskStorage/NetDiskClient/generatesharelinkdlg.h \
   D:/ANetDiskStorage/NetDiskClient/json.hpp \
   D:/Qt/6.8.1/mingw_64/include/QtCore/QEventLoop \
   D:/Qt/6.8.1/mingw_64/include/QtCore/QFile \
@@ -228,6 +229,7 @@ D:/ANetDiskStorage/NetDiskClient/build/Desktop_Qt_6_8_1_MinGW_64_bit-Debug/NetDi
   D:/Qt/6.8.1/mingw_64/include/QtNetwork/qtnetwork-config.h \
   D:/Qt/6.8.1/mingw_64/include/QtNetwork/qtnetworkexports.h \
   D:/Qt/6.8.1/mingw_64/include/QtNetwork/qtnetworkglobal.h \
+  D:/Qt/6.8.1/mingw_64/include/QtWidgets/QDialog \
   D:/Qt/6.8.1/mingw_64/include/QtWidgets/QFileDialog \
   D:/Qt/6.8.1/mingw_64/include/QtWidgets/QMenu \
   D:/Qt/6.8.1/mingw_64/include/QtWidgets/QMessageBox \

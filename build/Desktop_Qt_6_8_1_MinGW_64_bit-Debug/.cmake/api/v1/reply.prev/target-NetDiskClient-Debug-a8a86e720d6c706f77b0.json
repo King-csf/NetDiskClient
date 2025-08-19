@@ -54,7 +54,7 @@
 			{
 				"command" : 3,
 				"file" : 1,
-				"line" : 26,
+				"line" : 27,
 				"parent" : 0
 			},
 			{
@@ -78,19 +78,19 @@
 			{
 				"command" : 4,
 				"file" : 1,
-				"line" : 83,
+				"line" : 88,
 				"parent" : 0
 			},
 			{
 				"command" : 5,
 				"file" : 1,
-				"line" : 61,
+				"line" : 65,
 				"parent" : 0
 			},
 			{
 				"command" : 5,
 				"file" : 1,
-				"line" : 62,
+				"line" : 66,
 				"parent" : 0
 			},
 			{
@@ -308,7 +308,7 @@
 			{
 				"command" : 11,
 				"file" : 1,
-				"line" : 66,
+				"line" : 71,
 				"parent" : 0
 			}
 		]
@@ -439,7 +439,8 @@
 				25,
 				28,
 				30,
-				37
+				33,
+				42
 			]
 		}
 	],
@@ -583,7 +584,8 @@
 				25,
 				28,
 				30,
-				37
+				33,
+				42
 			]
 		},
 		{
@@ -604,9 +606,12 @@
 				29,
 				31,
 				32,
-				33,
-				34,
-				35
+				35,
+				36,
+				37,
+				38,
+				39,
+				40
 			]
 		},
 		{
@@ -619,15 +624,16 @@
 				14,
 				17,
 				26,
-				36
+				34,
+				41
 			]
 		},
 		{
 			"name" : "CMake Rules",
 			"sourceIndexes" : 
 			[
-				38,
-				39
+				43,
+				44
 			]
 		}
 	],
@@ -803,6 +809,27 @@
 			"sourceGroupIndex" : 0
 		},
 		{
+			"backtrace" : 4,
+			"path" : "config.h",
+			"sourceGroupIndex" : 1
+		},
+		{
+			"backtrace" : 4,
+			"path" : "cloudadddialog.h",
+			"sourceGroupIndex" : 1
+		},
+		{
+			"backtrace" : 4,
+			"compileGroupIndex" : 0,
+			"path" : "cloudadddialog.cpp",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 4,
+			"path" : "cloudadddialog.ui",
+			"sourceGroupIndex" : 2
+		},
+		{
 			"backtrace" : 0,
 			"isGenerated" : true,
 			"path" : "build/Desktop_Qt_6_8_1_MinGW_64_bit-Debug/NetDiskClient_autogen/include/ui_loginwidget.h",
@@ -830,6 +857,12 @@
 			"backtrace" : 0,
 			"isGenerated" : true,
 			"path" : "build/Desktop_Qt_6_8_1_MinGW_64_bit-Debug/NetDiskClient_autogen/include/ui_listwidget.h",
+			"sourceGroupIndex" : 1
+		},
+		{
+			"backtrace" : 0,
+			"isGenerated" : true,
+			"path" : "build/Desktop_Qt_6_8_1_MinGW_64_bit-Debug/NetDiskClient_autogen/include/ui_cloudadddialog.h",
 			"sourceGroupIndex" : 1
 		},
 		{
