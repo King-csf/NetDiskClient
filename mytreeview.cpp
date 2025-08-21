@@ -189,7 +189,8 @@ void MyTreeView::splitFile(QString fileName,QString filePath, QString savePath,q
                 savePath,
                 i*chunkSize,
                 chunkSize,
-                size
+                size,
+                0
         };
         if(i == THREAD_NUM-1)
             fileChunk.chunkSize = size - fileChunk.chunkStart;
@@ -202,15 +203,16 @@ void MyTreeView::splitFile(QString fileName,QString filePath, QString savePath,q
             emit haveWriteSig(filename, chunkId, chunkSize, haveWrite);
         });
     }
-    addDownloadList(fileName,filePath,size);
+    addDownloadList(fileName,filePath,savePath,size);
 }
 
-void MyTreeView::addDownloadList(QString fileName,QString filePath,qint64 size)
+void MyTreeView::addDownloadList(QString fileName,QString filePath,QString savePath,qint64 size)
 {
     //添加到下载列表
     TransferInfo transferInfo;
     transferInfo.filename = fileName;
     transferInfo.filePath  = filePath;
+    transferInfo.savePath = savePath;
     transferInfo.url = "http://192.168.111.200:8888/download/" + filePath;
     transferInfo.threadNum = THREAD_NUM;
     transferInfo.size = size;

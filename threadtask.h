@@ -21,6 +21,7 @@ public:
     // QNetworkAccessManager*  manager;
     void run () override;
     void sendNextMsg(QUrl u);
+    static bool isStop;
     // qint64 haveSend;
     // QFile * f;
 signals:

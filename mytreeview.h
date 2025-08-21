@@ -43,7 +43,7 @@ public:
     QString getRightBtnFilePath(const QString& fileName);
     QString getDownloadFileInfo(QString fileName,const QString &filePath,const QString & savePath );
     void splitFile(QString fileName,QString filePath, QString savePath,qint64 size);
-    void addDownloadList(QString fileName,QString filePath,qint64 size);
+    void addDownloadList(QString fileName,QString filePath,QString savePath,qint64 size);
 
     void deleteFile(QString deleFilePath);
     void downloadFolder(const QString &folderName, const QString &folderPath, const QString &savePath);

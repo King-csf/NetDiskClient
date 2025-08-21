@@ -15,18 +15,7 @@ mainwindow::mainwindow(QWidget *parent)
 
 }
 
-mainwindow::~mainwindow()
-{
-    // 清理所有活跃的传输对象
-    for(FileTrans* trans : activeTransfers) {
-        if(trans) {
-            trans->deleteLater();
-        }
-    }
-    activeTransfers.clear();
-    
-    delete ui;
-}
+
 
 mainwindow::mainwindow(QString userRootFilePath,QString account,QWidget *parent )
     : QWidget(parent)
@@ -80,9 +69,17 @@ mainwindow::mainwindow(QString userRootFilePath,QString account,QWidget *parent 
     // initTableView();
     auto threadPool = QThreadPool::globalInstance();
     threadPool->setMaxThreadCount(THREAD_NUM);
-
+    //获取上次未传输完的文件
+    getLastUnfinishFile();
 }
 
+mainwindow::~mainwindow()
+{
+    isExit = true;
+    qDebug() << "[DEBUG]运行析构函数";
+
+    recordUnfinish();
+}
 
 
 
@@ -368,6 +365,204 @@ void mainwindow::checkFolderUploadComplete(const QString& folderName)
     }
 }
 
+void mainwindow::recordUnfinish()
+{
+    auto downloadList = downloadWidget->transferList;
+
+    //记录未下载完的文件
+    for(auto& transInfo:downloadList)
+    {
+        json j;
+        j["fileName"] = transInfo.filename.toStdString();
+        j["url"] = transInfo.url.toStdString();
+        j["savePath"] = transInfo.savePath.toStdString();
+        j["threadNum"] = transInfo.threadNum;
+        j["filePath"] = transInfo.filePath.toStdString();
+        j["size"] = transInfo.size;
+
+        for(int i = 0;i < transInfo.threadNum;i++)
+        {
+            if(transInfo.haveTrans[i] < transInfo.chunkSize[i] && transInfo.haveTrans[i] != 0)
+            {
+                //写入大小
+                j["chunk_" + std::to_string(i)] = transInfo.haveTrans[i];
+            }
+        }
+        qDebug() << "Current working dir:" << QDir::currentPath();
+
+        QFile f("./temp/"+transInfo.filename + ".temp");
+        if (!f.open(QFile::ReadWrite))
+        {
+            qDebug() << "无法写入进度" ;
+            return;
+        }
+
+        f.write(j.dump().c_str());
+        f.close();
+    }
+}
+
+void mainwindow::getLastUnfinishFile()
+{
+    getLastDownloadFile();
+    getLastTransFile();
+}
+
+void mainwindow::getLastDownloadFile()
+{
+    QDir tempDir("./temp");
+
+    QStringList files = tempDir.entryList(QDir::Files);
+    for (const QString& file : files)
+    {
+        QFile f(tempDir.filePath(file));
+        if (!f.open(QFile::ReadWrite))
+        {
+            qDebug() << "无法获取进度" ;
+            return;
+        }
+        auto buf = f.readAll().toStdString();
+
+        if (!nlohmann::json::accept(buf))
+        {
+            qDebug() << "非法的 JSON 文件，跳过：" << file;
+            f.close();
+            continue;
+        }
+        qDebug() << "JSON文件:" << buf;
+        json j = json::parse(buf);
+
+        TransferInfo transInfo;
+        if (j.contains("url") && !j["url"].is_null()) {
+            transInfo.url = QString::fromStdString(j["url"].get<std::string>());
+        } else {
+            transInfo.url = "";
+            qDebug() << "警告：url字段为空或格式错误";
+        }
+        
+        if (j.contains("size") && !j["size"].is_null()) {
+            transInfo.size = j["size"].get<qint64>();
+        } else {
+            transInfo.size = 0;
+            qDebug() << "警告：size字段为空或格式错误";
+        }
+        
+        if (j.contains("savePath") && !j["savePath"].is_null()) {
+            transInfo.savePath = QString::fromStdString(j["savePath"].get<std::string>());
+            qDebug() << "savePath: " << transInfo.savePath;
+        } else {
+            transInfo.savePath = "";
+            qDebug() << "警告：savePath字段为空或格式错误";
+        }
+        
+        if (j.contains("filePath") && !j["filePath"].is_null()) {
+            transInfo.filePath = QString::fromStdString(j["filePath"].get<std::string>());
+        } else {
+            transInfo.filePath = "";
+            qDebug() << "警告：filePath字段为空或格式错误";
+        }
+        
+        if (j.contains("fileName") && !j["fileName"].is_null()) {
+            transInfo.filename = QString::fromStdString(j["fileName"].get<std::string>());
+        } else {
+            transInfo.filename = "";
+            qDebug() << "警告：fileName字段为空或格式错误";
+        }
+        if (j.contains("threadNum") && !j["threadNum"].is_null()) {
+            transInfo.threadNum = j["threadNum"].get<int>();
+        } else {
+            transInfo.threadNum = 4; // 默认4个线程
+            qDebug() << "警告：threadNum字段为空或格式错误，使用默认值4";
+        }
+        transInfo.chunkSize = QVector<qint64>(transInfo.threadNum,transInfo.size/transInfo.threadNum);
+        transInfo.chunkSize[transInfo.threadNum-1] = transInfo.size - (transInfo.threadNum-1) * transInfo.chunkSize[0];
+        transInfo.haveTrans = QVector<qint64>(transInfo.threadNum,0);
+        for(int i = 0; i < transInfo.threadNum;i++)
+        {
+            if(j.contains("chunk_"+std::to_string(i)))
+            {
+                // chunk_i 存储的是该块已下载的字节数
+                qint64 chunkDownloaded = j["chunk_"+std::to_string(i)].get<qint64>();
+                transInfo.haveTrans[i] = chunkDownloaded;
+                qDebug() << "块" << i << "已下载：" << chunkDownloaded << "字节";
+            }
+            else
+            {
+                // 如果没有记录，说明该块还没有开始下载
+                transInfo.haveTrans[i] = 0;
+                qDebug() << "块" << i << "未开始下载";
+            }
+        }
+
+        downloadList[transInfo.filePath] = transInfo;
+        downloadWidget->addDowloadFile(transInfo.filePath);
+
+        addLastDownloadTask(downloadList[transInfo.filePath]);
+
+        f.close();
+
+        tempDir.remove(file);
+    }
+}
+
+void mainwindow::getLastTransFile()
+{
+
+}
+
+//添加到线程池
+void mainwindow::addLastDownloadTask(TransferInfo transInfo)
+{
+    // 添加调试信息
+    qDebug() << "开始恢复下载任务：" << transInfo.filename;
+    qDebug() << "线程数：" << transInfo.threadNum;
+    qDebug() << "文件大小：" << transInfo.size;
+    qDebug() << "URL：" << transInfo.url;
+    
+    // 检查必要字段是否有效
+    if (transInfo.url.isEmpty()) {
+        qDebug() << "错误：URL为空，无法开始下载";
+        return;
+    }
+    
+    if (transInfo.threadNum <= 0 || transInfo.threadNum > 16) {
+        qDebug() << "错误：线程数无效：" << transInfo.threadNum;
+        return;
+    }
+    
+    for(int i = 0; i < transInfo.threadNum; i++)
+    {
+        // 计算正确的chunkStart位置
+        qint64 chunkStart = i * (transInfo.size / transInfo.threadNum);
+        
+        qDebug() << "块" << i << "：开始位置=" << chunkStart 
+                 << "，大小=" << transInfo.chunkSize[i] 
+                 << "，已传输=" << transInfo.haveTrans[i];
+        
+        FileChunk fileChunk{
+            i,
+            transInfo.filename,
+            transInfo.url,
+            transInfo.savePath,
+            chunkStart,  // 使用计算出的chunkStart
+            transInfo.chunkSize[i],
+            transInfo.size,
+            transInfo.haveTrans[i]
+        };
+
+        auto task = new DownloadTask(fileChunk, transInfo.savePath);
+        QThreadPool::globalInstance()->start(task);
+        
+        qDebug() << "已启动下载任务块" << i;
+
+        //提交进度
+        connect(task, &DownloadTask::haveWriteSig, this, [this]
+                (const QString &filename, int chunkId, qint64 chunkSize, qint64 haveWrite){
+                    this->downloadWidget->updateProgress(filename, chunkId, chunkSize, haveWrite);
+                });
+    }
+}
+
 
 //云添加
 void mainwindow::on_pushButton_3_clicked()
@@ -411,5 +606,19 @@ void mainwindow::on_pushButton_3_clicked()
             }
         });
     }
+}
+
+//暂停传输
+void mainwindow::on_stopBtn_clicked()
+{
+    ThreadTask::isStop = true;
+    DownloadTask::isStop = true;
+}
+
+//继续传输
+void mainwindow::on_continueBtn_clicked()
+{
+     ThreadTask::isStop = false;
+    DownloadTask::isStop = false;
 }
 

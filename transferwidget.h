@@ -28,12 +28,13 @@ public:
 
     void addDowloadFile(QString fileName);
     void updateDownloadProgress(const QString& filename, int chunkId, qint64 chunkSize, qint64 haveWrite);
-private:
+
     Ui::TransferWidget *ui;
     QStandardItemModel* model;
     QMap<QString,TransferInfo> transferList;
     // 存储每个文件的四个线程进度 [filename][chunkId] = progress
     QMap<QString, QVector<int>> progressMap;
+
 
 };
 

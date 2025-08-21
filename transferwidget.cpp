@@ -65,6 +65,10 @@ void TransferWidget::addTranserFile(FileTrans *fileTrans)
         .threadNum = fileTrans->threadNum,
         .size = fileTrans->size
     };
+    
+    // 初始化haveTrans数组，避免数组越界
+    transInfo.haveTrans = QVector<qint64>(transInfo.threadNum, 0);
+    transInfo.chunkSize = QVector<qint64>(transInfo.threadNum, 0);
 
     transferList[transInfo.filename] = transInfo;
 
@@ -88,7 +92,9 @@ void TransferWidget::addTranserFile(FileTrans *fileTrans)
  
  void TransferWidget::updateProgress(const QString& filename, int chunkId, qint64 chunkSize, qint64 haveSent)
 {
-    if(!transferList.contains(filename)) return;
+     qDebug() << "[DEBUG] 更新进度条";
+    if(!transferList.contains(filename))
+        return;
     // 计算百分比
     int percent = 0;
     if (chunkSize > 0) {
@@ -100,9 +106,12 @@ void TransferWidget::addTranserFile(FileTrans *fileTrans)
     // 更新本文件的四段进度
     int threadCount = transferList[filename].threadNum > 0 ? transferList[filename].threadNum : 4;
     auto progresses = progressMap.value(filename, QVector<int>(threadCount, 0));
-    if (chunkId >= 0 && chunkId < progresses.size()) {
+    if (chunkId >= 0 && chunkId < progresses.size())
+    {
         progresses[chunkId] = percent;
         progressMap[filename] = progresses;
+        //更新已下载的字节数
+        transferList[filename].haveTrans[chunkId] = haveSent;
     }
 
     // 计算总的传输百分比
@@ -158,7 +167,8 @@ void TransferWidget::addTranserFile(FileTrans *fileTrans)
  
  void TransferWidget::checkFileComplete(const QString& filename)
 {
-    if (!transferList.contains(filename)) return;
+    if (!transferList.contains(filename))
+        return;
     int threadCount = transferList[filename].threadNum > 0 ? transferList[filename].threadNum : 4;
     auto progresses = progressMap.value(filename, QVector<int>(threadCount, 0));
     bool allDone = true;
@@ -170,9 +180,11 @@ void TransferWidget::addTranserFile(FileTrans *fileTrans)
     // 全部完成：设置已传输为文件大小，并标记为完成状态
     qint64 fileSize = transferList[filename].size;
     int rows = model->rowCount();
-    for (int r = 0; r < rows; ++r) {
+    for (int r = 0; r < rows; ++r)
+    {
         QModelIndex nameIdx = model->index(r, 0);
-        if (nameIdx.data().toString() == filename) {
+        if (nameIdx.data().toString() == filename)
+        {
             // 更新已传输列为100%
              model->setData(model->index(r, 1), QString("100%"));
             
@@ -190,14 +202,19 @@ void TransferWidget::addTranserFile(FileTrans *fileTrans)
             break;
         }
     }
+    //从列表在删除
+    if(transferList.contains(filename))
+        transferList.remove(filename);
 }
 
 void TransferWidget::addDowloadFile(QString fileName)
 {
 
-
     auto transInfo = downloadList[fileName];
+
     transferList[fileName] = downloadList[fileName];
+    transferList[fileName].haveTrans = QVector<qint64>(THREAD_NUM,0);
+
     QList<QStandardItem*> row;
     row << new QStandardItem(transInfo.filename)
         << new QStandardItem(0)

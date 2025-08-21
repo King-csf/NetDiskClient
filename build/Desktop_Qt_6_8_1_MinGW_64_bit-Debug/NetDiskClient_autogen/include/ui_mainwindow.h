@@ -14,6 +14,7 @@
 #include <QtWidgets/QHBoxLayout>
 #include <QtWidgets/QListWidget>
 #include <QtWidgets/QPushButton>
+#include <QtWidgets/QSpacerItem>
 #include <QtWidgets/QStackedWidget>
 #include <QtWidgets/QVBoxLayout>
 #include <QtWidgets/QWidget>
@@ -30,6 +31,9 @@ public:
     QPushButton *pushButton_uploadFolder;
     QPushButton *pushButton_2;
     QPushButton *pushButton_3;
+    QSpacerItem *horizontalSpacer;
+    QPushButton *stopBtn;
+    QPushButton *continueBtn;
     QHBoxLayout *horizontalLayout_2;
     QWidget *widget;
     QVBoxLayout *verticalLayout;
@@ -71,6 +75,20 @@ public:
         pushButton_3->setObjectName("pushButton_3");
 
         horizontalLayout->addWidget(pushButton_3);
+
+        horizontalSpacer = new QSpacerItem(40, 20, QSizePolicy::Policy::Expanding, QSizePolicy::Policy::Minimum);
+
+        horizontalLayout->addItem(horizontalSpacer);
+
+        stopBtn = new QPushButton(widget_2);
+        stopBtn->setObjectName("stopBtn");
+
+        horizontalLayout->addWidget(stopBtn);
+
+        continueBtn = new QPushButton(widget_2);
+        continueBtn->setObjectName("continueBtn");
+
+        horizontalLayout->addWidget(continueBtn);
 
 
         verticalLayout_2->addWidget(widget_2);
@@ -166,6 +184,8 @@ public:
         pushButton_uploadFolder->setText(QCoreApplication::translate("mainwindow", "\344\270\212\344\274\240\346\226\207\344\273\266\345\244\271", nullptr));
         pushButton_2->setText(QCoreApplication::translate("mainwindow", "\346\226\260\345\273\272\346\226\207\344\273\266\345\244\271", nullptr));
         pushButton_3->setText(QCoreApplication::translate("mainwindow", "\344\272\221\346\267\273\345\212\240", nullptr));
+        stopBtn->setText(QCoreApplication::translate("mainwindow", "\346\232\202\345\201\234", nullptr));
+        continueBtn->setText(QCoreApplication::translate("mainwindow", "\347\273\247\347\273\255", nullptr));
 
         const bool __sortingEnabled = listWidget->isSortingEnabled();
         listWidget->setSortingEnabled(false);

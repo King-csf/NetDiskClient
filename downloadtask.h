@@ -7,6 +7,8 @@
 #include <QFile>
 #include "config.h"
 #include <QEventLoop>
+#include <QTimer>
+
 
 
 class DownloadTask : public QObject,public QRunnable
@@ -16,6 +18,8 @@ public:
     DownloadTask();
     DownloadTask(FileChunk fileChunk,QString savePath);
     void run() override;
+
+    static bool isStop;
 
     FileChunk fileChunk;
     QString savePath;

@@ -58,6 +58,13 @@ public:
     QMap<QString, int> folderUploadStatus; // 跟踪每个文件夹的上传进度
     void checkFolderUploadComplete(const QString& folderName);
 
+    void recordUnfinish();
+
+    void getLastUnfinishFile();
+    void getLastDownloadFile();
+    void getLastTransFile();
+
+    void addLastDownloadTask(TransferInfo transInfo);
 
 
     static QString getUserRootFilePath();
@@ -73,6 +80,10 @@ private slots:
     void on_listWidget_currentTextChanged(const QString &currentText);
 
     void on_pushButton_3_clicked();
+
+    void on_stopBtn_clicked();
+
+    void on_continueBtn_clicked();
 
 private :
 

@@ -1,5 +1,7 @@
 #include "threadtask.h"
 
+bool ThreadTask::isStop = false;
+
 ThreadTask::ThreadTask() {}
 
 ThreadTask::ThreadTask(FileChunk fileChunk)
@@ -32,6 +34,15 @@ void ThreadTask::run()
 
     while (haveSend < fileChunk.chunkSize)
     {
+        if(isExit)
+            return;
+
+        while(isStop)
+        {
+            if(isExit)
+                return;
+        }
+
         char buf[BUFFER_SIZE];
         int maxReadSize = fileChunk.chunkSize-haveSend > BUFFER_SIZE
                               ? BUFFER_SIZE :fileChunk.chunkSize-haveSend;

@@ -34,6 +34,7 @@ D:/ANetDiskStorage/NetDiskClient/build/Desktop_Qt_6_8_1_MinGW_64_bit-Debug/NetDi
   D:/Qt/6.8.1/mingw_64/include/QtCore/QSizeF \
   D:/Qt/6.8.1/mingw_64/include/QtCore/QString \
   D:/Qt/6.8.1/mingw_64/include/QtCore/QThreadPool \
+  D:/Qt/6.8.1/mingw_64/include/QtCore/QTimer \
   D:/Qt/6.8.1/mingw_64/include/QtCore/QUrl \
   D:/Qt/6.8.1/mingw_64/include/QtCore/QVariant \
   D:/Qt/6.8.1/mingw_64/include/QtCore/QVector \
@@ -53,6 +54,7 @@ D:/ANetDiskStorage/NetDiskClient/build/Desktop_Qt_6_8_1_MinGW_64_bit-Debug/NetDi
   D:/Qt/6.8.1/mingw_64/include/QtCore/qatomic.h \
   D:/Qt/6.8.1/mingw_64/include/QtCore/qatomic_cxx11.h \
   D:/Qt/6.8.1/mingw_64/include/QtCore/qbasicatomic.h \
+  D:/Qt/6.8.1/mingw_64/include/QtCore/qbasictimer.h \
   D:/Qt/6.8.1/mingw_64/include/QtCore/qbindingstorage.h \
   D:/Qt/6.8.1/mingw_64/include/QtCore/qbytearray.h \
   D:/Qt/6.8.1/mingw_64/include/QtCore/qbytearrayalgorithms.h \
@@ -178,6 +180,7 @@ D:/ANetDiskStorage/NetDiskClient/build/Desktop_Qt_6_8_1_MinGW_64_bit-Debug/NetDi
   D:/Qt/6.8.1/mingw_64/include/QtCore/qtextstream.h \
   D:/Qt/6.8.1/mingw_64/include/QtCore/qthread.h \
   D:/Qt/6.8.1/mingw_64/include/QtCore/qthreadpool.h \
+  D:/Qt/6.8.1/mingw_64/include/QtCore/qtimer.h \
   D:/Qt/6.8.1/mingw_64/include/QtCore/qtimezone.h \
   D:/Qt/6.8.1/mingw_64/include/QtCore/qtmetamacros.h \
   D:/Qt/6.8.1/mingw_64/include/QtCore/qtnoop.h \

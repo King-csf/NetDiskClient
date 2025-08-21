@@ -1,5 +1,7 @@
 #include "downloadtask.h"
 
+bool DownloadTask::isStop = false;
+bool isExit = false;
 
 DownloadTask::DownloadTask() {}
 
@@ -16,6 +18,7 @@ DownloadTask::DownloadTask(FileChunk fileChunk,QString savePath)
 
 void DownloadTask::run()
 {
+    qDebug() << "开始传输："  << fileChunk.chunkId;
     QNetworkAccessManager manager;
 
     QFile f(savePath);
@@ -25,11 +28,22 @@ void DownloadTask::run()
         return;
     }
 
-    qint64 haveWrite = 0;
+    qint64 haveWrite = fileChunk.haveTrans;
     QEventLoop loop;
 
     while (haveWrite < fileChunk.chunkSize)
     {
+        if(isExit)
+            return;
+
+        while(isStop)
+        {
+            if(isExit)
+                return;
+        }
+
+        int retry = 3; //重试次数
+
         QUrl u(fileChunk.url);
         QNetworkRequest req(u);
 
@@ -41,11 +55,21 @@ void DownloadTask::run()
                                  QByteArray::number(rangeStart) + "-" +
                                  QByteArray::number(rangeEnd);
         req.setRawHeader("Range", rangeHeader);
+        req.setTransferTimeout(5'000);   // 5 秒无数据即超时
 
         QNetworkReply *reply = manager.get(req);
+        QTimer timer;
+        timer.setSingleShot(true);
+
+        // 整体 5 秒超时
+        QObject::connect(&timer, &QTimer::timeout, [&]{
+            if (reply->isRunning()) reply->abort();
+        });
+        timer.start(5'000);
 
         connect(reply, &QNetworkReply::finished, &loop, &QEventLoop::quit);
         loop.exec();
+
 
         // 读取状态与头，先保存 body
         QByteArray body = reply->readAll();
@@ -59,8 +83,18 @@ void DownloadTask::run()
             qDebug() << "发送数据块失败, chunkId:" << fileChunk.chunkId
                      << ", error:" << reply->errorString()
                      << ", httpStatus:" << httpStatus;
-            // 这里可以加重试逻辑或直接 break/return，本例只是记录并退出循环
+
             reply->deleteLater();
+            //重试
+            if(retry != 0)
+            {
+                retry--;
+                continue;
+            }
+
+            //记录传输位置
+
+
             break;
         }
 
