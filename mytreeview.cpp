@@ -151,7 +151,14 @@ QString MyTreeView::getDownloadFileInfo(QString fileName,const QString &filePath
         {
             // 处理单个文件下载
             qDebug() << "[DEBUG] 下载文件：" << content.toStdString();
-            qint64 size = j["size"].get<uintmax_t>();
+            // 安全地获取size字段，处理可能的字符串类型
+            qint64 size;
+            if (j["size"].is_string()) {
+                std::string sizeStr = j["size"].get<std::string>();
+                size = std::stoll(sizeStr);
+            } else {
+                size = j["size"].get<qint64>();
+            }
             splitFile(fileName,filePath,savePath,size);
         }
         else
@@ -168,6 +175,18 @@ QString MyTreeView::getDownloadFileInfo(QString fileName,const QString &filePath
 
 void MyTreeView::splitFile(QString fileName,QString filePath, QString savePath,qint64 size)
 {
+    // 确保父目录存在
+    QFileInfo fileInfo(savePath);
+    QDir parentDir = fileInfo.absoluteDir();
+    if (!parentDir.exists())
+    {
+        if (!parentDir.mkpath("."))
+        {
+            qDebug() << "创建父目录失败：" << parentDir.absolutePath();
+            return;
+        }
+    }
+    
     // 预先创建指定大小的文件，避免多线程冲突
     QFile preFile(savePath);
     if(preFile.open(QFile::WriteOnly)) {
@@ -324,18 +343,25 @@ void MyTreeView::downloadFolderRecursive(const QString &folderPath, const QStrin
                     if (file.contains("size") && file["size"].get<std::string>() != "-")
                     {
                         // 文件，直接下载
-                        splitFile(fileName,currentFilePath,currentSavePath,file["size"].get<qint64>());
+                        // 将字符串类型的size转换为qint64
+                        std::string sizeStr = file["size"].get<std::string>();
+                        qint64 fileSize = std::stoll(sizeStr);
+                        splitFile(fileName,currentFilePath,currentSavePath,fileSize);
                         //qDebug() << "[DEBUG] 下载文件：" << fileName << "路径：" << currentFilePath;
                         //getDownloadFileInfo(fileName, currentFilePath, currentSavePath);
                     } else
                     {
                         // 文件夹，递归下载
                         //qDebug() << "[DEBUG] 进入子文件夹：" << fileName;
-                        //路径不存在，递归创建
-                        QDir subDir(QFileInfo(currentSavePath).absolutePath());
-                        if (!subDir.exists())
+                        //确保文件夹路径存在
+                        QDir saveDir;
+                        if (!saveDir.exists(currentSavePath))
                         {
-                            subDir.mkpath(QFileInfo(currentSavePath).absolutePath());
+                            if (!saveDir.mkpath(currentSavePath))
+                            {
+                                qDebug() << "创建文件夹失败：" << currentSavePath;
+                                continue;
+                            }
                         }
                         downloadFolderRecursive(currentFilePath, currentSavePath);
                     }

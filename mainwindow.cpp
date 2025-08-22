@@ -441,7 +441,13 @@ void mainwindow::getLastDownloadFile()
         }
         
         if (j.contains("size") && !j["size"].is_null()) {
-            transInfo.size = j["size"].get<qint64>();
+            // 安全地获取size字段，处理可能的字符串类型
+            if (j["size"].is_string()) {
+                std::string sizeStr = j["size"].get<std::string>();
+                transInfo.size = std::stoll(sizeStr);
+            } else {
+                transInfo.size = j["size"].get<qint64>();
+            }
         } else {
             transInfo.size = 0;
             qDebug() << "警告：size字段为空或格式错误";
@@ -482,7 +488,15 @@ void mainwindow::getLastDownloadFile()
             if(j.contains("chunk_"+std::to_string(i)))
             {
                 // chunk_i 存储的是该块已下载的字节数
-                qint64 chunkDownloaded = j["chunk_"+std::to_string(i)].get<qint64>();
+                // 安全地获取chunk字段，处理可能的字符串类型
+                qint64 chunkDownloaded;
+                std::string chunkKey = "chunk_" + std::to_string(i);
+                if (j[chunkKey].is_string()) {
+                    std::string chunkStr = j[chunkKey].get<std::string>();
+                    chunkDownloaded = std::stoll(chunkStr);
+                } else {
+                    chunkDownloaded = j[chunkKey].get<qint64>();
+                }
                 transInfo.haveTrans[i] = chunkDownloaded;
                 qDebug() << "块" << i << "已下载：" << chunkDownloaded << "字节";
             }
@@ -494,10 +508,10 @@ void mainwindow::getLastDownloadFile()
             }
         }
 
-        downloadList[transInfo.filePath] = transInfo;
-        downloadWidget->addDowloadFile(transInfo.filePath);
+        downloadList[transInfo.filename] = transInfo;
+        downloadWidget->addDowloadFile(transInfo.filename);
 
-        addLastDownloadTask(downloadList[transInfo.filePath]);
+        addLastDownloadTask(downloadList[transInfo.filename]);
 
         f.close();
 

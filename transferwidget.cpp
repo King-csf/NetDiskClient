@@ -92,10 +92,11 @@ void TransferWidget::addTranserFile(FileTrans *fileTrans)
  
  void TransferWidget::updateProgress(const QString& filename, int chunkId, qint64 chunkSize, qint64 haveSent)
 {
-     qDebug() << "[DEBUG] 更新进度条";
+
     if(!transferList.contains(filename))
         return;
     // 计算百分比
+    //qDebug() << "[DEBUG] 更新进度条";
     int percent = 0;
     if (chunkSize > 0) {
         percent = static_cast<int>(haveSent * 100 / chunkSize);

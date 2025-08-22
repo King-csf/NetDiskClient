@@ -18,7 +18,7 @@ DownloadTask::DownloadTask(FileChunk fileChunk,QString savePath)
 
 void DownloadTask::run()
 {
-    qDebug() << "开始传输："  << fileChunk.chunkId;
+
     QNetworkAccessManager manager;
 
     QFile f(savePath);
@@ -117,7 +117,7 @@ void DownloadTask::run()
         }
         //提交进度
         emit haveWriteSig(fileChunk.filename, fileChunk.chunkId, fileChunk.chunkSize, haveWrite);
-        qDebug() << "chunkId:" << fileChunk.chunkId << "已写入:" << haveWrite << "/" << fileChunk.chunkSize;
+        //qDebug() << "chunkId:" << fileChunk.chunkId << "已写入:" << haveWrite << "/" << fileChunk.chunkSize;
 
         reply->deleteLater();
     }
