@@ -71,19 +71,21 @@ public:
     static QVector<QString> getCurFilePath();
 
 private slots:
-    void on_pushButton_2_clicked();
 
-    void on_pushButton_clicked();
-    
-    void on_pushButton_uploadFolder_clicked(); // 文件夹上传按钮点击事件
 
     void on_listWidget_currentTextChanged(const QString &currentText);
-
-    void on_pushButton_3_clicked();
 
     void on_stopBtn_clicked();
 
     void on_continueBtn_clicked();
+
+    void on_uploadFile_clicked();
+
+    void on_uploadDir_clicked();
+
+    void on_createDir_clicked();
+
+    void on_cloudAdd_clicked();
 
 private :
 

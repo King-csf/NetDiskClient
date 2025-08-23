@@ -27,10 +27,10 @@ public:
     QVBoxLayout *verticalLayout_2;
     QWidget *widget_2;
     QHBoxLayout *horizontalLayout;
-    QPushButton *pushButton;
-    QPushButton *pushButton_uploadFolder;
-    QPushButton *pushButton_2;
-    QPushButton *pushButton_3;
+    QPushButton *uploadFile;
+    QPushButton *uploadDir;
+    QPushButton *createDir;
+    QPushButton *cloudAdd;
     QSpacerItem *horizontalSpacer;
     QPushButton *stopBtn;
     QPushButton *continueBtn;
@@ -56,25 +56,25 @@ public:
         widget_2->setObjectName("widget_2");
         horizontalLayout = new QHBoxLayout(widget_2);
         horizontalLayout->setObjectName("horizontalLayout");
-        pushButton = new QPushButton(widget_2);
-        pushButton->setObjectName("pushButton");
+        uploadFile = new QPushButton(widget_2);
+        uploadFile->setObjectName("uploadFile");
 
-        horizontalLayout->addWidget(pushButton);
+        horizontalLayout->addWidget(uploadFile);
 
-        pushButton_uploadFolder = new QPushButton(widget_2);
-        pushButton_uploadFolder->setObjectName("pushButton_uploadFolder");
+        uploadDir = new QPushButton(widget_2);
+        uploadDir->setObjectName("uploadDir");
 
-        horizontalLayout->addWidget(pushButton_uploadFolder);
+        horizontalLayout->addWidget(uploadDir);
 
-        pushButton_2 = new QPushButton(widget_2);
-        pushButton_2->setObjectName("pushButton_2");
+        createDir = new QPushButton(widget_2);
+        createDir->setObjectName("createDir");
 
-        horizontalLayout->addWidget(pushButton_2);
+        horizontalLayout->addWidget(createDir);
 
-        pushButton_3 = new QPushButton(widget_2);
-        pushButton_3->setObjectName("pushButton_3");
+        cloudAdd = new QPushButton(widget_2);
+        cloudAdd->setObjectName("cloudAdd");
 
-        horizontalLayout->addWidget(pushButton_3);
+        horizontalLayout->addWidget(cloudAdd);
 
         horizontalSpacer = new QSpacerItem(40, 20, QSizePolicy::Policy::Expanding, QSizePolicy::Policy::Minimum);
 
@@ -180,10 +180,10 @@ public:
     void retranslateUi(QWidget *mainwindow)
     {
         mainwindow->setWindowTitle(QCoreApplication::translate("mainwindow", "Form", nullptr));
-        pushButton->setText(QCoreApplication::translate("mainwindow", "\344\270\212\344\274\240\346\226\207\344\273\266", nullptr));
-        pushButton_uploadFolder->setText(QCoreApplication::translate("mainwindow", "\344\270\212\344\274\240\346\226\207\344\273\266\345\244\271", nullptr));
-        pushButton_2->setText(QCoreApplication::translate("mainwindow", "\346\226\260\345\273\272\346\226\207\344\273\266\345\244\271", nullptr));
-        pushButton_3->setText(QCoreApplication::translate("mainwindow", "\344\272\221\346\267\273\345\212\240", nullptr));
+        uploadFile->setText(QCoreApplication::translate("mainwindow", "\344\270\212\344\274\240\346\226\207\344\273\266", nullptr));
+        uploadDir->setText(QCoreApplication::translate("mainwindow", "\344\270\212\344\274\240\346\226\207\344\273\266\345\244\271", nullptr));
+        createDir->setText(QCoreApplication::translate("mainwindow", "\346\226\260\345\273\272\346\226\207\344\273\266\345\244\271", nullptr));
+        cloudAdd->setText(QCoreApplication::translate("mainwindow", "\344\272\221\346\267\273\345\212\240", nullptr));
         stopBtn->setText(QCoreApplication::translate("mainwindow", "\346\232\202\345\201\234", nullptr));
         continueBtn->setText(QCoreApplication::translate("mainwindow", "\347\273\247\347\273\255", nullptr));
 

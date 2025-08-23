@@ -58,6 +58,7 @@ void TransferWidget::initTransList()
 
 void TransferWidget::addTranserFile(FileTrans *fileTrans)
 {
+    qDebug() << "[DEBUG]添加下载列表";
     TransferInfo transInfo{
         .filename = fileTrans->filename,
         .filePath = fileTrans->filePath,
@@ -65,12 +66,20 @@ void TransferWidget::addTranserFile(FileTrans *fileTrans)
         .threadNum = fileTrans->threadNum,
         .size = fileTrans->size
     };
-    
+
     // 初始化haveTrans数组，避免数组越界
     transInfo.haveTrans = QVector<qint64>(transInfo.threadNum, 0);
     transInfo.chunkSize = QVector<qint64>(transInfo.threadNum, 0);
 
+    //设置块大小
+    for(int i = 0; i< fileTrans->threadNum;i++)
+    {
+
+        transInfo.chunkSize[i] = fileTrans->fileChunkList[i].chunkSize;
+    }
+
     transferList[transInfo.filename] = transInfo;
+
 
     QList<QStandardItem*> row;
     row << new QStandardItem(transInfo.filename)
@@ -88,10 +97,13 @@ void TransferWidget::addTranserFile(FileTrans *fileTrans)
      int lastRow = model->rowCount() - 1;
      QModelIndex progressIndex = model->index(lastRow, 3);
      model->setData(progressIndex, QVariant::fromValue(progresses));
+
+
  }
  
  void TransferWidget::updateProgress(const QString& filename, int chunkId, qint64 chunkSize, qint64 haveSent)
 {
+    //qDebug() << "[DEBUG]transferList"<< transferList.size();
 
     if(!transferList.contains(filename))
         return;

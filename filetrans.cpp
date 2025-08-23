@@ -43,33 +43,24 @@ void FileTrans::splitFile()
         {
             for(int i = 0; i < this->threadNum;i++)
             {
-                if(i == this->threadNum -1)
-                {
-                    FileChunk filechunk{
-                        i,
-                        this->filename,
-                        this->url,
-                        this->filePath,
-                        this->size/this->threadNum * i,
-                        this->size - this->size/this->threadNum * i,
-                        this->size
-                    };
-                    fileChunkList.push_back(filechunk);
-                }
-                else
-                {
-                    FileChunk filechunk{
+
+                FileChunk filechunk{
                         i,
                         this->filename,
                         this->url,
                         this->filePath,
                         this->size/this->threadNum * i,
                         this->size/this->threadNum,
-                        this->size
-                    };
-                    fileChunkList.push_back(filechunk);
+                        this->size,
+                        0
+                };
+                if(i == this->threadNum - 1)
+                {
+                    filechunk.chunkSize = this->size - this->size/this->threadNum * i;
                 }
 
+                fileChunkList.push_back(filechunk);
+                qDebug() << "[DEBUG]fileChunkList: " << fileChunkList.size();
             }
         }
         else

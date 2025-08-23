@@ -99,78 +99,6 @@ QString mainwindow::getUserRootFilePath()
 }
 
 
-//新建文件夹
-void mainwindow::on_pushButton_2_clicked()
-{
-    qDebug() << "创建文件夹";
-    listWidget->CreateDir();
-}
-
-//上传文件
-void mainwindow::on_pushButton_clicked()
-{
-    qDebug() << "上传文件";
-
-    QString filePath = QFileDialog::getOpenFileName(this,"选择文件","/home","全部(*.*)))");
-    if( filePath.isEmpty() || filePath == "" )
-    {
-        return;
-    }
-
-    qDebug() << filePath;
-
-    // 为每个文件创建独立的FileTrans对象
-    FileTrans* currentFileTrans = new FileTrans(THREAD_NUM);
-    currentFileTrans->curFilePath = filetrans->curFilePath; // 复制当前路径
-    currentFileTrans->reInit(filePath);
-    uploadList[currentFileTrans->url] = 0;
-    qDebug() << "url: "<< currentFileTrans->url;
-    
-    // 添加到活跃传输列表
-    activeTransfers.append(currentFileTrans);
-    
-    transferWidget->addTranserFile(currentFileTrans);
-
-    //分片完成放入线程池
-    connect(currentFileTrans,&FileTrans::splitFinish,this,[this, currentFileTrans](){
-        auto threadPool = QThreadPool::globalInstance();
-        
-        // 捕获当前FileTrans对象，确保每个文件使用独立的对象
-        QString currentUrl = currentFileTrans->url;
-        QString currentFilename = currentFileTrans->filename;
-        
-        for(auto & chunk : currentFileTrans->fileChunkList)
-        {
-            auto task = new ThreadTask(chunk);
-            threadPool->start(task);
-            connect(task,&ThreadTask::chunkFinish,this,[this, currentUrl, currentFileTrans]
-                    (QString filename,QString url,int chunkId){
-                uploadList[url]++;
-                if(uploadList[url] == THREAD_NUM)
-                {
-                    qDebug() << "url : " << url << "发送完成";
-                    QUrl u(url);
-                    QNetworkRequest req(u);
-                    req.setRawHeader("Result","END");
-                    this->manager->post(req,nullptr);
-                    
-                    // 传输完成，清理FileTrans对象
-                    activeTransfers.removeOne(currentFileTrans);
-                    currentFileTrans->deleteLater();
-                    qDebug() << "FileTrans对象已标记删除: " << filename;
-                }
-            });
-
-            connect(task,&ThreadTask::chunkSend,this,[this]
-                    (QString filename,int chunkId, qint64 chunkSize,qint64 haveSend){
-                // 使用独立的文件名和块ID更新进度
-                transferWidget->updateProgress(filename, chunkId, chunkSize, haveSend);
-            });
-        }
-    });
-
-}
-
 
 void mainwindow::on_listWidget_currentTextChanged(const QString &currentText)
 {
@@ -188,19 +116,7 @@ void mainwindow::on_listWidget_currentTextChanged(const QString &currentText)
     }
 }
 
-// 文件夹上传按钮点击事件
-void mainwindow::on_pushButton_uploadFolder_clicked()
-{
-    qDebug() << "上传文件夹";
-    
-    QString folderPath = QFileDialog::getExistingDirectory(this, "选择文件夹", QStandardPaths::writableLocation(QStandardPaths::HomeLocation));
-    if (folderPath.isEmpty()) {
-        return;
-    }
-    
-    qDebug() << "选择的文件夹:" << folderPath;
-    uploadFolder(folderPath);
-}
+
 
 // 上传文件夹的主要方法
 void mainwindow::uploadFolder(const QString& folderPath)
@@ -400,6 +316,42 @@ void mainwindow::recordUnfinish()
         f.write(j.dump().c_str());
         f.close();
     }
+
+    //告诉服务器客户端退出，记录上传进度
+    auto uploadList = transferWidget->transferList;
+    for(auto& transInfo:uploadList)
+    {
+        qDebug() << "[DEBUG]transferList:" <<transferWidget->transferList.size();
+
+        json j;
+        j["fileName"] = transInfo.filename.toStdString();
+        j["url"] = transInfo.url.toStdString();
+        //j["savePath"] = transInfo.savePath.toStdString();
+        j["threadNum"] = transInfo.threadNum;
+        j["filePath"] = transInfo.filePath.toStdString();
+        j["size"] = transInfo.size;
+
+        for(int i = 0;i < transInfo.threadNum;i++)
+        {
+            if(transInfo.haveTrans[i] < transInfo.chunkSize[i] && transInfo.haveTrans[i] != 0)
+            {
+                //写入大小
+                j["chunk_" + std::to_string(i)] = transInfo.haveTrans[i];
+            }
+        }
+
+        qDebug() << "[DEBUG]JSON: " << j.dump();
+
+        QUrl u("http://192.168.111.200:8888/resumeUpload/" + this->userRootFilePath);
+        QNetworkRequest req(u);
+        auto reply = manager->post(req,j.dump().c_str());
+        QEventLoop loop;
+        connect(reply, &QNetworkReply::finished, &loop, &QEventLoop::quit);
+        loop.exec();
+
+        qDebug() << "[DEBUG]reply: " << reply->headers();
+    }
+
 }
 
 void mainwindow::getLastUnfinishFile()
@@ -521,6 +473,82 @@ void mainwindow::getLastDownloadFile()
 
 void mainwindow::getLastTransFile()
 {
+    QUrl u("http://192.168.111.200:8888/resumeUpload/" + userRootFilePath);
+    QNetworkRequest req(u);
+
+    auto reply = manager->get(req);
+
+    connect(reply,&QNetworkReply::finished,this,[this](){
+        auto reply = qobject_cast<QNetworkReply * >(sender());
+
+        auto content = reply->readAll().toStdString();
+
+        qDebug() << "[DEBUG]继续上传：" << content;
+
+        if (!nlohmann::json::accept(content))
+        {
+            //JSON非法
+            return;
+        }
+
+        json j = json::parse(content);
+
+        for(auto item : j)
+        {
+            FileTrans * filetrans;
+            filetrans->filename = QString::fromStdString(item["fileName"].get<std::string>());
+            filetrans->filePath = QString::fromStdString(item["filePath"].get<std::string>());
+            filetrans->url = QString::fromStdString(item["url"].get<std::string>());
+            filetrans->threadNum = item["threadNum"].get<int>();
+            filetrans->size = item["size"].get<qint64>();
+            for(int i = 0;i < filetrans->threadNum;i++)
+            {
+                FileChunk fileChunk{
+                    i,
+                    filetrans->filename,
+                    filetrans->url,
+                    filetrans->filePath,
+                    filetrans->size/filetrans->threadNum * i,
+                    filetrans->size/filetrans->threadNum,
+                    filetrans->size,
+                    0
+                };
+                if(item.contains("chunk_"+std::to_string(i)))
+                {
+                    fileChunk.haveTrans = item[" chunk_"+std::to_string(i)].get<qint64>();
+                }
+
+                //添加到线程池
+                auto threadPool = QThreadPool::globalInstance();
+                ThreadTask * task = new ThreadTask(fileChunk);
+                threadPool->start(task);
+
+                //传输完成
+                connect(task,&ThreadTask::chunkFinish,this,[this,filetrans]
+                        (QString filename,QString url,int chunkId){
+                            uploadList[url]++;
+                            if(uploadList[url] == THREAD_NUM)
+                            {
+                                qDebug() << "url : " << url << "发送完成";
+                                QUrl u(url);
+                                QNetworkRequest req(u);
+                                req.setRawHeader("Result","END");
+                                this->manager->post(req,nullptr);
+
+                            }
+                        });
+
+                connect(task,&ThreadTask::chunkSend,this,[this]
+                        (QString filename,int chunkId, qint64 chunkSize,qint64 haveSend){
+                            // 使用独立的文件名和块ID更新进度
+                            transferWidget->updateProgress(filename, chunkId, chunkSize, haveSend);
+                        });
+            }
+
+            transferWidget->addTranserFile(filetrans);
+        }
+
+    });
 
 }
 
@@ -578,8 +606,110 @@ void mainwindow::addLastDownloadTask(TransferInfo transInfo)
 }
 
 
-//云添加
-void mainwindow::on_pushButton_3_clicked()
+
+//暂停传输
+void mainwindow::on_stopBtn_clicked()
+{
+    ThreadTask::isStop = true;
+    DownloadTask::isStop = true;
+}
+
+//继续传输
+void mainwindow::on_continueBtn_clicked()
+{
+     ThreadTask::isStop = false;
+    DownloadTask::isStop = false;
+}
+
+
+void mainwindow::on_uploadFile_clicked()
+{
+    qDebug() << "上传文件";
+
+    QString filePath = QFileDialog::getOpenFileName(this,"选择文件","/home","全部(*.*)))");
+    if( filePath.isEmpty() || filePath == "" )
+    {
+        return;
+    }
+
+    qDebug() << filePath;
+
+    // 为每个文件创建独立的FileTrans对象
+    FileTrans* currentFileTrans = new FileTrans(THREAD_NUM);
+    currentFileTrans->curFilePath = filetrans->curFilePath; // 复制当前路径
+    currentFileTrans->reInit(filePath);
+    uploadList[currentFileTrans->url] = 0;
+    //qDebug() << "url: "<< currentFileTrans->url;
+
+    // 添加到活跃传输列表
+    activeTransfers.append(currentFileTrans);
+
+
+
+    //分片完成放入线程池
+    connect(currentFileTrans,&FileTrans::splitFinish,this,[this, currentFileTrans](){
+        auto threadPool = QThreadPool::globalInstance();
+
+        transferWidget->addTranserFile(currentFileTrans);
+        // 捕获当前FileTrans对象，确保每个文件使用独立的对象
+        QString currentUrl = currentFileTrans->url;
+        QString currentFilename = currentFileTrans->filename;
+
+        for(auto & chunk : currentFileTrans->fileChunkList)
+        {
+            auto task = new ThreadTask(chunk);
+            threadPool->start(task);
+            connect(task,&ThreadTask::chunkFinish,this,[this, currentUrl, currentFileTrans]
+                    (QString filename,QString url,int chunkId){
+                        uploadList[url]++;
+                        if(uploadList[url] == THREAD_NUM)
+                        {
+                            qDebug() << "url : " << url << "发送完成";
+                            QUrl u(url);
+                            QNetworkRequest req(u);
+                            req.setRawHeader("Result","END");
+                            this->manager->post(req,nullptr);
+
+                            // 传输完成，清理FileTrans对象
+                            activeTransfers.removeOne(currentFileTrans);
+                            currentFileTrans->deleteLater();
+                            qDebug() << "FileTrans对象已标记删除: " << filename;
+                        }
+                    });
+
+            connect(task,&ThreadTask::chunkSend,this,[this]
+                    (QString filename,int chunkId, qint64 chunkSize,qint64 haveSend){
+                        // 使用独立的文件名和块ID更新进度
+                        transferWidget->updateProgress(filename, chunkId, chunkSize, haveSend);
+                    });
+        }
+    });
+
+}
+
+
+void mainwindow::on_uploadDir_clicked()
+{
+    qDebug() << "上传文件夹";
+
+    QString folderPath = QFileDialog::getExistingDirectory(this, "选择文件夹", QStandardPaths::writableLocation(QStandardPaths::HomeLocation));
+    if (folderPath.isEmpty()) {
+        return;
+    }
+
+    qDebug() << "选择的文件夹:" << folderPath;
+    uploadFolder(folderPath);
+}
+
+
+void mainwindow::on_createDir_clicked()
+{
+    qDebug() << "创建文件夹";
+    listWidget->CreateDir();
+}
+
+
+void mainwindow::on_cloudAdd_clicked()
 {
     CloudAddDialog cloudAddDlg;
 
@@ -620,19 +750,5 @@ void mainwindow::on_pushButton_3_clicked()
             }
         });
     }
-}
-
-//暂停传输
-void mainwindow::on_stopBtn_clicked()
-{
-    ThreadTask::isStop = true;
-    DownloadTask::isStop = true;
-}
-
-//继续传输
-void mainwindow::on_continueBtn_clicked()
-{
-     ThreadTask::isStop = false;
-    DownloadTask::isStop = false;
 }
 

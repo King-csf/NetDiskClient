@@ -21,28 +21,28 @@
     <widget class="QWidget" name="widget_2" native="true">
      <layout class="QHBoxLayout" name="horizontalLayout">
       <item>
-       <widget class="QPushButton" name="pushButton">
+       <widget class="QPushButton" name="uploadFile">
         <property name="text">
          <string>上传文件</string>
         </property>
        </widget>
       </item>
       <item>
-       <widget class="QPushButton" name="pushButton_uploadFolder">
+       <widget class="QPushButton" name="uploadDir">
         <property name="text">
          <string>上传文件夹</string>
         </property>
        </widget>
       </item>
       <item>
-       <widget class="QPushButton" name="pushButton_2">
+       <widget class="QPushButton" name="createDir">
         <property name="text">
          <string>新建文件夹</string>
         </property>
        </widget>
       </item>
       <item>
-       <widget class="QPushButton" name="pushButton_3">
+       <widget class="QPushButton" name="cloudAdd">
         <property name="text">
          <string>云添加</string>
         </property>
