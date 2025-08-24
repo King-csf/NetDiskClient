@@ -118,12 +118,6 @@ void ThreadTask::run()
             haveSend += readSize;
             emit chunkSend(fileChunk.filename, fileChunk.chunkId, fileChunk.chunkSize, haveSend);
             
-            // 如果分片完成，发送完成信号
-            if (haveSend >= fileChunk.chunkSize) {
-                qDebug() << "分片" << fileChunk.chunkId << "上传完成";
-                emit chunkFinish(fileChunk.filename, fileChunk.url, fileChunk.chunkId);
-                break;
-            }
         }
         
         reply->deleteLater();

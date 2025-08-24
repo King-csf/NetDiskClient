@@ -1,6 +1,6 @@
-Start testing: Aug 24 20:09 中国标准时间
-----------------------------------------------------------
-End testing: Aug 24 20:09 中国标准时间
+#include "filetrans.h"
+
+FileTrans::FileTrans()
 {
     manager = new QNetworkAccessManager(this);
 
