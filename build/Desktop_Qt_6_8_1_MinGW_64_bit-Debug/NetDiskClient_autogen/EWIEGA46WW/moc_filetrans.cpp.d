@@ -4,6 +4,11 @@ D:/ANetDiskStorage/NetDiskClient/build/Desktop_Qt_6_8_1_MinGW_64_bit-Debug/NetDi
   D:/Qt/6.8.1/mingw_64/include/QtCore/QFileInfo \
   D:/Qt/6.8.1/mingw_64/include/QtCore/QFlags \
   D:/Qt/6.8.1/mingw_64/include/QtCore/QIODevice \
+  D:/Qt/6.8.1/mingw_64/include/QtCore/QJsonArray \
+  D:/Qt/6.8.1/mingw_64/include/QtCore/QJsonDocument \
+  D:/Qt/6.8.1/mingw_64/include/QtCore/QJsonObject \
+  D:/Qt/6.8.1/mingw_64/include/QtCore/QJsonParseError \
+  D:/Qt/6.8.1/mingw_64/include/QtCore/QJsonValue \
   D:/Qt/6.8.1/mingw_64/include/QtCore/QList \
   D:/Qt/6.8.1/mingw_64/include/QtCore/QMetaType \
   D:/Qt/6.8.1/mingw_64/include/QtCore/QObject \
@@ -32,6 +37,8 @@ D:/ANetDiskStorage/NetDiskClient/build/Desktop_Qt_6_8_1_MinGW_64_bit-Debug/NetDi
   D:/Qt/6.8.1/mingw_64/include/QtCore/qbytearraylist.h \
   D:/Qt/6.8.1/mingw_64/include/QtCore/qbytearrayview.h \
   D:/Qt/6.8.1/mingw_64/include/QtCore/qcalendar.h \
+  D:/Qt/6.8.1/mingw_64/include/QtCore/qcborcommon.h \
+  D:/Qt/6.8.1/mingw_64/include/QtCore/qcborvalue.h \
   D:/Qt/6.8.1/mingw_64/include/QtCore/qchar.h \
   D:/Qt/6.8.1/mingw_64/include/QtCore/qcompare.h \
   D:/Qt/6.8.1/mingw_64/include/QtCore/qcompare_impl.h \
@@ -48,6 +55,7 @@ D:/ANetDiskStorage/NetDiskClient/build/Desktop_Qt_6_8_1_MinGW_64_bit-Debug/NetDi
   D:/Qt/6.8.1/mingw_64/include/QtCore/qdatastream.h \
   D:/Qt/6.8.1/mingw_64/include/QtCore/qdatetime.h \
   D:/Qt/6.8.1/mingw_64/include/QtCore/qdebug.h \
+  D:/Qt/6.8.1/mingw_64/include/QtCore/qendian.h \
   D:/Qt/6.8.1/mingw_64/include/QtCore/qexceptionhandling.h \
   D:/Qt/6.8.1/mingw_64/include/QtCore/qfile.h \
   D:/Qt/6.8.1/mingw_64/include/QtCore/qfiledevice.h \
@@ -66,6 +74,10 @@ D:/ANetDiskStorage/NetDiskClient/build/Desktop_Qt_6_8_1_MinGW_64_bit-Debug/NetDi
   D:/Qt/6.8.1/mingw_64/include/QtCore/qiodevicebase.h \
   D:/Qt/6.8.1/mingw_64/include/QtCore/qiterable.h \
   D:/Qt/6.8.1/mingw_64/include/QtCore/qiterator.h \
+  D:/Qt/6.8.1/mingw_64/include/QtCore/qjsonarray.h \
+  D:/Qt/6.8.1/mingw_64/include/QtCore/qjsondocument.h \
+  D:/Qt/6.8.1/mingw_64/include/QtCore/qjsonobject.h \
+  D:/Qt/6.8.1/mingw_64/include/QtCore/qjsonvalue.h \
   D:/Qt/6.8.1/mingw_64/include/QtCore/qlatin1stringview.h \
   D:/Qt/6.8.1/mingw_64/include/QtCore/qlist.h \
   D:/Qt/6.8.1/mingw_64/include/QtCore/qlocale.h \
@@ -86,6 +98,7 @@ D:/ANetDiskStorage/NetDiskClient/build/Desktop_Qt_6_8_1_MinGW_64_bit-Debug/NetDi
   D:/Qt/6.8.1/mingw_64/include/QtCore/qpair.h \
   D:/Qt/6.8.1/mingw_64/include/QtCore/qprocessordetection.h \
   D:/Qt/6.8.1/mingw_64/include/QtCore/qrefcount.h \
+  D:/Qt/6.8.1/mingw_64/include/QtCore/qregularexpression.h \
   D:/Qt/6.8.1/mingw_64/include/QtCore/qscopedpointer.h \
   D:/Qt/6.8.1/mingw_64/include/QtCore/qscopeguard.h \
   D:/Qt/6.8.1/mingw_64/include/QtCore/qset.h \
@@ -131,6 +144,7 @@ D:/ANetDiskStorage/NetDiskClient/build/Desktop_Qt_6_8_1_MinGW_64_bit-Debug/NetDi
   D:/Qt/6.8.1/mingw_64/include/QtCore/qtypes.h \
   D:/Qt/6.8.1/mingw_64/include/QtCore/qurl.h \
   D:/Qt/6.8.1/mingw_64/include/QtCore/qutf8stringview.h \
+  D:/Qt/6.8.1/mingw_64/include/QtCore/quuid.h \
   D:/Qt/6.8.1/mingw_64/include/QtCore/qvariant.h \
   D:/Qt/6.8.1/mingw_64/include/QtCore/qvarlengtharray.h \
   D:/Qt/6.8.1/mingw_64/include/QtCore/qversiontagging.h \

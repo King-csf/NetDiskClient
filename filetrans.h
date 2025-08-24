@@ -6,6 +6,11 @@
 #include <QNetworkAccessManager>
 #include <QNetworkReply>
 #include <QFileInfo>
+#include <QJsonDocument>
+#include <QJsonObject>
+#include <QJsonArray>
+#include <QJsonValue>
+#include <QJsonParseError>
 #include "json.hpp"
 
 using json = nlohmann::json;
@@ -39,6 +44,9 @@ public:
     FileTrans();
     FileTrans(int threadNum);
     FileTrans(FileTrans& fileTrans);
+    FileTrans(const QString &filename, const QString &filePath, 
+              const QString &url, qint64 size, int threadNum,
+              const QVector<qint64> &chunkProgress);
 
     QVector<QString> curFilePath;
     QString filename;
@@ -49,11 +57,17 @@ public:
     QNetworkAccessManager * manager;
 
     QVector<FileChunk> fileChunkList;
+    
+    // 断点续传相关成员
+    bool isResumeMode;
+    QVector<qint64> resumeProgress;
+    
     void getFilenameFromPath();
     void setUrl();
     void reInit(QString filePath);
     //文件分片
     void splitFile();
+
 signals:
     void splitFinish();
 };

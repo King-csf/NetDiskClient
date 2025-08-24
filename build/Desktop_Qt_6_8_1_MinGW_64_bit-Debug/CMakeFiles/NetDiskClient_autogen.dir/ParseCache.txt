@@ -401,7 +401,9 @@ D:/ANetDiskStorage/NetDiskClient/cloudadddialog.h
  mdp:D:/Qt/Tools/mingw1310_64/x86_64-w64-mingw32/include/vadefs.h
  mdp:D:/Qt/Tools/mingw1310_64/x86_64-w64-mingw32/include/wchar.h
  mdp:D:/Qt/Tools/mingw1310_64/x86_64-w64-mingw32/include/wctype.h
-D:/ANetDiskStorage/NetDiskClient/config.h
+D:/ANetDiskStorage/NetDiskClient/generatesharelinkdlg.cpp
+ uic:ui_generatesharelinkdlg.h
+D:/ANetDiskStorage/NetDiskClient/json.hpp
 D:/ANetDiskStorage/NetDiskClient/filetrans.h
  mmc:Q_OBJECT
  mdp:D:/ANetDiskStorage/NetDiskClient/build/Desktop_Qt_6_8_1_MinGW_64_bit-Debug/NetDiskClient_autogen/moc_predefs.h
@@ -410,6 +412,11 @@ D:/ANetDiskStorage/NetDiskClient/filetrans.h
  mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/QFileInfo
  mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/QFlags
  mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/QIODevice
+ mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/QJsonArray
+ mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/QJsonDocument
+ mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/QJsonObject
+ mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/QJsonParseError
+ mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/QJsonValue
  mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/QList
  mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/QMetaType
  mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/QObject
@@ -438,6 +445,8 @@ D:/ANetDiskStorage/NetDiskClient/filetrans.h
  mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/qbytearraylist.h
  mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/qbytearrayview.h
  mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/qcalendar.h
+ mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/qcborcommon.h
+ mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/qcborvalue.h
  mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/qchar.h
  mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/qcompare.h
  mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/qcompare_impl.h
@@ -454,6 +463,7 @@ D:/ANetDiskStorage/NetDiskClient/filetrans.h
  mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/qdatastream.h
  mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/qdatetime.h
  mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/qdebug.h
+ mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/qendian.h
  mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/qexceptionhandling.h
  mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/qfile.h
  mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/qfiledevice.h
@@ -472,6 +482,10 @@ D:/ANetDiskStorage/NetDiskClient/filetrans.h
  mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/qiodevicebase.h
  mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/qiterable.h
  mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/qiterator.h
+ mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/qjsonarray.h
+ mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/qjsondocument.h
+ mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/qjsonobject.h
+ mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/qjsonvalue.h
  mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/qlatin1stringview.h
  mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/qlist.h
  mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/qlocale.h
@@ -492,6 +506,7 @@ D:/ANetDiskStorage/NetDiskClient/filetrans.h
  mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/qpair.h
  mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/qprocessordetection.h
  mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/qrefcount.h
+ mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/qregularexpression.h
  mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/qscopedpointer.h
  mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/qscopeguard.h
  mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/qset.h
@@ -537,6 +552,7 @@ D:/ANetDiskStorage/NetDiskClient/filetrans.h
  mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/qtypes.h
  mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/qurl.h
  mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/qutf8stringview.h
+ mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/quuid.h
  mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/qvariant.h
  mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/qvarlengtharray.h
  mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/qversiontagging.h
@@ -831,9 +847,7 @@ D:/ANetDiskStorage/NetDiskClient/filetrans.h
  mdp:D:/Qt/Tools/mingw1310_64/x86_64-w64-mingw32/include/vadefs.h
  mdp:D:/Qt/Tools/mingw1310_64/x86_64-w64-mingw32/include/wchar.h
  mdp:D:/Qt/Tools/mingw1310_64/x86_64-w64-mingw32/include/wctype.h
-D:/ANetDiskStorage/NetDiskClient/generatesharelinkdlg.cpp
- uic:ui_generatesharelinkdlg.h
-D:/ANetDiskStorage/NetDiskClient/json.hpp
+D:/ANetDiskStorage/NetDiskClient/config.h
 D:/ANetDiskStorage/NetDiskClient/createdirdialog.h
  mmc:Q_OBJECT
  mdp:D:/ANetDiskStorage/NetDiskClient/build/Desktop_Qt_6_8_1_MinGW_64_bit-Debug/NetDiskClient_autogen/moc_predefs.h
@@ -1701,6 +1715,11 @@ D:/ANetDiskStorage/NetDiskClient/downloadtask.h
  mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/QFileInfo
  mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/QFlags
  mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/QIODevice
+ mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/QJsonArray
+ mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/QJsonDocument
+ mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/QJsonObject
+ mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/QJsonParseError
+ mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/QJsonValue
  mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/QList
  mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/QMetaType
  mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/QObject
@@ -1732,6 +1751,8 @@ D:/ANetDiskStorage/NetDiskClient/downloadtask.h
  mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/qbytearraylist.h
  mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/qbytearrayview.h
  mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/qcalendar.h
+ mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/qcborcommon.h
+ mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/qcborvalue.h
  mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/qchar.h
  mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/qcompare.h
  mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/qcompare_impl.h
@@ -1750,6 +1771,7 @@ D:/ANetDiskStorage/NetDiskClient/downloadtask.h
  mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/qdeadlinetimer.h
  mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/qdebug.h
  mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/qelapsedtimer.h
+ mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/qendian.h
  mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/qeventloop.h
  mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/qexceptionhandling.h
  mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/qfile.h
@@ -1769,6 +1791,10 @@ D:/ANetDiskStorage/NetDiskClient/downloadtask.h
  mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/qiodevicebase.h
  mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/qiterable.h
  mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/qiterator.h
+ mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/qjsonarray.h
+ mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/qjsondocument.h
+ mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/qjsonobject.h
+ mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/qjsonvalue.h
  mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/qlatin1stringview.h
  mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/qlist.h
  mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/qlocale.h
@@ -1789,6 +1815,7 @@ D:/ANetDiskStorage/NetDiskClient/downloadtask.h
  mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/qpair.h
  mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/qprocessordetection.h
  mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/qrefcount.h
+ mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/qregularexpression.h
  mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/qrunnable.h
  mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/qscopedpointer.h
  mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/qscopeguard.h
@@ -1836,6 +1863,7 @@ D:/ANetDiskStorage/NetDiskClient/downloadtask.h
  mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/qtypes.h
  mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/qurl.h
  mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/qutf8stringview.h
+ mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/quuid.h
  mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/qvariant.h
  mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/qvarlengtharray.h
  mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/qversiontagging.h
@@ -2544,8 +2572,11 @@ D:/ANetDiskStorage/NetDiskClient/listwidget.h
  mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/QFileInfo
  mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/QFlags
  mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/QIODevice
+ mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/QJsonArray
  mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/QJsonDocument
  mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/QJsonObject
+ mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/QJsonParseError
+ mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/QJsonValue
  mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/QList
  mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/QMetaType
  mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/QObject
@@ -2614,6 +2645,7 @@ D:/ANetDiskStorage/NetDiskClient/listwidget.h
  mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/qitemselectionmodel.h
  mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/qiterable.h
  mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/qiterator.h
+ mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/qjsonarray.h
  mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/qjsondocument.h
  mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/qjsonobject.h
  mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/qjsonvalue.h
@@ -3067,6 +3099,8 @@ D:/ANetDiskStorage/NetDiskClient/loginwidget.h
  mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/QJsonArray
  mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/QJsonDocument
  mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/QJsonObject
+ mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/QJsonParseError
+ mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/QJsonValue
  mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/QList
  mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/QMap
  mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/QMetaType
@@ -3669,6 +3703,8 @@ D:/ANetDiskStorage/NetDiskClient/mainwindow.h
  mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/QJsonArray
  mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/QJsonDocument
  mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/QJsonObject
+ mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/QJsonParseError
+ mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/QJsonValue
  mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/QList
  mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/QMap
  mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/QMetaType
@@ -4257,6 +4293,11 @@ D:/ANetDiskStorage/NetDiskClient/mytreeview.h
  mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/QFileInfo
  mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/QFlags
  mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/QIODevice
+ mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/QJsonArray
+ mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/QJsonDocument
+ mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/QJsonObject
+ mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/QJsonParseError
+ mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/QJsonValue
  mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/QList
  mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/QMetaType
  mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/QObject
@@ -4293,6 +4334,8 @@ D:/ANetDiskStorage/NetDiskClient/mytreeview.h
  mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/qbytearraylist.h
  mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/qbytearrayview.h
  mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/qcalendar.h
+ mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/qcborcommon.h
+ mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/qcborvalue.h
  mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/qchar.h
  mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/qcompare.h
  mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/qcompare_impl.h
@@ -4337,6 +4380,10 @@ D:/ANetDiskStorage/NetDiskClient/mytreeview.h
  mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/qitemselectionmodel.h
  mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/qiterable.h
  mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/qiterator.h
+ mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/qjsonarray.h
+ mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/qjsondocument.h
+ mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/qjsonobject.h
+ mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/qjsonvalue.h
  mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/qlatin1stringview.h
  mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/qline.h
  mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/qlist.h
@@ -4413,6 +4460,7 @@ D:/ANetDiskStorage/NetDiskClient/mytreeview.h
  mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/qtypes.h
  mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/qurl.h
  mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/qutf8stringview.h
+ mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/quuid.h
  mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/qvariant.h
  mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/qvarlengtharray.h
  mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/qversiontagging.h
@@ -4798,6 +4846,11 @@ D:/ANetDiskStorage/NetDiskClient/threadtask.h
  mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/QFileInfo
  mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/QFlags
  mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/QIODevice
+ mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/QJsonArray
+ mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/QJsonDocument
+ mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/QJsonObject
+ mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/QJsonParseError
+ mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/QJsonValue
  mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/QList
  mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/QMetaType
  mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/QObject
@@ -4827,6 +4880,8 @@ D:/ANetDiskStorage/NetDiskClient/threadtask.h
  mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/qbytearraylist.h
  mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/qbytearrayview.h
  mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/qcalendar.h
+ mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/qcborcommon.h
+ mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/qcborvalue.h
  mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/qchar.h
  mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/qcompare.h
  mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/qcompare_impl.h
@@ -4865,6 +4920,10 @@ D:/ANetDiskStorage/NetDiskClient/threadtask.h
  mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/qiodevicebase.h
  mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/qiterable.h
  mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/qiterator.h
+ mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/qjsonarray.h
+ mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/qjsondocument.h
+ mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/qjsonobject.h
+ mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/qjsonvalue.h
  mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/qlatin1stringview.h
  mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/qline.h
  mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/qlist.h
@@ -4889,6 +4948,7 @@ D:/ANetDiskStorage/NetDiskClient/threadtask.h
  mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/qprocessordetection.h
  mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/qrect.h
  mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/qrefcount.h
+ mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/qregularexpression.h
  mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/qrunnable.h
  mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/qscopedpointer.h
  mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/qscopeguard.h
@@ -4936,6 +4996,7 @@ D:/ANetDiskStorage/NetDiskClient/threadtask.h
  mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/qtypes.h
  mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/qurl.h
  mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/qutf8stringview.h
+ mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/quuid.h
  mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/qvariant.h
  mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/qvarlengtharray.h
  mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/qversiontagging.h
@@ -5276,6 +5337,11 @@ D:/ANetDiskStorage/NetDiskClient/transferwidget.h
  mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/QFileInfo
  mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/QFlags
  mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/QIODevice
+ mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/QJsonArray
+ mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/QJsonDocument
+ mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/QJsonObject
+ mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/QJsonParseError
+ mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/QJsonValue
  mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/QList
  mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/QMap
  mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/QMetaType
@@ -5310,6 +5376,8 @@ D:/ANetDiskStorage/NetDiskClient/transferwidget.h
  mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/qbytearraylist.h
  mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/qbytearrayview.h
  mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/qcalendar.h
+ mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/qcborcommon.h
+ mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/qcborvalue.h
  mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/qchar.h
  mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/qcompare.h
  mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/qcompare_impl.h
@@ -5351,6 +5419,10 @@ D:/ANetDiskStorage/NetDiskClient/transferwidget.h
  mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/qiodevicebase.h
  mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/qiterable.h
  mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/qiterator.h
+ mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/qjsonarray.h
+ mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/qjsondocument.h
+ mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/qjsonobject.h
+ mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/qjsonvalue.h
  mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/qlatin1stringview.h
  mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/qline.h
  mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/qlist.h
@@ -5423,6 +5495,7 @@ D:/ANetDiskStorage/NetDiskClient/transferwidget.h
  mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/qtypes.h
  mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/qurl.h
  mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/qutf8stringview.h
+ mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/quuid.h
  mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/qvariant.h
  mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/qvarlengtharray.h
  mdp:D:/Qt/6.8.1/mingw_64/include/QtCore/qvector.h
@@ -5787,8 +5860,8 @@ D:/ANetDiskStorage/NetDiskClient/cloudadddialog.cpp
  uic:ui_cloudadddialog.h
 D:/ANetDiskStorage/NetDiskClient/createdirdialog.cpp
  uic:ui_createdirdialog.h
-D:/ANetDiskStorage/NetDiskClient/downloadtask.cpp
 D:/ANetDiskStorage/NetDiskClient/progressbardelegate.cpp
+D:/ANetDiskStorage/NetDiskClient/downloadtask.cpp
 D:/ANetDiskStorage/NetDiskClient/fileinfo.cpp
 D:/ANetDiskStorage/NetDiskClient/filetrans.cpp
 D:/ANetDiskStorage/NetDiskClient/listwidget.cpp

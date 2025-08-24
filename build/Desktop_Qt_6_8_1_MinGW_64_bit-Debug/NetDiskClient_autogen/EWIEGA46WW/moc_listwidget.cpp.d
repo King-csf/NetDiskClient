@@ -7,8 +7,11 @@ D:/ANetDiskStorage/NetDiskClient/build/Desktop_Qt_6_8_1_MinGW_64_bit-Debug/NetDi
   D:/Qt/6.8.1/mingw_64/include/QtCore/QFileInfo \
   D:/Qt/6.8.1/mingw_64/include/QtCore/QFlags \
   D:/Qt/6.8.1/mingw_64/include/QtCore/QIODevice \
+  D:/Qt/6.8.1/mingw_64/include/QtCore/QJsonArray \
   D:/Qt/6.8.1/mingw_64/include/QtCore/QJsonDocument \
   D:/Qt/6.8.1/mingw_64/include/QtCore/QJsonObject \
+  D:/Qt/6.8.1/mingw_64/include/QtCore/QJsonParseError \
+  D:/Qt/6.8.1/mingw_64/include/QtCore/QJsonValue \
   D:/Qt/6.8.1/mingw_64/include/QtCore/QList \
   D:/Qt/6.8.1/mingw_64/include/QtCore/QMetaType \
   D:/Qt/6.8.1/mingw_64/include/QtCore/QObject \
@@ -77,6 +80,7 @@ D:/ANetDiskStorage/NetDiskClient/build/Desktop_Qt_6_8_1_MinGW_64_bit-Debug/NetDi
   D:/Qt/6.8.1/mingw_64/include/QtCore/qitemselectionmodel.h \
   D:/Qt/6.8.1/mingw_64/include/QtCore/qiterable.h \
   D:/Qt/6.8.1/mingw_64/include/QtCore/qiterator.h \
+  D:/Qt/6.8.1/mingw_64/include/QtCore/qjsonarray.h \
   D:/Qt/6.8.1/mingw_64/include/QtCore/qjsondocument.h \
   D:/Qt/6.8.1/mingw_64/include/QtCore/qjsonobject.h \
   D:/Qt/6.8.1/mingw_64/include/QtCore/qjsonvalue.h \
