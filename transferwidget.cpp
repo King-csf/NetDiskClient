@@ -72,11 +72,15 @@ void TransferWidget::addTranserFile(FileTrans *fileTrans)
     transInfo.chunkSize = QVector<qint64>(transInfo.threadNum, 0);
 
     //设置块大小
-    for(int i = 0; i< fileTrans->threadNum;i++)
+    for(auto & chunk : fileTrans->fileChunkList)
     {
-
-        transInfo.chunkSize[i] = fileTrans->fileChunkList[i].chunkSize;
+        transInfo.chunkSize[chunk.chunkId] = chunk.chunkSize;
     }
+    // for(int i = 0; i< fileTrans->threadNum;i++)
+    // {
+
+    //     transInfo.chunkSize[i] = fileTrans->fileChunkList[i].chunkSize;
+    // }
 
     transferList[transInfo.filename] = transInfo;
 
@@ -123,8 +127,12 @@ void TransferWidget::addTranserFile(FileTrans *fileTrans)
     {
         progresses[chunkId] = percent;
         progressMap[filename] = progresses;
-        //更新已下载的字节数
-        transferList[filename].haveTrans[chunkId] = haveSent;
+        //更新已下载的字节数 - 添加边界检查
+        if (chunkId < transferList[filename].haveTrans.size()) {
+            transferList[filename].haveTrans[chunkId] = haveSent;
+        } else {
+            qDebug() << "[WARNING] chunkId" << chunkId << "超出haveTrans数组范围，大小为" << transferList[filename].haveTrans.size();
+        }
     }
 
     // 计算总的传输百分比

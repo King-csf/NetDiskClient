@@ -28,9 +28,16 @@ void ThreadTask::run()
         qDebug() << "无法打开文件:" << fileChunk.filePath;
         return;
     }
-    f.seek(fileChunk.chunkStart);
+    
+    // 计算实际的起始位置（考虑已传输的部分）
+    qint64 actualStart = fileChunk.chunkStart + fileChunk.haveTrans;
+    f.seek(actualStart);
 
-    qint64 haveSend = 0;
+    qint64 haveSend = fileChunk.haveTrans;
+    
+    qDebug() << QString("分片 %1 开始上传: 起始位置=%2, 已传输=%3, 剩余=%4")
+                .arg(fileChunk.chunkId).arg(actualStart).arg(haveSend)
+                .arg(fileChunk.chunkSize - haveSend);
 
     while (haveSend < fileChunk.chunkSize)
     {
@@ -78,7 +85,9 @@ void ThreadTask::run()
         req.setRawHeader("Content-Length",QByteArray::number(readSize));
         req.setRawHeader("Chunk-Id",QByteArray::number(fileChunk.chunkId));
         req.setRawHeader("HaveRead",QByteArray::number(haveSend + readSize));
-        //req.setRawHeader("begin")
+        req.setRawHeader("Chunk-Start",QByteArray::number(fileChunk.chunkStart));
+        req.setRawHeader("Chunk-Size",QByteArray::number(fileChunk.chunkSize));
+        req.setRawHeader("File-Offset",QByteArray::number(actualStart + (haveSend - fileChunk.haveTrans)));
         req.setHeader(QNetworkRequest::ContentTypeHeader, "application/octet-stream");
 
         QByteArray data(buf, readSize);  // 深拷贝数据
@@ -91,10 +100,30 @@ void ThreadTask::run()
         // 检查请求结果
         if (reply->error() != QNetworkReply::NoError) {
             qDebug() << "发送数据块失败, chunkId:" << fileChunk.chunkId << ", error:" << reply->errorString();
+            
+            // 检查是否是网络错误，如果是则重试
+            if (reply->error() == QNetworkReply::TimeoutError || 
+                reply->error() == QNetworkReply::TemporaryNetworkFailureError ||
+                reply->error() == QNetworkReply::NetworkSessionFailedError) {
+                qDebug() << "网络错误，将重试分片" << fileChunk.chunkId;
+                // 这里可以添加重试逻辑
+            }
         } else {
-            //qDebug() << "成功发送块" << readSize << ", chunkId:" << fileChunk.chunkId;
-            haveSend +=readSize;
-            emit chunkSend(fileChunk.filename,fileChunk.chunkId,fileChunk.chunkSize,haveSend);
+            // 检查服务器响应
+            QByteArray responseData = reply->readAll();
+            if (!responseData.isEmpty()) {
+                qDebug() << "服务器响应:" << responseData;
+            }
+            
+            haveSend += readSize;
+            emit chunkSend(fileChunk.filename, fileChunk.chunkId, fileChunk.chunkSize, haveSend);
+            
+            // 如果分片完成，发送完成信号
+            if (haveSend >= fileChunk.chunkSize) {
+                qDebug() << "分片" << fileChunk.chunkId << "上传完成";
+                emit chunkFinish(fileChunk.filename, fileChunk.url, fileChunk.chunkId);
+                break;
+            }
         }
         
         reply->deleteLater();

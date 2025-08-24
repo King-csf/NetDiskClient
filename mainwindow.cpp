@@ -79,6 +79,14 @@ mainwindow::~mainwindow()
     qDebug() << "[DEBUG]运行析构函数";
 
     recordUnfinish();
+    
+    // 清理所有活跃的传输对象
+    for(FileTrans* trans : activeTransfers) {
+        if(trans) {
+            trans->deleteLater();
+        }
+    }
+    activeTransfers.clear();
 }
 
 
@@ -495,12 +503,15 @@ void mainwindow::getLastTransFile()
 
         for(auto item : j)
         {
-            FileTrans * filetrans;
+            FileTrans * filetrans = new FileTrans();
             filetrans->filename = QString::fromStdString(item["fileName"].get<std::string>());
             filetrans->filePath = QString::fromStdString(item["filePath"].get<std::string>());
             filetrans->url = QString::fromStdString(item["url"].get<std::string>());
             filetrans->threadNum = item["threadNum"].get<int>();
             filetrans->size = item["size"].get<qint64>();
+            // 首先初始化fileChunkList
+            filetrans->fileChunkList.clear();
+            
             for(int i = 0;i < filetrans->threadNum;i++)
             {
                 FileChunk fileChunk{
@@ -515,8 +526,11 @@ void mainwindow::getLastTransFile()
                 };
                 if(item.contains("chunk_"+std::to_string(i)))
                 {
-                    fileChunk.haveTrans = item[" chunk_"+std::to_string(i)].get<qint64>();
+                    fileChunk.haveTrans = item["chunk_"+std::to_string(i)].get<qint64>();
                 }
+                
+                // 将FileChunk添加到FileTrans对象的fileChunkList中
+                filetrans->fileChunkList.append(fileChunk);
 
                 //添加到线程池
                 auto threadPool = QThreadPool::globalInstance();
@@ -529,11 +543,19 @@ void mainwindow::getLastTransFile()
                             uploadList[url]++;
                             if(uploadList[url] == THREAD_NUM)
                             {
-                                qDebug() << "url : " << url << "发送完成";
+
                                 QUrl u(url);
                                 QNetworkRequest req(u);
                                 req.setRawHeader("Result","END");
-                                this->manager->post(req,nullptr);
+                                auto reply = this->manager->post(req,nullptr);
+                                
+                                connect(reply,&QNetworkReply::finished,this,
+                                        [this,filetrans,url](){
+                                    // 传输完成，清理FileTrans对象
+                                    qDebug() << "url : " << url << "发送完成";
+                                    activeTransfers.removeOne(filetrans);
+                                    filetrans->deleteLater();
+                                });
 
                             }
                         });
@@ -545,6 +567,8 @@ void mainwindow::getLastTransFile()
                         });
             }
 
+            // 添加到活跃传输列表进行内存管理
+            activeTransfers.append(filetrans);
             transferWidget->addTranserFile(filetrans);
         }
 
