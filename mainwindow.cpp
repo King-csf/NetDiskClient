@@ -306,7 +306,7 @@ void mainwindow::recordUnfinish()
 
         for(int i = 0;i < transInfo.threadNum;i++)
         {
-            if(transInfo.haveTrans[i] < transInfo.chunkSize[i] && transInfo.haveTrans[i] != 0)
+            if(transInfo.haveTrans[i] < transInfo.chunkSize[i])
             {
                 //写入大小
                 j["chunk_" + std::to_string(i)] = transInfo.haveTrans[i];

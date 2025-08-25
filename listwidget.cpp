@@ -259,12 +259,28 @@ void ListWidget::on_treeView_doubleClicked(const QModelIndex &index)
     QModelIndex fileIndex = ui->treeView->model()->index(index.row(), 0);
     auto fileName = fileIndex.data();
     qDebug() << fileName;
-    //更新当前路径
-    this->curFilePath.push_back(fileName.toString());
-    this->filetrans->curFilePath.push_back(fileName.toString());
-    ui->treeView->curDirPath.push_back(fileName.toString());
+    std::string stdFileName = fileName.toString().toStdString();
+    auto pos = stdFileName.find_last_of(".") + 1;
+    //视频播放
+    if(stdFileName.substr(pos) == "mp4" || stdFileName == "flv")
+    {
+        QString filePath = getCurInDir(curFilePath) + QString::fromStdString(stdFileName);
+        //qDebug() << "[DEBUG]传入参数：" <<
+        Player * player = new Player(filePath);
+        player->setAttribute(Qt::WA_DeleteOnClose);
+        player->show();
+        player->start();
+    }
+    else
+    {
+        //更新当前路径
+        this->curFilePath.push_back(fileName.toString());
+        this->filetrans->curFilePath.push_back(fileName.toString());
+        ui->treeView->curDirPath.push_back(fileName.toString());
 
-    getCurFileList();
+        getCurFileList();
+
+    }
 }
 
 
@@ -302,17 +318,5 @@ void ListWidget::on_toolButton_clicked()
 }
 
 
-// void ListWidget::on_treeView_clicked(const QModelIndex &index)
-// {
 
-//     //单击弹出菜单
-//     QMenu menu(this);
-//     menu.addAction(QString("打开"), [=]() {
-
-//     });
-//     menu.addAction(QString("删除"), [=]() {
-
-//     });
-//     menu.exec();
-// }
 

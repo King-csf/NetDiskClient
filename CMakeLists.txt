@@ -15,6 +15,17 @@ find_package(Qt6 REQUIRED COMPONENTS Network)
 find_package(Qt6 REQUIRED COMPONENTS Core)
 find_package(Qt6 REQUIRED COMPONENTS Core)
 find_package(Qt6 REQUIRED COMPONENTS Core)
+find_package(Qt6 REQUIRED COMPONENTS Core)
+
+set(FFMPEG_DIR ${CMAKE_CURRENT_SOURCE_DIR}/ffmpeg)
+set(SDL3_DIR ${CMAKE_CURRENT_SOURCE_DIR}/SDL3)
+
+include_directories(${FFMPEG_DIR}/include)
+include_directories(${SDL3_DIR}/include)
+
+link_directories(${FFMPEG_DIR}/lib)
+link_directories(${SDL3_DIR}/lib)
+
 
 set(PROJECT_SOURCES
         main.cpp
@@ -43,6 +54,11 @@ if(${QT_VERSION_MAJOR} GREATER_EQUAL 6)
         cloudadddialog.h cloudadddialog.cpp cloudadddialog.ui
         generatesharelinkdlg.h generatesharelinkdlg.cpp generatesharelinkdlg.ui
 
+        packetqueue.h packetqueue.cpp
+        player.h player.cpp player.ui
+
+
+
 
     )
 # Define target properties for Android with Qt 6 as:
@@ -68,8 +84,20 @@ target_link_libraries(NetDiskClient PRIVATE Qt6::Network)
 target_link_libraries(NetDiskClient PRIVATE Qt6::Core)
 target_link_libraries(NetDiskClient PRIVATE Qt6::Core)
 target_link_libraries(NetDiskClient PRIVATE Qt6::Core)
+target_link_libraries(NetDiskClient PRIVATE Qt6::Core)
 
 target_include_directories(NetDiskClient PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
+
+target_link_libraries(NetDiskClient PRIVATE
+    Qt${QT_VERSION_MAJOR}::Widgets
+    avcodec
+    avformat
+    avutil
+    avfilter
+    swresample
+    swscale
+    SDL3
+)
 
 # Qt for iOS sets MACOSX_BUNDLE_GUI_IDENTIFIER automatically since Qt 6.1.
 # If you are developing for iOS or macOS you should consider setting an

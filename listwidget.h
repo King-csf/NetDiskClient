@@ -14,6 +14,7 @@
 #include <QMenu>
 #include <QTreeView>
 #include "createdirdialog.h"
+#include "player.h"
 
 using json = nlohmann::json;
 

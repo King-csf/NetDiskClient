@@ -29,28 +29,48 @@ void loginwidget::on_login_btn_clicked()
     qDebug() << jsonData;
 
     QNetworkReply *reply = manager->post(request, jsonData);
-    //qDebug() << request.headers();
 
     connect(reply, &QNetworkReply::finished, this, [this,account](){
-        //qDebug() << "回复成功";
+
         QNetworkReply *reply = qobject_cast<QNetworkReply*>(sender());
 
+        //状态码
+        int httpStatus = reply->attribute(QNetworkRequest::HttpStatusCodeAttribute).toInt();
+        qDebug() << "[DEBUG]状态码：" << httpStatus;
         if (reply->error() == QNetworkReply::NoError)
         {
+
             QByteArray response = reply->readAll();
             //qDebug() << "Response:" << response;
 
-            if(response.toStdString() != "login failed") {
-
+            if(httpStatus != 401)
+            {
                 mainwindow * mw = new mainwindow(QString::fromStdString(response.toStdString()),account);
                 mw->setAttribute(Qt::WA_DeleteOnClose);
                 mw->show();
+                this->close();
+                //this->deleteLater();
             }
 
         }
         else
         {
             qDebug() << "Error:" << reply->errorString();
+            //网络错误
+            if(httpStatus == 0)
+            {
+                QMessageBox::critical(
+                    nullptr,          // 父窗口
+                    "网络错误",           // 标题
+                    "请检查网络连接！"      // 内容
+                    );
+            }
+            QMessageBox::critical(
+                nullptr,          // 父窗口
+                "登录错误",           // 标题
+                "账号或密码错误！"      // 内容
+                );
+
         }
         reply->deleteLater();
     });
